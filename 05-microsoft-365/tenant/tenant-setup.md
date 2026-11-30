@@ -34,7 +34,7 @@ organisation-wide settings that everything else in `05-microsoft-365` builds on.
 |---|---|---|---|
 | `bg-admin01@…onmicrosoft.com` | Break-glass | Global Administrator | FIDO2 key in the office safe + long password in a sealed envelope |
 | `bg-admin02@…onmicrosoft.com` | Break-glass | Global Administrator | Second FIDO2 key held off-site by the CEO |
-| `adm-eren.yeager@…onmicrosoft.com` | Daily cloud admin | User, License, Groups, Exchange, Teams, SharePoint, Hybrid Identity Administrator + Global Reader | Authenticator app (phishing-resistant method in M7) |
+| `adm-eren.yeager@…onmicrosoft.com` | Daily cloud admin | User, License, Groups, Exchange, Teams, SharePoint, Hybrid Identity, Security Administrator (M9, SEC-CHG-002) + Global Reader | Authenticator app (phishing-resistant method in M7) |
 | `eren.yeager@techcorp.example` | Normal user (synced) | none | Normal staff sign-in |
 
 Rules (checked by `Get-TechCorpM365Plan.ps1 -SelfTest`):

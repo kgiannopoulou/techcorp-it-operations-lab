@@ -45,7 +45,7 @@ flowchart LR
 | Default Domain Policy | domain | Authenticated Users | Manual | Password/lockout policy ([user-accounts.md §3](../users-and-groups/user-accounts.md#3-password-and-lockout-policy)) | 14 |
 | Default Domain Controllers Policy | Domain Controllers | Authenticated Users | – | Defaults | – |
 | C-DomainControllers-Audit | Domain Controllers | Authenticated Users | Manual | Advanced audit policy, 1 GB Security log | 18 |
-| C-AllComputers-SecurityBaseline | Computers | Authenticated Users | Script | LLMNR off, NTLMv2 only, SMB signing, firewall on, 10-min lock, logon banner | 14, 15 |
+| C-AllComputers-SecurityBaseline | Computers | Authenticated Users | Script | LLMNR off, NTLMv2 only, SMB signing, firewall on, 10-min lock, logon banner; **M9:** SMBv1 off, WDigest off, LSA protection, PowerShell script block logging, command line in 4688 ([hardening](../../08-cybersecurity/hardening/windows-hardening.md)) | 14, 15, 18 |
 | C-Workstations-LAPS | Workstations | Authenticated Users | Script | Windows LAPS → AD, 16 chars, 30 days, encrypted, `GG_IT_WorkstationAdmins` decrypt, reset + log off 8 h after use | 14 |
 | C-Servers-LAPS | Servers | Authenticated Users | Script | Windows LAPS → AD, 20 chars, decrypt = Domain Admins | 14 |
 | C-Workstations-LocalAdmins | Workstations | Authenticated Users | Manual | Local Administrators = LAPS Administrator + `GG_IT_WorkstationAdmins` | 14 |
@@ -57,6 +57,8 @@ flowchart LR
 | U-FinanceHR-RemovableStorage | Users | `GG_Finance_Users`, `GG_HR_Users` (+ AU Read) | Script | Removable disks: deny write | 26 |
 | C-Workstations-OneDrive (M6) | Workstations | Authenticated Users | Script | Silent sign-in, Known Folder Move (tenant ID via `-TenantId`), Files On-Demand | 3, 20 |
 | U-AllUsers-Printers (M6) | Users | Authenticated Users | Manual | GPP shared printers from TC-FS01 ([printing.md](../../04-endpoint-management/printers/printing.md)) | 6 |
+| C-AllComputers-Defender (M9) | Computers | Authenticated Users | Script | Defender Antivirus cloud protection, PUA, network protection, 16 ASR rules from [asr-rules.csv](../../08-cybersecurity/endpoint-protection/asr-rules.csv) – until Intune takes over (M7) | 13 |
+| C-AllComputers-Audit (M9) | Computers | Authenticated Users | Manual | Advanced audit policy for member servers and laptops, 512 MB Security log ([security-logging.md](../../08-cybersecurity/security-logs/security-logging.md#2-audit-policy-on-member-computers)) | 18 |
 
 The exact registry values (key, value, type, data, and the GPMC setting name
 they correspond to) are in [gpo-registry-settings.csv](gpo-registry-settings.csv).
@@ -74,6 +76,9 @@ they correspond to) are in [gpo-registry-settings.csv](gpo-registry-settings.csv
 | Deny DA logon on workstations | Domain Admin credentials cached on the most exposed machines |
 | BitLocker escrow first | An encrypted laptop whose key is lost is a lost laptop |
 | Removable storage deny write (Finance/HR) | Personal data / payroll on a USB stick (GDPR, BR-26) |
+| SMBv1 off, WDigest off, LSA protection (M9) | WannaCry-style worms; clear-text passwords and hashes read from LSASS memory (Mimikatz) |
+| Script block logging, command line in 4688 (M9) | Attacks that live in PowerShell and `cmd` leave no trace without them |
+| ASR rules (M9) | Office macros, script droppers and USB malware starting processes ([endpoint-protection.md](../../08-cybersecurity/endpoint-protection/endpoint-protection.md)) |
 
 ## 4. Drive mappings (`U-AllUsers-DriveMappings`)
 

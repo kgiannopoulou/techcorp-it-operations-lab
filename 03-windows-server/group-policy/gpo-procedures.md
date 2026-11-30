@@ -42,7 +42,7 @@ cd C:\Lab\techcorp-it-operations-lab\07-powershell\active-directory
 .\Deploy-TechCorpGpo.ps1 -PrepareLaps     # LAPS schema + permissions the first time
 ```
 
-*Expected result:* the 11 non-default GPOs exist and are linked;
+*Expected result:* the non-default GPOs exist and are linked (11 from M5, plus the M6 and M9 ones);
 `C-AllComputers-SecurityBaseline`, both LAPS GPOs, BitLocker, `U-AllUsers-Baseline`
 and `U-FinanceHR-RemovableStorage` contain their settings (check *Settings*
 tab in GPMC); `U-FinanceHR-RemovableStorage` shows `GG_Finance_Users` and
@@ -73,6 +73,9 @@ Advanced Audit Policy Configuration → Audit Policies*:
 Plus *Security Options → Audit: Force audit policy subcategory settings … to
 override audit policy category settings* = Enabled, and *Event Log → Maximum
 security log size* = 1048576 KB. Verify on the DC: `auditpol /get /category:*`.
+
+`C-AllComputers-Audit` (M9) is built the same way for laptops and member servers – its
+subcategories are listed in [security-logging.md §2](../../08-cybersecurity/security-logs/security-logging.md#2-audit-policy-on-member-computers).
 
 ### 5. `C-Workstations-LocalAdmins` and `C-Servers-LocalAdmins`
 

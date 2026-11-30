@@ -5,7 +5,7 @@
 | Document ID | SC-REF-001 |
 | Owner | IT Specialist |
 | Status | Living document |
-| Last reviewed | 2026-11-28 |
+| Last reviewed | 2026-11-30 |
 
 Every practical problem in the lab, by area. **Status** is honest: *Designed*
 means the scenario and its expected investigation are written; *Solved* means
@@ -39,6 +39,12 @@ I actually performed it in the lab and attached evidence.
 | [SC-PS-003](automation/sc-ps-003-leaver-script-stopped.md) | The leaver script stopped half way – is she offboarded or not? | ⭐⭐ | 7 – PowerShell (M8) | Designed |
 | [SC-PS-004](automation/sc-ps-004-stale-report-lists-active-staff.md) | The stale-account report says half the office hasn't logged on for seven weeks | ⭐⭐⭐ | 7 – PowerShell (M8) | Designed |
 | [SC-PS-005](automation/sc-ps-005-cleanup-task-fails.md) | The weekly clean-up job "fails" every Sunday | ⭐⭐ | 7 – PowerShell (M8) | Designed |
+| [SC-SEC-001](security/sc-sec-001-password-expiry-phish.md) | "I clicked the password link – and now my colleagues got an invoice from me" | ⭐⭐ | 9 – Cybersecurity (M9) | Designed |
+| [SC-SEC-002](security/sc-sec-002-password-spray-from-staff-vlan.md) | The morning report says "PasswordSpray" from inside the office | ⭐⭐ | 9 – Cybersecurity (M9) | Designed |
+| [SC-SEC-003](security/sc-sec-003-asr-blocks-finance-macro.md) | "Excel says my month-end workbook was blocked by the organisation" | ⭐⭐ | 9 – Cybersecurity (M9) | Designed |
+| [SC-SEC-004](security/sc-sec-004-laptop-lost-on-metro.md) | A laptop was stolen on the metro – do we have to tell the authority? | ⭐⭐ | 9 – Cybersecurity (M9) | Designed |
+| [SC-SEC-005](security/sc-sec-005-sales-files-locked.md) | Every file in the Sales folder ends in ".locked" | ⭐⭐⭐ | 9 – Cybersecurity (M9) | Designed |
+| [SC-SEC-006](security/sc-sec-006-domain-admins-saturday.md) | Saturday 02:13 – a salesperson became Domain Admin | ⭐⭐⭐ | 9 – Cybersecurity (M9) | Designed |
 
 ## Counts
 
@@ -49,6 +55,6 @@ I actually performed it in the lab and attached evidence.
 | Windows | 4 | 0 |
 | Accounts | 4 | 0 |
 | Microsoft 365 | 5 | 0 |
-| Security | 0 | 0 |
+| Security | 6 | 0 |
 | Infrastructure | 1 | 0 |
 | Automation | 5 | 0 |

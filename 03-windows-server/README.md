@@ -19,7 +19,7 @@ build the domain from them.
 | 2 | [active-directory/ad-ds-deployment.md](active-directory/ad-ds-deployment.md) | WIN-PRC-002 | Forest, second DC, site/subnets, PDC time, Recycle Bin, FSMO |
 | 3 | [dns/ad-integrated-dns.md](dns/ad-integrated-dns.md) | WIN-PRC-003 | AD DNS zones, forwarder, scavenging, clients switched to the DCs |
 | 4 | [users-and-groups/user-accounts.md](users-and-groups/user-accounts.md) | WIN-PRC-004 | 20 staff accounts, `adm-`/`wadm-` accounts, password policy + PSO, lifecycle |
-| 5 | [group-policy/gpo-procedures.md](group-policy/gpo-procedures.md) | WIN-PRC-005 | 13 GPOs built and verified with `gpresult` |
+| 5 | [group-policy/gpo-procedures.md](group-policy/gpo-procedures.md) | WIN-PRC-005 | 13 GPOs built and verified with `gpresult` (17 after M6 and M9) |
 | 6 | [file-services/file-server.md](file-services/file-server.md) | WIN-PRC-006 | Shares, DFS namespace, quotas, file screen, shadow copies |
 
 ## Design references

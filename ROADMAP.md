@@ -100,7 +100,7 @@ lab execution and evidence.
 
 ### ⏳ Milestone 7 – Intune, MFA and Conditional Access (Training Phase 6) – not started
 
-Done out of order: M8 was requested first. M7 is next.
+Done out of order: M8 and M9 were requested first. M7 is next.
 
 ### 🟡 Milestone 8 – PowerShell administration (Training Phase 7) – scripts and tests complete, lab runs pending
 
@@ -118,9 +118,28 @@ each, every rule they apply is covered by an automated test, and nothing
 changes without `-WhatIf` support and a record. *Remaining:* lab runs against
 a live domain (needs the M5 lab).
 
+### 🟡 Milestone 9 – Cybersecurity (Training Phase 9) – controls, procedures and scripts complete, lab evidence pending
+
+Done before helpdesk (Phase 8, now M10) on request.
+
+- [x] Control register: 26 controls traced to BR-xx and CIS Controls v8, each with a verification (CI-checked)
+- [x] Endpoint protection: Defender for Business onboarding, antivirus policy, 16 ASR rules (14 Block, 2 Audit) as data → GPO `C-AllComputers-Defender`
+- [x] Hardening baseline (26 checks, GPO-backed, CI cross-checked with the GPO data) and `Test-TechCorpHardening.ps1`
+- [x] Access control: admin tiers, approved privileged members (AD + Entra, CI-checked), quarterly review, `Get-TechCorpPrivilegedAccessReport.ps1`
+- [x] Phishing: `phishing@` reporting mailbox, triage procedure, `Get-TechCorpPhishingReport.ps1`, worked investigation of four samples, awareness programme
+- [x] Incident response: plan (roles, severities, evidence, GDPR 72 h), 5 playbooks, containment script, 3 tabletop exercises
+- [x] Security logging: sources vs BR-18, member audit policy GPO, retention, daily review with 16 detection rules on a synthetic week of events
+- [x] 158 new Pester tests for the security module and scripts (406 in total, CI green on Linux and Windows); 6 scenarios designed (SC-SEC-001 … 006); lessons learned; design changes SEC-CHG-001 … 005
+- [ ] Defender onboarded and GPOs applied in the lab; scripts run against the lab domain/tenant; GoPhish campaign and TT-01 held; scenarios moved to *Solved*
+
+**Exit criteria:** every control can be shown working by a script or a
+procedure, a reported phishing message gets a decision within an hour, and
+the first 15 minutes of each incident type are written down and rehearsed.
+*Remaining:* lab execution, simulation and tabletop evidence.
+
 ## Training phases (Milestone 4 onwards)
 
-Each phase = one milestone (except Phases 2–3 → M5 and Phases 4–5 → M6) = one or more lab sessions, a set of procedures, at
+Each phase = one milestone (except Phases 2–3 → M5 and Phases 4–5 → M6; Phases 7 and 9 were done before 6 and 8) = one or more lab sessions, a set of procedures, at
 least five solved scenarios, and evidence.
 
 | Phase | Milestone | Topic | Main folders |
@@ -132,8 +151,8 @@ least five solved scenarios, and evidence.
 | 5 | M6 | Microsoft 365: Entra Connect, licences, Exchange Online, Teams, SharePoint, OneDrive | `05` |
 | 6 | M7 | Intune / device compliance, MFA, Conditional Access | `05`, `08` |
 | 7 | M8 | PowerShell administration: onboarding/offboarding, reports, health checks, Pester tests | `07`, `14` |
-| 8 | M9 | Helpdesk: ticketing process, SLAs, first-line procedures | `06`, `14` |
-| 9 | M10 | Cybersecurity: Defender, hardening, phishing, incident response, logs | `08` |
+| 8 | M10 | Helpdesk: ticketing process, SLAs, first-line procedures | `06`, `14` |
+| 9 | M9 | Cybersecurity: security controls, Defender, hardening, phishing investigation, incident response, logs | `08`, `07`, `14` |
 | 10 | M11 | Backup & disaster recovery: 3-2-1, restore tests, DR runbooks | `09` |
 | 11 | M12 | Monitoring, maintenance & asset management | `10`, `11`, `13` |
 | 12 | M13 | Policies, procedures & capstone "first year at TechCorp" scenario week | `12`, `14`, `16` |

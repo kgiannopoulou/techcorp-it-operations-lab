@@ -1,6 +1,6 @@
 # 07 – PowerShell
 
-**Status:** 🟡 Milestone 8 done (administrative scripts + Pester tests, CI green) – network diagnostics (M4) · Active Directory (M5) · endpoints and Microsoft 365 (M6) · lab runs against a live domain pending
+**Status:** 🟡 Milestones 8 and 9 done (administrative and security scripts + Pester tests, CI green) – network diagnostics (M4) · Active Directory (M5) · endpoints and Microsoft 365 (M6) · lab runs against a live domain pending
 
 Automation scripts that replace repetitive manual work. Every script has
 comment-based help (`Get-Help <script> -Full`), runs on Windows PowerShell 5.1
@@ -52,7 +52,7 @@ unit tested; the scripts do the I/O.
 
 ### Tests
 
-[tests/](tests/) holds **248 Pester tests** (Pester 5 and 6), run in CI on Linux (PowerShell 7)
+[tests/](tests/) holds **406 Pester tests** (248 from M8, 158 added in M9; Pester 5 and 6), run in CI on Linux (PowerShell 7)
 and Windows (Windows PowerShell 5.1 and PowerShell 7):
 
 | Suite | What it proves |
@@ -61,7 +61,9 @@ and Windows (Windows PowerShell 5.1 and PowerShell 7):
 | `UserManagement.Tests.ps1` | Joiner plan from the example CSV; collisions with `employees.csv` **and** AD; invalid rows rejected; account created disabled for a future start; password never in record/log. Leaver: exact order of the 10 changes, record before removal, `Domain Users` kept, stop when the mailbox conversion fails, refusals (admin, Domain Admins, built-in), `-WhatIf` changes nothing |
 | `Reporting.Tests.ps1` | Stale and expiry reports on fixture exports; owner mapping for `adm-` accounts; inventory report on the repository data and on a fixture with a leaver's laptop |
 | `Maintenance.Tests.ps1` | Clean-up on real files (age, pattern, recursion, `-WhatIf`, refusal of drive root and repository); port test against a real listener; health check and daily check on the Windows runner |
-| `ScriptStandards.Tests.ps1` | The standards table above, for every script in this folder |
+| `TechCorp.Security.Tests.ps1` (M9) | Every security-module function: MIME/QP/RFC 2047 decoding, lookalike domains, phishing indicators and verdict thresholds, inbox rules, event XML, all 16 detection rules and thresholds, baseline operators, privileged-membership comparison |
+| `Security.Tests.ps1` (M9) | The five security scripts on the samples and fixtures; containment with AD/Graph/EXO mocks (order, evidence first, `-WhatIf`, refusals, password never written); hardening live on the Windows runner |
+| `ScriptStandards.Tests.ps1` | The standards table above, for every script in this folder and both modules |
 
 AD, Graph and Exchange Online do not exist on a CI runner: the tests replace
 them with stub functions and Pester mocks. That proves **what** a script would
@@ -100,6 +102,40 @@ server role must offer – is in [data/server-roles.csv](data/server-roles.csv)
 (Pester checks every host exists in the hardware inventory).
 
 Scenarios: [14-scenarios/automation](../14-scenarios/automation/) (SC-PS-001 … 005) · Lessons: [m8-powershell-administration.md](../15-documentation/lessons-learned/m8-powershell-administration.md).
+
+## Milestone 9 – security scripts
+
+Practise security controls, phishing investigation and incident response
+([08-cybersecurity](../08-cybersecurity/)). The rules live in a second module,
+[TechCorp.Security](modules/TechCorp.Security/TechCorp.Security.psm1) (19
+functions, no I/O), so every detection rule and phishing indicator is unit
+tested; the scripts collect and report.
+
+| Script | Job | Runs on | Changes anything? |
+|---|---|---|---|
+| [security/Get-TechCorpPhishingReport.ps1](security/Get-TechCorpPhishingReport.ps1) | Phishing triage of reported `.eml` files: headers, SPF/DKIM/DMARC from the topmost `Authentication-Results`, lookalike domains, display-name impersonation, link text vs link, risky attachments → score, verdict, defanged HTML + IOC CSV | Admin PC | No |
+| [security/Get-TechCorpSecurityEventReport.ps1](security/Get-TechCorpSecurityEventReport.ps1) | Daily security log review: 16 detection rules (password spray, brute force, enumeration, lockouts, privileged group changes, cleared logs, new services, admin out of hours, tiering, Defender) on DC/server events or an export | Admin PC → DCs (Event Log Readers) | No |
+| [security/Test-TechCorpHardening.ps1](security/Test-TechCorpHardening.ps1) | Hardening baseline (26 checks) + 16 ASR rules verified on a computer; `-ExportState` / `-StateCsv` to assess elsewhere | Any Windows computer | No |
+| [security/Get-TechCorpPrivilegedAccessReport.ps1](security/Get-TechCorpPrivilegedAccessReport.ps1) | Quarterly review: privileged AD groups (recursive) and Entra roles vs `privileged-access.csv`; admin-account owners and password age; sign-off table | Admin PC (RSAT, Graph) | No |
+| [security/Invoke-TechCorpAccountContainment.ps1](security/Invoke-TechCorpAccountContainment.ps1) | PB-02 for a compromised staff account: evidence JSON first, revoke sessions, disable, random password, delta sync, remove suspicious inbox rules and external forwarding; refuses admin accounts | Admin PC (RSAT, Graph, EXO) | Yes – `-WhatIf`, ConfirmImpact High |
+
+```powershell
+# offline - any PC, on the synthetic samples
+./07-powershell/security/Get-TechCorpPhishingReport.ps1 -Path ./08-cybersecurity/phishing/samples
+./07-powershell/security/Get-TechCorpSecurityEventReport.ps1 -InputCsv ./08-cybersecurity/security-logs/samples/security-events-2027-w10.csv
+.\Test-TechCorpHardening.ps1                                           # this computer, elevated
+# lab domain
+.\Get-TechCorpSecurityEventReport.ps1 -ComputerName TC-DC01, TC-DC02, TC-FS01 -Hours 24
+.\Invoke-TechCorpAccountContainment.ps1 -Identity sasha.blouse -Ticket INC-2027-0003 -IncludeCloud -SyncServer TC-SYNC01 -WhatIf
+```
+
+Tests: `TechCorp.Security.Tests.ps1` (every module function: MIME/QP/RFC 2047
+decoding, lookalike domains, indicator weights and verdict thresholds,
+suspicious inbox rules, Windows event XML, every detection rule and
+threshold, baseline operators, privileged-membership comparison) and
+`Security.Tests.ps1` (each script on the samples and fixtures; containment
+with AD/Graph/EXO mocks: order, evidence before change, `-WhatIf`, refusals,
+password never written; hardening live on the Windows runner).
 
 ## Earlier milestones' scripts
 
@@ -154,6 +190,7 @@ for the lab (the fictional domain cannot be verified).
 | Script | Milestone |
 |---|---|
 | Licence report (assigned vs `employees.csv`, unused licences) – needs the lab tenant | M7 / M12 |
-| BitLocker / Defender / patch-level status report from Intune | M7, M10 |
+| BitLocker / Defender / patch-level status report from Intune | M7 |
+| Entra sign-in / audit log weekly export (SEC-CHG-001); DC event forwarding | M12 |
 | Backup job and restore-test report | M11 |
 | First run of every M8 script against the lab domain, with the CSV/HTML evidence in `16-reports/` | M5 lab |

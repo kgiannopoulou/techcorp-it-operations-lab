@@ -1,0 +1,27 @@
+CheckID,Area,Setting,Type,Path,Name,Operator,Expected,AbsentOk,AppliesTo,Severity,Requirement,Source
+HB-01,Network,LLMNR off,Registry,HKLM\Software\Policies\Microsoft\Windows NT\DNSClient,EnableMulticast,eq,0,No,All,High,BR-14,GPO C-AllComputers-SecurityBaseline
+HB-02,Credentials,"NTLMv2 only, refuse LM and NTLM",Registry,HKLM\System\CurrentControlSet\Control\Lsa,LmCompatibilityLevel,eq,5,No,All,High,BR-14,GPO C-AllComputers-SecurityBaseline
+HB-03,Network,SMB client signing required,Registry,HKLM\System\CurrentControlSet\Services\LanmanWorkstation\Parameters,RequireSecuritySignature,eq,1,No,All,High,BR-14,GPO C-AllComputers-SecurityBaseline
+HB-04,Network,SMB server signing required,Registry,HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters,RequireSecuritySignature,eq,1,No,All,High,BR-14,GPO C-AllComputers-SecurityBaseline
+HB-05,Network,SMBv1 client driver disabled,Registry,HKLM\System\CurrentControlSet\Services\mrxsmb10,Start,eq,4,Yes,All,High,BR-14,GPO C-AllComputers-SecurityBaseline
+HB-06,Network,SMBv1 server disabled,Registry,HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters,SMB1,eq,0,No,All,High,BR-14,GPO C-AllComputers-SecurityBaseline
+HB-07,Credentials,LSA protection (LSASS as protected process),Registry,HKLM\System\CurrentControlSet\Control\Lsa,RunAsPPL,ge,1,No,All,High,BR-14,GPO C-AllComputers-SecurityBaseline
+HB-08,Credentials,WDigest clear-text credentials off,Registry,HKLM\System\CurrentControlSet\Control\SecurityProviders\WDigest,UseLogonCredential,eq,0,No,All,High,BR-14,GPO C-AllComputers-SecurityBaseline
+HB-09,Logging,PowerShell script block logging,Registry,HKLM\Software\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging,EnableScriptBlockLogging,eq,1,No,All,Medium,BR-18,GPO C-AllComputers-SecurityBaseline
+HB-10,Logging,Command line in process creation events (4688),Registry,HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\Audit,ProcessCreationIncludeCmdLine_Enabled,eq,1,No,All,Medium,BR-18,GPO C-AllComputers-SecurityBaseline
+HB-11,Firewall,Defender Firewall domain profile on,Registry,HKLM\Software\Policies\Microsoft\WindowsFirewall\DomainProfile,EnableFirewall,eq,1,No,All,High,BR-15,GPO C-AllComputers-SecurityBaseline
+HB-12,Firewall,Defender Firewall private profile on,Registry,HKLM\Software\Policies\Microsoft\WindowsFirewall\PrivateProfile,EnableFirewall,eq,1,No,All,High,BR-15,GPO C-AllComputers-SecurityBaseline
+HB-13,Firewall,Defender Firewall public profile on,Registry,HKLM\Software\Policies\Microsoft\WindowsFirewall\PublicProfile,EnableFirewall,eq,1,No,All,High,BR-15,GPO C-AllComputers-SecurityBaseline
+HB-14,Session,Machine inactivity lock at most 600 s,Registry,HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System,InactivityTimeoutSecs,le,600,No,All,Medium,BR-14,GPO C-AllComputers-SecurityBaseline
+HB-15,Privilege,User Account Control on,Registry,HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System,EnableLUA,eq,1,Yes,All,High,BR-14,Windows default
+HB-16,Remote access,Remote Desktop off on laptops,Registry,HKLM\System\CurrentControlSet\Control\Terminal Server,fDenyTSConnections,eq,1,No,Workstation,Medium,BR-14,Windows default (laptop-build.md)
+HB-17,Services,Print Spooler disabled on domain controllers,Service,,Spooler,eq,Disabled,No,DomainController,High,BR-14,windows-hardening.md section 3
+HB-18,Services,Remote Registry disabled on laptops,Service,,RemoteRegistry,eq,Disabled,Yes,Workstation,Medium,BR-14,Windows default
+HB-19,Defender,Real-time protection on,DefenderStatus,,RealTimeProtectionEnabled,eq,True,No,All,High,BR-13,Defender default
+HB-20,Defender,Tamper protection on,DefenderStatus,,IsTamperProtected,eq,True,No,Workstation,High,BR-13,Defender for Business portal
+HB-21,Defender,Antivirus signatures at most 1 day old,DefenderStatus,,AntivirusSignatureAge,le,1,No,All,Medium,BR-13,Defender default
+HB-22,Defender,Cloud-delivered protection (advanced MAPS),DefenderPreference,,MAPSReporting,eq,2,No,All,Medium,BR-13,GPO C-AllComputers-Defender
+HB-23,Defender,Send safe samples automatically,DefenderPreference,,SubmitSamplesConsent,eq,1,No,All,Medium,BR-13,GPO C-AllComputers-Defender
+HB-24,Defender,Cloud block level High,DefenderPreference,,CloudBlockLevel,eq,2,No,All,Medium,BR-13,GPO C-AllComputers-Defender
+HB-25,Defender,Potentially unwanted apps blocked,DefenderPreference,,PUAProtection,eq,1,No,All,Medium,BR-13,GPO C-AllComputers-Defender
+HB-26,Defender,Network protection blocks malicious sites,DefenderPreference,,EnableNetworkProtection,eq,1,No,Workstation,Medium,BR-13,GPO C-AllComputers-Defender

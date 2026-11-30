@@ -44,7 +44,8 @@ function Import-TcData {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]
-        [ValidateSet('employees', 'inventory', 'departments', 'groups', 'ous', 'server-roles')]
+        [ValidateSet('employees', 'inventory', 'departments', 'groups', 'ous', 'server-roles',
+            'admin-accounts', 'cloud-admins', 'privileged-access', 'hardening-baseline', 'asr-rules')]
         [string]$Name,
 
         [string]$Root = (Get-TcRepoRoot)
@@ -57,6 +58,11 @@ function Import-TcData {
         'groups'        = '03-windows-server/users-and-groups/ad-groups.csv'
         'ous'           = '03-windows-server/users-and-groups/ou-structure.csv'
         'server-roles'  = '07-powershell/data/server-roles.csv'
+        'admin-accounts'     = '03-windows-server/users-and-groups/admin-accounts.csv'
+        'cloud-admins'       = '05-microsoft-365/tenant/cloud-admins.csv'
+        'privileged-access'  = '08-cybersecurity/access-control/privileged-access.csv'
+        'hardening-baseline' = '08-cybersecurity/hardening/hardening-baseline.csv'
+        'asr-rules'          = '08-cybersecurity/endpoint-protection/asr-rules.csv'
     }[$Name]
     $path = Join-Path $Root $relative
     if (-not (Test-Path -LiteralPath $path)) { throw "Missing data file: $relative" }

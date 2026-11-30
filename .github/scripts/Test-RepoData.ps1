@@ -128,6 +128,91 @@ foreach ($p in $ports) {
     if (($p.AdminState -eq 'down') -ne ($block -match '(?m)^ shutdown\s*$')) { Add-Failure "tc-sw01.cfg: $($p.Interface) admin state differs from port plan ($($p.AdminState))" }
 }
 
+# ---------- Security data (M9): control register, hardening baseline, ASR rules, privileged access ----------
+$brText = Get-Content -Raw -Encoding UTF8 (Join-Path $Root '00-company-overview/business-requirements.md')
+$knownBr = @{}
+foreach ($m in [regex]::Matches($brText, '\|\s*(BR-\d{2})\s*\|')) { $knownBr[$m.Groups[1].Value] = $true }
+$gpoSettings = @(Import-Csv (Join-Path $Root '03-windows-server/group-policy/gpo-registry-settings.csv'))
+$adGroups = @(Import-Csv (Join-Path $Root '03-windows-server/users-and-groups/ad-groups.csv'))
+$adminAccounts = @(Import-Csv (Join-Path $Root '03-windows-server/users-and-groups/admin-accounts.csv'))
+$cloudAdmins = @(Import-Csv (Join-Path $Root '05-microsoft-365/tenant/cloud-admins.csv'))
+
+$controls = @(Import-Csv (Join-Path $Root '08-cybersecurity/security-controls.csv'))
+$controls | Group-Object ControlID | Where-Object Count -gt 1 | ForEach-Object { Add-Failure "security-controls.csv: duplicate ControlID $($_.Name)" }
+foreach ($c in $controls) {
+    if ($c.ControlID -notmatch '^SEC-\d{2}$') { Add-Failure "security-controls.csv: bad ControlID '$($c.ControlID)'" }
+    if ($c.Status -notin 'Automated check', 'Designed', 'Planned') { Add-Failure "security-controls.csv: $($c.ControlID) status '$($c.Status)' (Automated check / Designed / Planned)" }
+    foreach ($br in $c.Requirement.Split(';')) { if (-not $knownBr.ContainsKey($br)) { Add-Failure "security-controls.csv: $($c.ControlID) requirement '$br' is not in business-requirements.md" } }
+    foreach ($n in $c.CIS.Split(';')) { if ($n -notmatch '^\d+$' -or [int]$n -lt 1 -or [int]$n -gt 18) { Add-Failure "security-controls.csv: $($c.ControlID) CIS control '$n' must be 1-18" } }
+    if (-not (Test-Path (Join-Path $Root $c.Verification))) { Add-Failure "security-controls.csv: $($c.ControlID) verification '$($c.Verification)' does not exist" }
+}
+
+$baseline = @(Import-Csv (Join-Path $Root '08-cybersecurity/hardening/hardening-baseline.csv'))
+$baseline | Group-Object CheckID | Where-Object Count -gt 1 | ForEach-Object { Add-Failure "hardening-baseline.csv: duplicate CheckID $($_.Name)" }
+$mpToGpo = @{ MAPSReporting = 'SpynetReporting'; SubmitSamplesConsent = 'SubmitSamplesConsent'; CloudBlockLevel = 'MpCloudBlockLevel'; PUAProtection = 'PUAProtection'; EnableNetworkProtection = 'EnableNetworkProtection' }
+foreach ($b in $baseline) {
+    $id = $b.CheckID
+    if ($id -notmatch '^HB-\d{2}$') { Add-Failure "hardening-baseline.csv: bad CheckID '$id'" }
+    if ($b.Type -notin 'Registry', 'Service', 'DefenderStatus', 'DefenderPreference') { Add-Failure "hardening-baseline.csv: $id type '$($b.Type)'" }
+    if ($b.Operator -notin 'eq', 'le', 'ge') { Add-Failure "hardening-baseline.csv: $id operator '$($b.Operator)'" }
+    if ($b.Severity -notin 'High', 'Medium') { Add-Failure "hardening-baseline.csv: $id severity '$($b.Severity)'" }
+    if ($b.AbsentOk -notin 'Yes', 'No') { Add-Failure "hardening-baseline.csv: $id AbsentOk must be Yes or No" }
+    foreach ($a in $b.AppliesTo.Split(';')) { if ($a -notin 'All', 'Workstation', 'Server', 'DomainController') { Add-Failure "hardening-baseline.csv: $id applies to unknown role '$a'" } }
+    if (-not $knownBr.ContainsKey($b.Requirement)) { Add-Failure "hardening-baseline.csv: $id requirement '$($b.Requirement)' unknown" }
+    if ($b.Type -eq 'Registry' -and $b.Path -notmatch '^HKLM\\') { Add-Failure "hardening-baseline.csv: $id registry path must start with HKLM\" }
+    if ($b.Source -like 'GPO *') {
+        $gpo = $b.Source.Substring(4)
+        if ($b.Type -eq 'Registry') { $match = @($gpoSettings | Where-Object { $_.GPO -eq $gpo -and $_.Key -eq $b.Path -and $_.ValueName -eq $b.Name }) }
+        elseif ($b.Type -eq 'DefenderPreference' -and $mpToGpo.ContainsKey($b.Name)) { $match = @($gpoSettings | Where-Object { $_.GPO -eq $gpo -and $_.ValueName -eq $mpToGpo[$b.Name] }) }
+        else { $match = @(); Add-Failure "hardening-baseline.csv: $id ($($b.Type)) cannot come from a GPO registry value" }
+        if ($match.Count -ne 1) { Add-Failure "hardening-baseline.csv: $id expects $gpo to set $($b.Name) - found $($match.Count) row(s) in gpo-registry-settings.csv" }
+        elseif ($b.Operator -eq 'eq' -and $match[0].Value -ne $b.Expected) { Add-Failure "hardening-baseline.csv: $id expects $($b.Expected) but $gpo sets $($match[0].Value)" }
+        elseif ($b.Operator -eq 'le' -and [int]$match[0].Value -gt [int]$b.Expected) { Add-Failure "hardening-baseline.csv: $id expects <= $($b.Expected) but $gpo sets $($match[0].Value)" }
+        elseif ($b.Operator -eq 'ge' -and [int]$match[0].Value -lt [int]$b.Expected) { Add-Failure "hardening-baseline.csv: $id expects >= $($b.Expected) but $gpo sets $($match[0].Value)" }
+    }
+}
+
+$asrRules = @(Import-Csv (Join-Path $Root '08-cybersecurity/endpoint-protection/asr-rules.csv'))
+$asrRules | Group-Object RuleId | Where-Object Count -gt 1 | ForEach-Object { Add-Failure "asr-rules.csv: duplicate rule $($_.Name)" }
+$asrGpo = @($gpoSettings | Where-Object { $_.GPO -eq 'C-AllComputers-Defender' -and $_.Key -like '*\ASR\Rules' })
+$asrAction = @{ Block = '1'; Audit = '2'; Warn = '6' }
+foreach ($r in $asrRules) {
+    if ($r.RuleId -cnotmatch '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') { Add-Failure "asr-rules.csv: '$($r.RuleId)' is not a lower-case GUID" }
+    if (-not $asrAction.ContainsKey($r.Mode)) { Add-Failure "asr-rules.csv: $($r.RuleId) mode '$($r.Mode)' (Block / Audit / Warn)"; continue }
+    $g = @($asrGpo | Where-Object ValueName -eq $r.RuleId)
+    if ($g.Count -ne 1 -or $g[0].Value -ne $asrAction[$r.Mode]) { Add-Failure "asr-rules.csv: $($r.RuleId) ($($r.Mode)) is not set to $($asrAction[$r.Mode]) in C-AllComputers-Defender" }
+}
+foreach ($g in $asrGpo) { if ($g.ValueName -notin $asrRules.RuleId) { Add-Failure "gpo-registry-settings.csv: ASR rule $($g.ValueName) is not in asr-rules.csv" } }
+
+$privileged = @(Import-Csv (Join-Path $Root '08-cybersecurity/access-control/privileged-access.csv'))
+$privileged | Group-Object { "$($_.Directory)|$($_.Group)" } | Where-Object Count -gt 1 | ForEach-Object { Add-Failure "privileged-access.csv: duplicate $($_.Name)" }
+$adminNames = @($adminAccounts | ForEach-Object Username) + 'Administrator'
+foreach ($p in $privileged) {
+    $members = @($p.ApprovedMembers.Split(';') | Where-Object { $_ })
+    if (-not $usernames.ContainsKey($p.Owner)) { Add-Failure "privileged-access.csv: $($p.Group) owner '$($p.Owner)' is not an employee" }
+    if ($p.Directory -eq 'AD') {
+        foreach ($m in $members) { if ($m -notin $adminNames) { Add-Failure "privileged-access.csv: AD $($p.Group) approves '$m' - only Administrator and admin-accounts.csv accounts may be privileged" } }
+        $defined = @($adGroups | Where-Object Name -eq $p.Group)
+        if ($defined.Count -eq 1) {
+            $planned = @($defined[0].Members.Split(';') | Where-Object { $_ } | Sort-Object)
+            if (($planned -join ';') -ne (@($members | Sort-Object) -join ';')) { Add-Failure "privileged-access.csv: $($p.Group) approves '$($p.ApprovedMembers)' but ad-groups.csv plans '$($defined[0].Members)'" }
+        }
+    }
+    elseif ($p.Directory -eq 'Entra') {
+        foreach ($m in $members) {
+            $admin = @($cloudAdmins | Where-Object Account -eq $m)
+            if ($admin.Count -ne 1 -or $p.Group -notin $admin[0].Roles.Split(';')) { Add-Failure "privileged-access.csv: Entra '$($p.Group)' approves '$m' but cloud-admins.csv does not give it that role" }
+        }
+    }
+    else { Add-Failure "privileged-access.csv: directory '$($p.Directory)' must be AD or Entra" }
+}
+foreach ($a in $cloudAdmins) {
+    foreach ($role in $a.Roles.Split(';')) {
+        $row = @($privileged | Where-Object { $_.Directory -eq 'Entra' -and $_.Group -eq $role })
+        if ($row.Count -ne 1 -or $a.Account -notin $row[0].ApprovedMembers.Split(';')) { Add-Failure "cloud-admins.csv: $($a.Account) holds '$role' which privileged-access.csv does not approve" }
+    }
+}
+
 # ---------- Markdown relative links ----------
 $mdFiles = Get-ChildItem -Path $Root -Recurse -File -Filter '*.md' |
     Where-Object { $_.FullName -notmatch '[\\/](node_modules|\.git)[\\/]' }

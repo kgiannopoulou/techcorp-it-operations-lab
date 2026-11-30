@@ -16,7 +16,9 @@ Describe 'Get-TcRepoRoot / Import-TcData' {
     }
     It 'imports every data set by short name' -ForEach @(
         @{ Name = 'employees'; Min = 20 }, @{ Name = 'inventory'; Min = 100 }, @{ Name = 'departments'; Min = 7 },
-        @{ Name = 'groups'; Min = 10 }, @{ Name = 'ous'; Min = 20 }, @{ Name = 'server-roles'; Min = 4 }
+        @{ Name = 'groups'; Min = 10 }, @{ Name = 'ous'; Min = 20 }, @{ Name = 'server-roles'; Min = 4 },
+        @{ Name = 'admin-accounts'; Min = 2 }, @{ Name = 'cloud-admins'; Min = 3 }, @{ Name = 'privileged-access'; Min = 15 },
+        @{ Name = 'hardening-baseline'; Min = 20 }, @{ Name = 'asr-rules'; Min = 15 }
     ) {
         @(Import-TcData $Name).Count | Should -BeGreaterOrEqual $Min
     }

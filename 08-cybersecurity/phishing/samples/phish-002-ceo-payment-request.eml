@@ -1,0 +1,33 @@
+Received: from AM9PR08MB7012.eurprd08.prod.outlook.com (2603:10a6:20b:3d1::9)
+ by DB9PR08MB6600.eurprd08.prod.outlook.com with HTTPS; Thu, 11 Mar 2027
+ 13:02:41 +0000
+Authentication-Results: spf=pass (sender IP is 203.0.113.77)
+ smtp.mailfrom=freemail.example; dkim=pass (signature was verified)
+ header.d=freemail.example;dmarc=pass action=none
+ header.from=freemail.example;compauth=pass reason=100
+Received: from smtp-out.freemail.example (203.0.113.77) by
+ AM9PR08MB7012.mail.protection.outlook.com (10.167.16.52) with Microsoft SMTP
+ Server; Thu, 11 Mar 2027 13:02:39 +0000
+Return-Path: <erwin.smith.ceo@freemail.example>
+From: Erwin Smith <erwin.smith.ceo@freemail.example>
+Reply-To: <e.smith.office@quickmail.example>
+To: <dot.pixis@techcorp.example>
+Subject: Confidential - payment today
+Date: Thu, 11 Mar 2027 15:02:30 +0200
+Message-ID: <CA+7f3k2LmQ@mail.freemail.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Dot,
+
+Are you at your desk? I am in a meeting with a new client and cannot talk.
+I need you to make an urgent wire transfer of EUR 18,400 today for the
+advance on the new contract. It is confidential until we announce it, so
+please do not discuss it with anyone else yet.
+
+Reply to this e-mail and I will send you the payment details.
+
+Erwin
+
+Sent from my phone

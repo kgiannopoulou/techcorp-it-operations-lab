@@ -1,0 +1,27 @@
+ControlID,Area,Control,Implementation,Requirement,CIS,Verification,Status
+SEC-01,Identity,Separate admin accounts; Tier 0 never signs in to a laptop,adm-/wadm- accounts; C-Workstations-UserRights denies Domain Admins on workstations,BR-14,5;6,07-powershell/security/Get-TechCorpPrivilegedAccessReport.ps1,Automated check
+SEC-02,Identity,Privileged groups and admin roles hold only approved members,privileged-access.csv; quarterly review signed by the group owner,BR-14;BR-26,5;6,08-cybersecurity/access-control/access-control.md,Automated check
+SEC-03,Identity,MFA for every cloud sign-in,Security defaults now; Conditional Access + phishing-resistant MFA for admins in M7,BR-11,6,05-microsoft-365/tenant/tenant-setup.md,Planned
+SEC-04,Identity,Break-glass accounts kept and watched,Two cloud-only Global Administrators with FIDO2 keys; every sign-in alerts IT and the Operations Manager,BR-11,5,05-microsoft-365/tenant/cloud-admins.csv,Designed
+SEC-05,Identity,Leavers lose access the same day,Disable-TechCorpUser.ps1 (sessions revoked first),BR-10,5,07-powershell/user-management/Disable-TechCorpUser.ps1,Automated check
+SEC-06,Endpoint,Antivirus with cloud protection and tamper protection on every device,Defender for Business; C-AllComputers-Defender,BR-13,10,07-powershell/security/Test-TechCorpHardening.ps1,Automated check
+SEC-07,Endpoint,Attack surface reduction rules,14 rules Block + 2 Audit from asr-rules.csv,BR-13,10,08-cybersecurity/endpoint-protection/asr-rules.csv,Automated check
+SEC-08,Endpoint,Full-disk encryption with escrowed recovery keys,BitLocker XTS-AES 256; key in AD before encryption,BR-12,3,07-powershell/endpoint/Test-TechCorpEndpoint.ps1,Automated check
+SEC-09,Endpoint,Unique local administrator passwords,Windows LAPS to AD; reset after use,BR-14,5,03-windows-server/group-policy/gpo-design.md,Designed
+SEC-10,Hardening,Credential theft protections,LSA protection; WDigest off; NTLMv2 only; LLMNR off,BR-14,4,08-cybersecurity/hardening/hardening-baseline.csv,Automated check
+SEC-11,Hardening,SMB hardened,SMB signing required; SMBv1 client and server off,BR-14,4,08-cybersecurity/hardening/hardening-baseline.csv,Automated check
+SEC-12,Hardening,Host firewall on in every profile,C-AllComputers-SecurityBaseline,BR-15,4,08-cybersecurity/hardening/hardening-baseline.csv,Automated check
+SEC-13,Network,Guests and printers cannot reach staff or servers,VLANs + inter-VLAN firewall rules,BR-15,12;13,07-powershell/network-diagnostics/Test-TechCorpNetwork.ps1,Automated check
+SEC-14,Endpoint,Security updates within 14 days (critical 72 h),Windows Update for Business rings (M7),BR-16,7,ROADMAP.md,Planned
+SEC-15,E-mail,Sender authentication and mail filtering,SPF -all; DKIM; DMARC to quarantine; Standard preset policy; external tag; no automatic external forwarding,BR-17,9,05-microsoft-365/exchange-online/exchange-online.md,Designed
+SEC-16,E-mail,Users report phishing and IT triages every report,Report button to Microsoft + phishing@; triage script and procedure,BR-17,9;17,08-cybersecurity/phishing/phishing-response.md,Automated check
+SEC-17,People,Phishing awareness at onboarding and yearly,Training plan + lab phishing simulation (SEC-CHG-004),BR-17,14,08-cybersecurity/phishing/awareness-training.md,Designed
+SEC-18,Logging,Security-relevant events are recorded,C-DomainControllers-Audit; C-AllComputers-Audit; PowerShell script block logging,BR-18,8,08-cybersecurity/security-logs/security-logging.md,Designed
+SEC-19,Logging,Logs kept at least 90 days,Event log sizes; weekly export of Entra sign-in logs (SEC-CHG-001),BR-18,8,08-cybersecurity/security-logs/security-logging.md,Designed
+SEC-20,Detection,Daily review of security events against detection rules,Get-TechCorpSecurityEventReport.ps1 (16 rules),BR-18,8;13,07-powershell/security/Get-TechCorpSecurityEventReport.ps1,Automated check
+SEC-21,Response,Incident response plan with roles; severities and playbooks,IR plan + 5 playbooks,BR-26,17,08-cybersecurity/incident-response/incident-response-plan.md,Designed
+SEC-22,Response,Compromised account contained in minutes,Invoke-TechCorpAccountContainment.ps1,BR-10;BR-26,17,07-powershell/security/Invoke-TechCorpAccountContainment.ps1,Automated check
+SEC-23,Response,Incident response practised,Yearly tabletop exercises,BR-26,17,08-cybersecurity/incident-response/tabletop-exercises.md,Designed
+SEC-24,Data,Personal data cannot be copied to USB sticks,U-FinanceHR-RemovableStorage,BR-26,3,03-windows-server/group-policy/gpo-design.md,Designed
+SEC-25,Recovery,Backups that ransomware cannot delete; restores tested,3-2-1 with an offline/immutable copy (M11),BR-20;BR-24,11,09-backup-disaster-recovery/README.md,Planned
+SEC-26,Assets,Every device is known and owned,Hardware inventory + live collection,BR-28,1;2,07-powershell/reporting/Get-TechCorpInventoryReport.ps1,Automated check

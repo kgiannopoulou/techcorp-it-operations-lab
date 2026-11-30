@@ -24,7 +24,7 @@ SharePoint and OneDrive. Like `03-windows-server`, the design is **data**
 | File | Contents |
 |---|---|
 | [tenant/cloud-admins.csv](tenant/cloud-admins.csv) | 2 break-glass + 1 daily cloud admin, roles |
-| [exchange-online/mailboxes.csv](exchange-online/mailboxes.csv) | 4 shared + 2 room mailboxes, Full Access / Send As |
+| [exchange-online/mailboxes.csv](exchange-online/mailboxes.csv) | 5 shared (`phishing@` added in M9) + 2 room mailboxes, Full Access / Send As |
 | [teams/teams.csv](teams/teams.csv) | 7 teams: department rule, owners, channels, guest access |
 | [sharepoint/sites.csv](sharepoint/sites.csv) | 8 sites and their external sharing level |
 

@@ -48,13 +48,14 @@ Describe 'File <Name>' -ForEach $allFiles {
     }
 }
 
-Describe 'TechCorp.Admin module' {
+Describe 'Module <Name>' -ForEach @(@{ Name = 'TechCorp.Admin' }, @{ Name = 'TechCorp.Security' }) {
     BeforeAll {
-        Import-Module (Join-Path $PSScriptRoot '../modules/TechCorp.Admin/TechCorp.Admin.psd1') -Force
-        $manifest = Import-PowerShellDataFile (Join-Path $PSScriptRoot '../modules/TechCorp.Admin/TechCorp.Admin.psd1')
+        $psd1 = Join-Path $PSScriptRoot "../modules/$Name/$Name.psd1"
+        Import-Module $psd1 -Force
+        $manifest = Import-PowerShellDataFile $psd1
     }
     It 'exports exactly the functions listed in the manifest' {
-        @((Get-Command -Module TechCorp.Admin).Name | Sort-Object) | Should -Be @($manifest.FunctionsToExport | Sort-Object)
+        @((Get-Command -Module $Name).Name | Sort-Object) | Should -Be @($manifest.FunctionsToExport | Sort-Object)
     }
     It 'documents every exported function' {
         foreach ($f in $manifest.FunctionsToExport) {

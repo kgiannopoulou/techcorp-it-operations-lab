@@ -1,0 +1,41 @@
+Received: from AM0PR08MB5550.eurprd08.prod.outlook.com (2603:10a6:20b:1a2::3)
+ by DB9PR08MB6600.eurprd08.prod.outlook.com with HTTPS; Tue, 16 Mar 2027
+ 07:48:12 +0000
+Authentication-Results: spf=fail (sender IP is 192.0.2.150)
+ smtp.mailfrom=techcorp.example; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=quarantine
+ header.from=techcorp.example;compauth=fail reason=000
+Received-SPF: Fail (protection.outlook.com: domain of techcorp.example does not
+ designate 192.0.2.150 as permitted sender)
+Received: from vps-8812.hosting.example (192.0.2.150) by
+ AM0PR08MB5550.mail.protection.outlook.com (10.167.16.31) with Microsoft SMTP
+ Server; Tue, 16 Mar 2027 07:48:10 +0000
+Authentication-Results: mx.vps-8812.hosting.example; spf=pass dkim=pass dmarc=pass
+Return-Path: <accounts@techcorp.example>
+From: "TechCorp Accounts" <accounts@techcorp.example>
+To: <nile.dok@techcorp.example>
+Subject: Remittance advice 4471 - payment sent
+Date: Tue, 16 Mar 2027 09:48:01 +0200
+Message-ID: <4471.remit@vps-8812.hosting.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="----=_Part_0_4471"
+
+------=_Part_0_4471
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Please find attached the remittance advice for invoice 4471. Open the
+attachment and sign in to view the payment details.
+
+Regards,
+Accounts
+------=_Part_0_4471
+Content-Type: text/html; name="Remittance_Advice_4471.pdf.htm"
+Content-Disposition: attachment; filename="Remittance_Advice_4471.pdf.htm"
+Content-Transfer-Encoding: base64
+
+PGh0bWw+PGJvZHk+VHJhaW5pbmcgc2FtcGxlIC0gaGFybWxlc3MgcGxhY2Vob2xkZXIgZm9yIGFu
+IEhUTUwgc211Z2dsaW5nIGF0dGFjaG1lbnQuPC9ib2R5PjwvaHRtbD4K
+------=_Part_0_4471--

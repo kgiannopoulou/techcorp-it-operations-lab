@@ -5,7 +5,7 @@
 | Document ID | DOC-REF-001 |
 | Owner | IT Specialist |
 | Status | Living document – grows with every phase |
-| Last reviewed | 2026-11-27 |
+| Last reviewed | 2026-11-30 |
 
 | Term | Meaning |
 |---|---|
@@ -14,7 +14,9 @@
 | **AD DS** | Active Directory Domain Services – Microsoft's on-prem directory for users, computers and Group Policy |
 | **AGDLP** | Accounts → Global groups → Domain Local groups → Permissions; the recommended way to grant access in AD |
 | **AP** | Wireless Access Point |
+| **ASR rules** | Attack surface reduction – Defender rules that block behaviours malware uses (Office starting processes, scripts launching downloads, LSASS access); Audit, Warn or Block |
 | **Autopilot** | Windows service that configures a new laptop from the cloud when the user first signs in |
+| **BEC** | Business e-mail compromise – fraud by e-mail pretending to be a manager or supplier to get a payment; usually no link or attachment |
 | **BitLocker** | Windows full-disk encryption, uses the TPM chip |
 | **Break-glass account** | Emergency cloud admin account excluded from normal controls, used only if normal admin access fails |
 | **Bypass traverse checking** | Windows user right (Everyone by default) that lets a user open a deep path without access to the folders above it |
@@ -22,6 +24,7 @@
 | **Capex / Opex** | Capital expenditure (one-off purchases) / operating expenditure (recurring costs) |
 | **Conditional Access** | Entra ID policies that allow/block sign-in based on user, device, location and risk |
 | **DC** | Domain Controller – server running AD DS |
+| **Defang** | Rewriting a URL, address or IP so it cannot be clicked (`hxxps://evil[.]example`) before it goes into a ticket or report |
 | **DFS-N** | Distributed File System Namespace – a single path (`\corp.techcorp.example\dfs`) in front of one or more file servers |
 | **DHCP failover** | Two DHCP servers sharing a scope so leases continue if one fails |
 | **DHCP relay** | A router/firewall forwarding DHCP broadcasts from a VLAN to a DHCP server in another subnet |
@@ -30,6 +33,7 @@
 | **DSRM** | Directory Services Restore Mode – offline recovery mode of a DC, with its own password set at promotion |
 | **Dynamic group** | Entra ID group whose members are calculated from a rule on user attributes, e.g. `user.department -eq "Finance"` |
 | **EDR** | Endpoint Detection and Response – behaviour-based endpoint security (e.g. Defender for Business) |
+| **EICAR test file** | A harmless standard string every antivirus detects – used to prove detection and alerting work without real malware |
 | **Entra Connect** | Tool that synchronises on-prem AD users to Entra ID (hybrid identity) |
 | **Entra ID** | Microsoft's cloud identity service (formerly Azure AD) |
 | **FSMO** | Flexible Single Master Operation – five AD roles (schema, naming, PDC, RID, infrastructure) held by one DC each |
@@ -39,14 +43,17 @@
 | **GPP** | Group Policy Preferences – GPO items such as drive maps and local groups, with item-level targeting |
 | **Group-based licensing** | Assigning Microsoft 365 licences to a group instead of to each user; nested members are not licensed |
 | **Hot-desking** | Any employee can use any free desk |
+| **HTML smuggling** | An `.htm` attachment that builds the malicious content inside the browser, past mail and URL filters |
 | **Hybrid Entra join** | A device joined to on-prem AD and registered in Entra ID, so it gets GPOs and cloud single sign-on |
 | **Hypercare** | Period of extra on-site support right after go-live |
 | **iDRAC / iLO** | Out-of-band management controller in a server (Dell / HPE) |
 | **Intune** | Microsoft's cloud device management (MDM) service |
+| **IOC** | Indicator of compromise – a sender, domain, URL, IP, file name or hash to search for and block |
 | **Kerberos** | Default AD authentication protocol – ticket based, fails if clocks differ by more than 5 minutes |
 | **Known Folder Move (KFM)** | OneDrive feature that redirects Desktop, Documents and Pictures into OneDrive |
 | **LACP** | Link Aggregation Control Protocol – bundles several cables into one logical link |
 | **LAPS** | Local Administrator Password Solution – unique, rotated local admin password per device |
+| **LSA protection** | Runs LSASS as a protected process so tools cannot read credentials from its memory (`RunAsPPL`) |
 | **MFA** | Multi-factor authentication |
 | **MoSCoW** | Prioritisation: Must, Should, Could, Won't |
 | **MS16-072** | 2016 security update after which user GPOs are read with the computer's credentials – filtered GPOs need Authenticated Users: Read |
@@ -54,6 +61,7 @@
 | **NTFS permissions** | File-system ACLs on folders and files – the real access control behind every TechCorp share |
 | **ODT** | Office Deployment Tool – installs Microsoft 365 Apps from an XML configuration |
 | **OU** | Organisational Unit – a container in AD used to apply GPOs and delegate admin |
+| **Password spray** | Trying one or two common passwords against many accounts – stays under the lockout threshold, unlike brute force |
 | **PDC emulator** | FSMO role holder that is the domain's time source and receives every password change and lockout first |
 | **PHS** | Password hash synchronisation – Entra Connect syncs a hash of the AD password hash so users sign in to M365 with the same password |
 | **PoE+** | Power over Ethernet (802.3at, up to 30 W per port) |
@@ -72,6 +80,8 @@
 | **SRV record** | DNS record that tells clients which host offers a service, e.g. `_ldap._tcp.dc._msdcs` for domain controllers |
 | **SSID** | Wi-Fi network name |
 | **SYSVOL** | Folder replicated between DCs that holds GPO files and logon scripts |
+| **Tabletop exercise** | An incident walked through on paper by the people who would handle it, to test the plan without touching systems |
+| **Tiering (admin)** | Separating admin accounts by what they control (Tier 0 identity, Tier 1 servers, Tier 2 workstations) so a stolen laptop credential cannot reach the domain |
 | **TPM** | Trusted Platform Module – security chip used by BitLocker and Windows Hello |
 | **Trunk** | A switch port carrying multiple VLANs with 802.1Q tags |
 | **UPN** | User Principal Name – sign-in name in the form `user@domain` |

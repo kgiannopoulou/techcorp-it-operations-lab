@@ -1,0 +1,43 @@
+Received: from AM6PR08MB4400.eurprd08.prod.outlook.com (2603:10a6:20b:2c4::8)
+ by DB9PR08MB6600.eurprd08.prod.outlook.com with HTTPS; Wed, 10 Mar 2027
+ 08:30:44 +0000
+Authentication-Results: spf=pass (sender IP is 198.51.100.140)
+ smtp.mailfrom=papyrus-supplies.example; dkim=pass (signature was verified)
+ header.d=papyrus-supplies.example;dmarc=pass action=none
+ header.from=papyrus-supplies.example;compauth=pass reason=100
+Received: from mail.papyrus-supplies.example (198.51.100.140) by
+ AM6PR08MB4400.mail.protection.outlook.com (10.167.16.44) with Microsoft SMTP
+ Server; Wed, 10 Mar 2027 08:30:42 +0000
+Return-Path: <orders@papyrus-supplies.example>
+From: "Papyrus Office Supplies" <orders@papyrus-supplies.example>
+To: <sasha.blouse@techcorp.example>
+Subject: Your order 7781 has been dispatched
+Date: Wed, 10 Mar 2027 10:30:37 +0200
+Message-ID: <order-7781-dispatch@papyrus-supplies.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="b_7781"
+
+--b_7781
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Hello Sasha,
+
+Order 7781 (printer paper A4 x 10, toner TN-2420 x 2) left our warehouse
+this morning and will be delivered on Thursday.
+
+Track it: https://www.papyrus-supplies.example/orders/7781
+
+Papyrus Office Supplies
+--b_7781
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+<html><body>
+<p>Hello Sasha,</p>
+<p>Order 7781 (printer paper A4 x 10, toner TN-2420 x 2) left our warehouse
+this morning and will be delivered on Thursday.</p>
+<p><a href="https://www.papyrus-supplies.example/orders/7781">Track order 7781 on www.papyrus-supplies.example</a></p>
+<p>Papyrus Office Supplies</p>
+</body></html>
+--b_7781--

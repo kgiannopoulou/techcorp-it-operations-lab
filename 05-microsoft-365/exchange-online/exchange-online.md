@@ -18,6 +18,7 @@
 | `info@` | Shared | hange.zoe, sasha.blouse | Website enquiries |
 | `accounts@` | Shared | dot.pixis, nile.dok, hitch.dreyse | Invoices – Finance only (CI-checked) |
 | `dmarc@` | Shared | eren.yeager (Full Access only) | DMARC aggregate reports |
+| `phishing@` (M9) | Shared | eren.yeager (Full Access only) | Messages users report with the Report button |
 | `room-mr1@` / `room-mr2@` | Room (8 / 4 seats) | – | Teams Rooms, auto-accept |
 
 Full Access is granted **per user with auto-mapping**, so the mailbox appears
@@ -44,7 +45,7 @@ Published in this order on the public DNS host (values in
 | Auto-forwarding to external addresses | **Blocked** (outbound spam policy default *Automatic – system controlled* = off) | Defender portal → Anti-spam outbound policy |
 | Mailbox auditing | On by default; confirm `Get-OrganizationConfig \| Select AuditDisabled` = False | – |
 | SMTP AUTH (basic) | Disabled org-wide: `Set-TransportConfig -SmtpClientAuthenticationDisabled $true` | Printers use the connector (§5) |
-| Report message button | Built into new Outlook / OWA; reports go to Microsoft and to IT (a dedicated reporting mailbox follows in Phase 9 – never `support@`, which is for clients) | Defender portal → User reported settings |
+| Report message button | Built into new Outlook / OWA; reports go to Microsoft **and** to the `phishing@` reporting mailbox (M9) – never `support@`, which is for clients. Triage: [phishing-response.md](../../08-cybersecurity/phishing/phishing-response.md) | Defender portal → Settings → Email & collaboration → User reported settings |
 
 ## 4. Creating the mailboxes
 
