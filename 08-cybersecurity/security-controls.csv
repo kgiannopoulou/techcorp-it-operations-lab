@@ -23,5 +23,5 @@ SEC-21,Response,Incident response plan with roles; severities and playbooks,IR p
 SEC-22,Response,Compromised account contained in minutes,Invoke-TechCorpAccountContainment.ps1,BR-10;BR-26,17,07-powershell/security/Invoke-TechCorpAccountContainment.ps1,Automated check
 SEC-23,Response,Incident response practised,Yearly tabletop exercises,BR-26,17,08-cybersecurity/incident-response/tabletop-exercises.md,Designed
 SEC-24,Data,Personal data cannot be copied to USB sticks,U-FinanceHR-RemovableStorage,BR-26,3,03-windows-server/group-policy/gpo-design.md,Designed
-SEC-25,Recovery,Backups that ransomware cannot delete; restores tested,3-2-1 with an offline/immutable copy (M11),BR-20;BR-24,11,09-backup-disaster-recovery/README.md,Planned
+SEC-25,Recovery,Backups that ransomware cannot delete; restores tested,3-2-1-1-0: NAS not domain-joined + offsite copy with 30-day object lock; anomaly check in every backup; restore drill (M10),BR-20;BR-24,11,07-powershell/backup/Invoke-TechCorpRestoreDrill.ps1,Automated check
 SEC-26,Assets,Every device is known and owned,Hardware inventory + live collection,BR-28,1;2,07-powershell/reporting/Get-TechCorpInventoryReport.ps1,Automated check

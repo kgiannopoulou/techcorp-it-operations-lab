@@ -5,7 +5,7 @@ BeforeDiscovery {
     $ps = Join-Path $PSScriptRoot '..'
     $scripts = @(Get-ChildItem -Path $ps -Recurse -Filter '*.ps1' | Where-Object { $_.FullName -notmatch '[\\/]tests[\\/]' } |
         ForEach-Object { @{ Name = $_.Name; Path = $_.FullName } })
-    $changeVerbs = 'Deploy', 'Disable', 'Install', 'New', 'Remove', 'Send', 'Set'
+    $changeVerbs = 'Backup', 'Deploy', 'Disable', 'Install', 'New', 'Remove', 'Restore', 'Send', 'Set'
     $changing = @($scripts | Where-Object { $_.Name.Split('-')[0] -in $changeVerbs })
     $allFiles = @(Get-ChildItem -Path $ps -Recurse -Include '*.ps1', '*.psm1', '*.psd1' | ForEach-Object { @{ Name = $_.Name; Path = $_.FullName } })
 }
@@ -48,7 +48,7 @@ Describe 'File <Name>' -ForEach $allFiles {
     }
 }
 
-Describe 'Module <Name>' -ForEach @(@{ Name = 'TechCorp.Admin' }, @{ Name = 'TechCorp.Security' }) {
+Describe 'Module <Name>' -ForEach @(@{ Name = 'TechCorp.Admin' }, @{ Name = 'TechCorp.Security' }, @{ Name = 'TechCorp.Backup' }) {
     BeforeAll {
         $psd1 = Join-Path $PSScriptRoot "../modules/$Name/$Name.psd1"
         Import-Module $psd1 -Force

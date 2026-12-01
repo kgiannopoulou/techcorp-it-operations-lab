@@ -1,6 +1,6 @@
 # 06 – Helpdesk
 
-**Status:** ⏳ Planned – Phase 8 (M10; Cybersecurity was done first as M9)
+**Status:** ⏳ Planned – Phase 8 (M11; Cybersecurity and Backup & recovery were done first as M9 and M10)
 
 Procedures for supporting users – the *how to help a user* side of the manual. Uses the [ticket template](../15-documentation/templates/ticket-template.md) and the SLAs in [it-responsibilities.md](../00-company-overview/it-responsibilities.md).
 

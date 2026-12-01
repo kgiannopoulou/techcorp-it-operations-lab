@@ -1,0 +1,7 @@
+TestID,Date,SimID,JobID,Environment,RestorePoint,DataLossHours,RestoreSeconds,FilesVerified,Result,Evidence,Notes
+RT-2026-001,2026-12-01,FS-01,BJ-04,Synthetic drill (author PC),BJ-04-TC-FS01-20261201-110000,0.33,0.05,1/1,PASS,16-reports/backup/restore-drill-2026-12-01.md,Single file restored in place
+RT-2026-002,2026-12-01,FS-02,BJ-04,Synthetic drill (author PC),BJ-04-TC-FS01-20261201-110000,0.67,0.21,23/23,PASS,16-reports/backup/restore-drill-2026-12-01.md,Folder restored to a new location and swapped in
+RT-2026-003,2026-12-01,FS-03,BJ-04,Synthetic drill (author PC),BJ-04-TC-FS01-20261201-110000,1.08,0.03,1/1,PASS,16-reports/backup/restore-drill-2026-12-01.md,Previous version restored beside the damaged file
+RT-2026-004,2026-12-01,FS-04,BJ-04,Synthetic drill (author PC),BJ-04-TC-FS01-20261201-110000,2.17,0.10,11/11,PASS,16-reports/backup/restore-drill-2026-12-01.md,Infected 15:00 snapshot flagged by the backup and skipped
+RT-2026-005,2026-12-01,FS-05,BJ-04,Synthetic drill (author PC),-,0,1.00,1/1,PASS,16-reports/backup/restore-drill-2026-12-01.md,Corrupt NAS object found by full verify and repaired from the offsite copy
+RT-2026-006,2026-12-01,FS-06,BJ-04,Synthetic drill (author PC),BJ-04-TC-FS01-20261130-190000,21,0.86,124/124,PASS,16-reports/backup/restore-drill-2026-12-01.md,Whole share from the offsite copy; 21 h of work lost (RPO 24 h) -> BCK-CHG-004

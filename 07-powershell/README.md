@@ -1,6 +1,6 @@
 # 07 – PowerShell
 
-**Status:** 🟡 Milestones 8 and 9 done (administrative and security scripts + Pester tests, CI green) – network diagnostics (M4) · Active Directory (M5) · endpoints and Microsoft 365 (M6) · lab runs against a live domain pending
+**Status:** 🟡 Milestones 8, 9 and 10 done (administrative, security and backup/restore scripts + Pester tests, CI green) – network diagnostics (M4) · Active Directory (M5) · endpoints and Microsoft 365 (M6) · lab runs against a live domain pending
 
 Automation scripts that replace repetitive manual work. Every script has
 comment-based help (`Get-Help <script> -Full`), runs on Windows PowerShell 5.1
@@ -52,7 +52,7 @@ unit tested; the scripts do the I/O.
 
 ### Tests
 
-[tests/](tests/) holds **406 Pester tests** (248 from M8, 158 added in M9; Pester 5 and 6), run in CI on Linux (PowerShell 7)
+[tests/](tests/) holds **514 Pester tests** (248 from M8, 158 added in M9, 108 in M10; Pester 5 and 6), run in CI on Linux (PowerShell 7)
 and Windows (Windows PowerShell 5.1 and PowerShell 7):
 
 | Suite | What it proves |
@@ -63,7 +63,9 @@ and Windows (Windows PowerShell 5.1 and PowerShell 7):
 | `Maintenance.Tests.ps1` | Clean-up on real files (age, pattern, recursion, `-WhatIf`, refusal of drive root and repository); port test against a real listener; health check and daily check on the Windows runner |
 | `TechCorp.Security.Tests.ps1` (M9) | Every security-module function: MIME/QP/RFC 2047 decoding, lookalike domains, phishing indicators and verdict thresholds, inbox rules, event XML, all 16 detection rules and thresholds, baseline operators, privileged-membership comparison |
 | `Security.Tests.ps1` (M9) | The five security scripts on the samples and fixtures; containment with AD/Graph/EXO mocks (order, evidence first, `-WhatIf`, refusals, password never written); hardening live on the Windows runner |
-| `ScriptStandards.Tests.ps1` | The standards table above, for every script in this folder and both modules |
+| `TechCorp.Backup.Tests.ps1` (M10) | Every backup-module function: anomaly rules, GFS retention, RPO status, restore-point choice, recovery objectives; the engine on real files (dedup, incremental, restore, corruption, copy, repair, prune) |
+| `Backup.Tests.ps1` (M10) | The four backup scripts end to end, including the six-failure restore drill |
+| `ScriptStandards.Tests.ps1` | The standards table above, for every script in this folder and all three modules |
 
 AD, Graph and Exchange Online do not exist on a CI runner: the tests replace
 them with stub functions and Pester mocks. That proves **what** a script would
@@ -137,6 +139,38 @@ threshold, baseline operators, privileged-membership comparison) and
 with AD/Graph/EXO mocks: order, evidence before change, `-WhatIf`, refusals,
 password never written; hardening live on the Windows runner).
 
+## Milestone 10 – backup and restore scripts
+
+Create backups, simulate failures and test restoration
+([09-backup-disaster-recovery](../09-backup-disaster-recovery/)). The engine is
+a third module, [TechCorp.Backup](modules/TechCorp.Backup/TechCorp.Backup.psm1)
+(18 functions): a content-addressed repository where every stored file is
+named by its SHA-256, so backups, copies and restores can all be **proven**.
+
+| Script | Job | Runs on | Changes anything? |
+|---|---|---|---|
+| [backup/Backup-TechCorpData.ps1](backup/Backup-TechCorpData.ps1) | Backup job (BJ-04 from `backup-jobs.csv`, or ad hoc): incremental snapshot, offsite copy verified on arrival, GFS retention; FAIL when the new snapshot looks like ransomware | TC-FS01 (lab: any PC) | Yes – `-WhatIf` |
+| [backup/Restore-TechCorpData.ps1](backup/Restore-TechCorpData.ps1) | Restore by snapshot ID or "last clean point before"; into a new folder only (or `-Force -ReplaceOriginal`); damaged objects read from the offsite copy; every file hash-verified; restore record for the ticket | TC-FS01 / admin PC | Yes – `-WhatIf` |
+| [backup/Test-TechCorpBackup.ps1](backup/Test-TechCorpBackup.ps1) | Daily/weekly check: every snapshot restorable (`-Full` re-hashes), RPO per job, offsite copy age, suspicious snapshots, NAS-suite / M365 job history export | Admin PC | No |
+| [backup/Invoke-TechCorpRestoreDrill.ps1](backup/Invoke-TechCorpRestoreDrill.ps1) | Restore drill FS-01 … FS-06 on a synthetic copy of the shares: deletion, overwrite, ransomware, bit rot, site loss → restore, verify, measure RPO/RTO; Markdown report for `16-reports` | Any PC, CI | Only its own sandbox |
+
+```powershell
+# offline - any PC
+./07-powershell/backup/Invoke-TechCorpRestoreDrill.ps1
+./07-powershell/backup/Backup-TechCorpData.ps1 -Source ./some-folder -Job LAB-Share -Repository ./output/nas -CopyTo ./output/offsite
+./07-powershell/backup/Restore-TechCorpData.ps1 -Repository ./output/nas -Job LAB-Share -Include 'Company' -Destination ./output/restore
+# lab / production
+.\Backup-TechCorpData.ps1 -JobId BJ-04 -Repository \\TC-NAS01\backup\files -CopyTo <offsite> -ApplyRetention
+.\Test-TechCorpBackup.ps1 -Repository \\TC-NAS01\backup\files -CopyRepository <offsite> -JobHistoryCsv <suite export>
+```
+
+Tests: `TechCorp.Backup.Tests.ps1` (anomaly rules, GFS retention incl. ISO
+weeks and lock period, job status vs RPO, restore-point choice, recovery
+objectives; the engine on real files: dedup, incremental, exclusions,
+restore with timestamps, include, `-Force`, corrupt/missing objects, copy,
+fallback restore, repair, prune) and `Backup.Tests.ps1` (the four scripts end
+to end, including the full drill, which also runs as its own CI step).
+
 ## Earlier milestones' scripts
 
 | Script | Purpose | Changes anything? |
@@ -192,5 +226,4 @@ for the lab (the fictional domain cannot be verified).
 | Licence report (assigned vs `employees.csv`, unused licences) – needs the lab tenant | M7 / M12 |
 | BitLocker / Defender / patch-level status report from Intune | M7 |
 | Entra sign-in / audit log weekly export (SEC-CHG-001); DC event forwarding | M12 |
-| Backup job and restore-test report | M11 |
 | First run of every M8 script against the lab domain, with the CSV/HTML evidence in `16-reports/` | M5 lab |

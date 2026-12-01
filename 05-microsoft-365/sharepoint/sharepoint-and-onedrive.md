@@ -77,5 +77,5 @@ The tenant setting is the **ceiling**; each site may be stricter, never looser
 ## 5. Not yet
 
 - Sensitivity labels and DLP for HR/Finance (Purview, included in BP) – Phase 9.
-- Backup of M365 data (BR-20 – Microsoft's retention is not a backup) – Phase 10.
+- Backup of M365 data (BR-20 – Microsoft's retention is not a backup) – M10: jobs BJ-08/09, [RP-04](../../09-backup-disaster-recovery/recovery-procedures/rp-04-microsoft-365-restore.md).
 - Migrating the Company share to the intranet – a project after go-live.

@@ -18,7 +18,9 @@ Describe 'Get-TcRepoRoot / Import-TcData' {
         @{ Name = 'employees'; Min = 20 }, @{ Name = 'inventory'; Min = 100 }, @{ Name = 'departments'; Min = 7 },
         @{ Name = 'groups'; Min = 10 }, @{ Name = 'ous'; Min = 20 }, @{ Name = 'server-roles'; Min = 4 },
         @{ Name = 'admin-accounts'; Min = 2 }, @{ Name = 'cloud-admins'; Min = 3 }, @{ Name = 'privileged-access'; Min = 15 },
-        @{ Name = 'hardening-baseline'; Min = 20 }, @{ Name = 'asr-rules'; Min = 15 }
+        @{ Name = 'hardening-baseline'; Min = 20 }, @{ Name = 'asr-rules'; Min = 15 },
+        @{ Name = 'folders'; Min = 10 }, @{ Name = 'backup-jobs'; Min = 10 }, @{ Name = 'failure-simulations'; Min = 12 },
+        @{ Name = 'restore-test-log'; Min = 6 }
     ) {
         @(Import-TcData $Name).Count | Should -BeGreaterOrEqual $Min
     }

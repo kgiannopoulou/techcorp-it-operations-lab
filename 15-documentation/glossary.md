@@ -5,13 +5,15 @@
 | Document ID | DOC-REF-001 |
 | Owner | IT Specialist |
 | Status | Living document – grows with every phase |
-| Last reviewed | 2026-11-30 |
+| Last reviewed | 2026-12-01 |
 
 | Term | Meaning |
 |---|---|
 | **3-2-1 backup** | 3 copies of data, on 2 different media, 1 offsite |
+| **3-2-1-1-0** | 3-2-1 plus 1 immutable or offline copy and 0 errors after verification (restore-tested) |
 | **ABE** | Access-based enumeration – a share only lists the folders and files the user can open |
 | **AD DS** | Active Directory Domain Services – Microsoft's on-prem directory for users, computers and Group Policy |
+| **Authoritative restore** | Restoring AD objects from a backup and marking them so replication overwrites the newer (deleted) state on the other DCs – `ntdsutil` in DSRM |
 | **AGDLP** | Accounts → Global groups → Domain Local groups → Permissions; the recommended way to grant access in AD |
 | **AP** | Wireless Access Point |
 | **ASR rules** | Attack surface reduction – Defender rules that block behaviours malware uses (Office starting processes, scripts launching downloads, LSASS access); Audit, Warn or Block |
@@ -41,12 +43,14 @@
 | **gMSA** | Group Managed Service Account – a service account whose long password AD rotates automatically |
 | **GPO** | Group Policy Object – a set of settings applied to users/computers in AD |
 | **GPP** | Group Policy Preferences – GPO items such as drive maps and local groups, with item-level targeting |
+| **GFS retention** | Grandfather-father-son: keep daily, weekly and monthly restore points for different lengths of time |
 | **Group-based licensing** | Assigning Microsoft 365 licences to a group instead of to each user; nested members are not licensed |
 | **Hot-desking** | Any employee can use any free desk |
 | **HTML smuggling** | An `.htm` attachment that builds the malicious content inside the browser, past mail and URL filters |
 | **Hybrid Entra join** | A device joined to on-prem AD and registered in Entra ID, so it gets GPOs and cloud single sign-on |
 | **Hypercare** | Period of extra on-site support right after go-live |
 | **iDRAC / iLO** | Out-of-band management controller in a server (Dell / HPE) |
+| **Immutable backup / object lock** | A copy that cannot be changed or deleted by anyone until its lock date – the copy ransomware cannot reach |
 | **Intune** | Microsoft's cloud device management (MDM) service |
 | **IOC** | Indicator of compromise – a sender, domain, URL, IP, file name or hash to search for and block |
 | **Kerberos** | Default AD authentication protocol – ticket based, fails if clocks differ by more than 5 minutes |
@@ -80,8 +84,10 @@
 | **SRV record** | DNS record that tells clients which host offers a service, e.g. `_ldap._tcp.dc._msdcs` for domain controllers |
 | **SSID** | Wi-Fi network name |
 | **SYSVOL** | Folder replicated between DCs that holds GPO files and logon scripts |
+| **Snapshot (backup)** | One restore point: the list of files and their hashes at a moment in time |
 | **Tabletop exercise** | An incident walked through on paper by the people who would handle it, to test the plan without touching systems |
 | **Tiering (admin)** | Separating admin accounts by what they control (Tier 0 identity, Tier 1 servers, Tier 2 workstations) so a stolen laptop credential cannot reach the domain |
+| **Tombstone lifetime** | How long AD keeps deleted objects (180 days) – no DC may be restored from a backup older than this |
 | **TPM** | Trusted Platform Module – security chip used by BitLocker and Windows Hello |
 | **Trunk** | A switch port carrying multiple VLANs with 802.1Q tags |
 | **UPN** | User Principal Name – sign-in name in the form `user@domain` |

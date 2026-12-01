@@ -22,7 +22,7 @@ security budget is Microsoft 365 Business Premium and one IT person.
   containment script for compromised accounts, a week of synthetic security
   events with 16 detection rules, three tabletop exercises, six scenarios.
 
-Cybersecurity was done as M9 on request; helpdesk moves to M10 (the same
+Cybersecurity was done as M9 on request; helpdesk moves to M10 – later M11 (the same
 kind of swap as M8/M7).
 
 ## What went well
@@ -71,5 +71,5 @@ kind of swap as M8/M7).
 | Phishing-resistant MFA and Conditional Access (fixes SC-SEC-001 root cause) | M7 | ☐ |
 | MFA on the VPN (SC-SEC-006) | M7 / M12 | ☐ |
 | Forward DC security events off the DCs; Entra log export script | M12 monitoring | ☐ |
-| Offline / immutable backup copy, quarterly restore test | M11 | ☐ |
+| Offline / immutable backup copy, quarterly restore test | M10 | ☑ |
 | Run the scripts against the lab domain and tenant; hold TT-01 | 16-reports, lab | ☐ |

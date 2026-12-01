@@ -5,7 +5,7 @@
 | Document ID | SC-REF-001 |
 | Owner | IT Specialist |
 | Status | Living document |
-| Last reviewed | 2026-11-30 |
+| Last reviewed | 2026-12-01 |
 
 Every practical problem in the lab, by area. **Status** is honest: *Designed*
 means the scenario and its expected investigation are written; *Solved* means
@@ -45,6 +45,12 @@ I actually performed it in the lab and attached evidence.
 | [SC-SEC-004](security/sc-sec-004-laptop-lost-on-metro.md) | A laptop was stolen on the metro – do we have to tell the authority? | ⭐⭐ | 9 – Cybersecurity (M9) | Designed |
 | [SC-SEC-005](security/sc-sec-005-sales-files-locked.md) | Every file in the Sales folder ends in ".locked" | ⭐⭐⭐ | 9 – Cybersecurity (M9) | Designed |
 | [SC-SEC-006](security/sc-sec-006-domain-admins-saturday.md) | Saturday 02:13 – a salesperson became Domain Admin | ⭐⭐⭐ | 9 – Cybersecurity (M9) | Designed |
+| [SC-BCK-001](backup/sc-bck-001-budget-saved-over.md) | "I saved over the 2027 budget – the totals are gone" | ⭐ | 10 – Backup & recovery (M10) | Designed |
+| [SC-BCK-002](backup/sc-bck-002-green-backup-empty-restore.md) | The backup has been green for six weeks – and the restore is empty | ⭐⭐ | 10 – Backup & recovery (M10) | Designed |
+| [SC-BCK-003](backup/sc-bck-003-dc01-will-not-boot.md) | TC-DC01 does not boot after patch night – "just restore last night's backup?" | ⭐⭐⭐ | 10 – Backup & recovery (M10) | Designed |
+| [SC-BCK-004](backup/sc-bck-004-offsite-copy-failing.md) | The offsite copy has not run for nine days and nobody noticed | ⭐⭐ | 10 – Backup & recovery (M10) | Designed |
+| [SC-BCK-005](backup/sc-bck-005-backups-encrypted-too.md) | Ransomware – and the backup share is encrypted too | ⭐⭐⭐ | 10 – Backup & recovery (M10) | Designed |
+| [SC-BCK-006](backup/sc-bck-006-teams-files-gone-100-days.md) | "The client mock-ups in our Team channel are gone – we last used them in August" | ⭐⭐ | 10 – Backup & recovery (M10) | Designed |
 
 ## Counts
 
@@ -58,3 +64,4 @@ I actually performed it in the lab and attached evidence.
 | Security | 6 | 0 |
 | Infrastructure | 1 | 0 |
 | Automation | 5 | 0 |
+| Backup & recovery | 6 | 0 |

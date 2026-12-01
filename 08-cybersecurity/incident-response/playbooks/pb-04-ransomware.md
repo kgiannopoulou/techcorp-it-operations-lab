@@ -28,7 +28,7 @@ Defender *ransomware activity* alert; many users report "my files won't open".
 | Question | Where |
 |---|---|
 | Which folders, how many files, since when? | FSRM / file timestamps; `Get-ChildItem -Recurse \| Where LastWriteTime -gt <start>` |
-| Are backups and shadow copies intact? | `vssadmin list shadows /for=D:`; backup console and the **offline / immutable copy** (M11) |
+| Are backups and shadow copies intact? | `vssadmin list shadows /for=D:`; backup console and the **offline / immutable copy** (M10); `Test-TechCorpBackup.ps1` flags snapshots that already contain encrypted files |
 | Was data stolen before encryption ("double extortion")? | Firewall logs for large uploads from the device; Defender timeline |
 | Personal data involved? | HR / Finance folders → GDPR 72 h clock (incident-response-plan.md §7) |
 | How did it get in? | The device's timeline: phishing, RDP, USB, vulnerable software |
@@ -52,4 +52,4 @@ stopped it from spreading further, what would have stopped it earlier
 macro rules).
 
 Related: [file-server.md](../../../03-windows-server/file-services/file-server.md) (shadow copies, file screens) ·
-[SC-SEC-005](../../../14-scenarios/security/sc-sec-005-sales-files-locked.md) · M11 backup and DR
+[SC-SEC-005](../../../14-scenarios/security/sc-sec-005-sales-files-locked.md) · M10 backup and recovery: [RP-06](../../../09-backup-disaster-recovery/recovery-procedures/rp-06-ransomware-and-site-recovery.md)

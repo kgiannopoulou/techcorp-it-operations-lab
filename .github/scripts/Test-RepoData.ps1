@@ -213,6 +213,86 @@ foreach ($a in $cloudAdmins) {
     }
 }
 
+# ---------- Backup data (M10): job register, failure simulations, restore-test log ----------
+$hostNames = @{}
+foreach ($a in $inventory) { if ($a.Hostname) { $hostNames[$a.Hostname] = $true } }
+function Get-RetentionMaxAge([string]$Text) {
+    # D14;W8;M12;L30 -> longest age in days a restore point can reach, or -1 when malformed
+    $d = 0; $w = 0; $m = 0
+    foreach ($part in $Text.Split(';')) {
+        if ($part -notmatch '^([DWML])(\d+)$') { return -1 }
+        switch ($Matches[1]) { 'D' { $d = [int]$Matches[2] } 'W' { $w = [int]$Matches[2] } 'M' { $m = [int]$Matches[2] } }
+    }
+    if ($d + $w + $m -eq 0) { return -1 }
+    return [math]::Max($d, [math]::Max($w * 7, $m * 31))
+}
+
+$backupJobs = @(Import-Csv (Join-Path $Root '09-backup-disaster-recovery/backup-strategy/backup-jobs.csv'))
+$backupJobs | Group-Object JobID | Where-Object Count -gt 1 | ForEach-Object { Add-Failure "backup-jobs.csv: duplicate JobID $($_.Name)" }
+$jobById = @{}
+foreach ($j in $backupJobs) {
+    $id = $j.JobID
+    $jobById[$id] = $j
+    if ($id -notmatch '^BJ-\d{2}$') { Add-Failure "backup-jobs.csv: bad JobID '$id'" }
+    if ($j.System -ne 'M365' -and -not $hostNames.ContainsKey($j.System)) { Add-Failure "backup-jobs.csv: $id system '$($j.System)' is not in hardware-inventory.csv" }
+    if ($j.Primary -like 'TC-*' -and -not $hostNames.ContainsKey($j.Primary)) { Add-Failure "backup-jobs.csv: $id primary target '$($j.Primary)' is not in hardware-inventory.csv" }
+    foreach ($br in $j.Requirement.Split(';')) { if (-not $knownBr.ContainsKey($br)) { Add-Failure "backup-jobs.csv: $id requirement '$br' is not in business-requirements.md" } }
+    $rpo = 0.0; $rto = 0.0
+    if (-not [double]::TryParse($j.RpoHours, [ref]$rpo) -or $rpo -le 0) { Add-Failure "backup-jobs.csv: $id RpoHours '$($j.RpoHours)' must be a positive number" }
+    if (-not [double]::TryParse($j.RtoHours, [ref]$rto) -or $rto -le 0) { Add-Failure "backup-jobs.csv: $id RtoHours '$($j.RtoHours)' must be a positive number" }
+    if ($j.Requirement -match 'BR-21' -and $rpo -gt 24) { Add-Failure "backup-jobs.csv: $id claims BR-21 but its RPO is $rpo h (BR-21: <= 24 h)" }
+    if ($j.Requirement -match 'BR-22' -and $rto -gt 8) { Add-Failure "backup-jobs.csv: $id claims BR-22 but its RTO is $rto h (BR-22: <= 1 business day)" }
+    if (-not (Test-Path (Join-Path $Root $j.Runbook))) { Add-Failure "backup-jobs.csv: $id runbook '$($j.Runbook)' does not exist" }
+    $keepDays = Get-RetentionMaxAge $j.Retention
+    if ($keepDays -lt 0) { Add-Failure "backup-jobs.csv: $id retention '$($j.Retention)' is malformed (e.g. D14;W8;M12;L30)" }
+    if ($j.CopyRetention -ne '-' -and (Get-RetentionMaxAge $j.CopyRetention) -lt 0) { Add-Failure "backup-jobs.csv: $id copy retention '$($j.CopyRetention)' is malformed" }
+    if ($j.Data -match 'AD database|system state' -or $j.Name -match 'system state') {
+        foreach ($r in @($j.Retention, $j.CopyRetention) | Where-Object { $_ -ne '-' }) {
+            if ((Get-RetentionMaxAge $r) -ge 180) { Add-Failure "backup-jobs.csv: $id keeps AD data for $(Get-RetentionMaxAge $r) days ($r) - must stay below the 180-day tombstone lifetime" }
+        }
+    }
+    if (-not $j.Schedule -or -not $j.LabMethod) { Add-Failure "backup-jobs.csv: $id needs a Schedule and a LabMethod" }
+}
+
+$simulations = @(Import-Csv (Join-Path $Root '09-backup-disaster-recovery/restore-testing/failure-simulations.csv'))
+$simulations | Group-Object SimID | Where-Object Count -gt 1 | ForEach-Object { Add-Failure "failure-simulations.csv: duplicate SimID $($_.Name)" }
+$drillText = Get-Content -Raw -Encoding UTF8 (Join-Path $Root '07-powershell/backup/Invoke-TechCorpRestoreDrill.ps1')
+$simById = @{}
+foreach ($s in $simulations) {
+    $id = $s.SimID
+    $simById[$id] = $s
+    if ($id -notmatch '^FS-\d{2}$') { Add-Failure "failure-simulations.csv: bad SimID '$id'" }
+    if (-not (Test-Path (Join-Path $Root $s.Runbook))) { Add-Failure "failure-simulations.csv: $id runbook '$($s.Runbook)' does not exist" }
+    foreach ($jid in $s.JobID.Split(';')) {
+        if (-not $jobById.ContainsKey($jid)) { Add-Failure "failure-simulations.csv: $id job '$jid' is not in backup-jobs.csv"; continue }
+        if ([double]$s.RpoHours -lt [double]$jobById[$jid].RpoHours) { Add-Failure "failure-simulations.csv: $id promises RPO $($s.RpoHours) h but job $jid only achieves $($jobById[$jid].RpoHours) h" }
+    }
+    if ($s.Automated -notin 'Yes', 'No') { Add-Failure "failure-simulations.csv: $id Automated must be Yes or No" }
+    $expectedStatus = if ($s.Automated -eq 'Yes') { 'Automated drill' } else { 'Planned (lab)' }
+    if ($s.Status -notin 'Automated drill', 'Planned (lab)', 'Performed (lab)') { Add-Failure "failure-simulations.csv: $id status '$($s.Status)'" }
+    elseif ($s.Automated -eq 'Yes' -and $s.Status -ne $expectedStatus) { Add-Failure "failure-simulations.csv: $id is automated but its status is '$($s.Status)'" }
+    if ($s.Automated -eq 'Yes' -and $drillText -notmatch "'$id'") { Add-Failure "failure-simulations.csv: $id is automated but Invoke-TechCorpRestoreDrill.ps1 does not implement it" }
+}
+
+$restoreLog = @(Import-Csv (Join-Path $Root '09-backup-disaster-recovery/restore-testing/restore-test-log.csv'))
+$restoreLog | Group-Object TestID | Where-Object Count -gt 1 | ForEach-Object { Add-Failure "restore-test-log.csv: duplicate TestID $($_.Name)" }
+foreach ($t in $restoreLog) {
+    $id = $t.TestID
+    if ($id -notmatch '^RT-\d{4}-\d{3}$') { Add-Failure "restore-test-log.csv: bad TestID '$id'" }
+    $date = [datetime]::MinValue
+    if (-not [datetime]::TryParseExact($t.Date, 'yyyy-MM-dd', [Globalization.CultureInfo]::InvariantCulture, [Globalization.DateTimeStyles]::None, [ref]$date)) { Add-Failure "restore-test-log.csv: $id date '$($t.Date)' is not yyyy-MM-dd" }
+    if (-not $simById.ContainsKey($t.SimID)) { Add-Failure "restore-test-log.csv: $id simulation '$($t.SimID)' is not in failure-simulations.csv" }
+    if (-not $jobById.ContainsKey($t.JobID)) { Add-Failure "restore-test-log.csv: $id job '$($t.JobID)' is not in backup-jobs.csv" }
+    if ($t.Environment -notin 'Synthetic drill (author PC)', 'Synthetic drill (CI)', 'Lab', 'Production') { Add-Failure "restore-test-log.csv: $id environment '$($t.Environment)'" }
+    if ($t.Result -notin 'PASS', 'FAIL') { Add-Failure "restore-test-log.csv: $id result '$($t.Result)' (PASS / FAIL)" }
+    if ($t.FilesVerified -notmatch '^\d+/\d+$') { Add-Failure "restore-test-log.csv: $id FilesVerified '$($t.FilesVerified)' must be n/m" }
+    elseif ($t.Result -eq 'PASS' -and ($t.FilesVerified.Split('/')[0] -ne $t.FilesVerified.Split('/')[1])) { Add-Failure "restore-test-log.csv: $id is PASS but only $($t.FilesVerified) files verified" }
+    if (-not (Test-Path (Join-Path $Root $t.Evidence))) { Add-Failure "restore-test-log.csv: $id evidence '$($t.Evidence)' does not exist" }
+}
+foreach ($s in $simulations | Where-Object Automated -eq 'Yes') {
+    if (-not @($restoreLog | Where-Object { $_.SimID -eq $s.SimID -and $_.Result -eq 'PASS' })) { Add-Failure "restore-test-log.csv: automated simulation $($s.SimID) has no passing test recorded" }
+}
+
 # ---------- Markdown relative links ----------
 $mdFiles = Get-ChildItem -Path $Root -Recurse -File -Filter '*.md' |
     Where-Object { $_.FullName -notmatch '[\\/](node_modules|\.git)[\\/]' }

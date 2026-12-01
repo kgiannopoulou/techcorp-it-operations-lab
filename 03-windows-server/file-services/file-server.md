@@ -111,7 +111,8 @@ the namespace folder is `IT`, and what actually keeps people out is NTFS
    ```
 
    Users restore their own files via *Properties → Previous Versions*. Shadow
-   copies are **not a backup** (same disk, same server) – backups are Phase 10 (BR-20).
+   copies are **not a backup** (same disk, same server) – backups are job BJ-04 in
+   [backup-jobs.csv](../../09-backup-disaster-recovery/backup-strategy/backup-jobs.csv) (M10, BR-20).
 
 ## Verification
 

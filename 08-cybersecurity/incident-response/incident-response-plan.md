@@ -65,7 +65,7 @@ flowchart LR
 
 | Phase | TechCorp specifics |
 |---|---|
-| **Prepare** | This plan, the playbooks, the incident card, break-glass accounts tested, backups with an offline copy (M11), logging (security-logging.md), tabletop exercises yearly |
+| **Prepare** | This plan, the playbooks, the incident card, break-glass accounts tested, backups with an immutable offsite copy (M10, [backup strategy](../../09-backup-disaster-recovery/backup-strategy/backup-strategy.md)), logging (security-logging.md), tabletop exercises yearly |
 | **Detect & analyse** | Sources: user calls, `phishing@`, Defender alerts (e-mail to `it@`), daily event review, access review. Open an incident record **at once**: time, who reported, what is known |
 | **Contain** | Short-term first (isolate the device in Defender, revoke sessions, disable the account), evidence before cleanup where it does not cost time |
 | **Eradicate** | Remove the cause: malware, attacker's inbox rules / MFA methods / app consents, the vulnerability |

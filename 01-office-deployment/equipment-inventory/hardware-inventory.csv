@@ -8,7 +8,7 @@ TC-HV01,TC-HV01,Server,1U rack server,"1x 16-core CPU, 128 GB RAM, 4x 1.92 TB SS
 TC-DC01,TC-DC01,Virtual server,Windows Server 2025 Standard VM,"2 vCPU, 4 GB RAM, 80 GB – AD DS, DNS",IT,TC-HV01,30,10.10.30.11,,Planned,VirtualBox VM
 TC-DC02,TC-DC02,Virtual server,Windows Server 2025 Standard VM,"2 vCPU, 4 GB RAM, 80 GB – AD DS, DNS (second DC)",IT,TC-HV01,30,10.10.30.12,,Planned,VirtualBox VM
 TC-FS01,TC-FS01,Virtual server,Windows Server 2025 Standard VM,"4 vCPU, 8 GB RAM, 80 GB OS + 1 TB data – File server, DFS-N",IT,TC-HV01,30,10.10.30.20,,Planned,VirtualBox VM
-TC-NAS01,TC-NAS01,NAS,4-bay rackmount NAS,"4x 8 TB RAID5 (~24 TB), 2x 1GbE – backup target, cloud sync",IT,Comms room rack U3,30,10.10.30.30,3,Planned,VirtualBox VM with second virtual disk
+TC-NAS01,TC-NAS01,NAS,4-bay rackmount NAS,"4x 8 TB RAID5 (~24 TB), 2x 1GbE – backup target (not domain-joined), immutable cloud copy",IT,Comms room rack U3,30,10.10.30.30,3,Planned,VirtualBox VM with second virtual disk
 TC-UPS01,TC-UPS01,UPS,2U line-interactive UPS 1500 VA,"Network card, ~20 min at rack load",IT,Comms room rack U1-U2,10,10.10.10.5,2,Planned,n/a – shutdown tested via script
 TC-PRN01,TC-PRN01,Printer,A4 colour laser MFP,"Print/copy/scan-to-e-mail, duplex, card release",Shared,Open-plan print area,40,10.10.40.10,3,Planned,Virtual printer / PDF printer queue
 TC-PRN02,TC-PRN02,Printer,A4 mono laser printer,"Duplex, network",Finance,Finance office,40,10.10.40.11,3,Planned,Virtual printer queue

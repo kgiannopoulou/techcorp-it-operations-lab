@@ -5,7 +5,7 @@
 > the IT operations manual I am building as I set up and run its environment.
 
 [![Docs CI](https://github.com/kgiannopoulou/techcorp-it-operations-lab/actions/workflows/docs-ci.yml/badge.svg)](https://github.com/kgiannopoulou/techcorp-it-operations-lab/actions/workflows/docs-ci.yml)
-![Status](https://img.shields.io/badge/status-Milestone%209%20docs%20complete-blue)
+![Status](https://img.shields.io/badge/status-Milestone%2010%20backup%20%26%20recovery-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 | 20 | 12 | 100+ | 1 |
@@ -36,17 +36,17 @@ Full details: [00-company-overview](00-company-overview/).
 | [03-windows-server](03-windows-server/) | Server builds, AD DS, DNS, OUs, AGDLP groups, users, GPOs, file server, NTFS permissions (CSV-driven, CI-tested) | 🟡 Milestone 5 – lab evidence pending |
 | [04-endpoint-management](04-endpoint-management/) | Laptop build, hybrid join, BitLocker, app catalogue, drivers, print server, desks and meeting rooms | 🟡 Milestone 6 – lab evidence pending |
 | [05-microsoft-365](05-microsoft-365/) | Tenant, Entra Connect, licensing, Exchange Online, Teams, SharePoint, OneDrive (Intune/CA in M7) | 🟡 Milestone 6 – lab tenant pending |
-| [06-helpdesk](06-helpdesk/) | Ticketing process and user-support procedures | ⏳ Planned |
-| [07-powershell](07-powershell/) | Admin scripts (joiner/leaver, reports, health checks), security scripts (phishing triage, event review, hardening, access review, containment), shared modules, Pester tests | 🟡 Milestones 8–9 – lab runs pending |
+| [06-helpdesk](06-helpdesk/) | Ticketing process and user-support procedures | ⏳ Planned (M11) |
+| [07-powershell](07-powershell/) | Admin scripts (joiner/leaver, reports, health checks), security scripts (phishing triage, event review, hardening, access review, containment), backup/restore engine and restore drill, shared modules, Pester tests | 🟡 Milestones 8–10 – lab runs pending |
 | [08-cybersecurity](08-cybersecurity/) | Control register, Defender + ASR, hardening baseline, access control, phishing investigation, IR plan + playbooks, security logging | 🟡 Milestone 9 – lab evidence pending |
-| [09-backup-disaster-recovery](09-backup-disaster-recovery/) | Backup strategy, restore tests, recovery procedures | ⏳ Planned |
+| [09-backup-disaster-recovery](09-backup-disaster-recovery/) | 3-2-1-1-0 strategy, backup job register, DR plan, 6 recovery runbooks, 12 failure simulations, restore-test log; automated restore drill (6/6 PASS) | 🟡 Milestone 10 – lab restores pending |
 | [10-monitoring-maintenance](10-monitoring-maintenance/) | Network / server monitoring, health checks | ⏳ Planned |
 | [11-it-asset-management](11-it-asset-management/) | Hardware inventory lifecycle, licences, warranties | ⏳ Planned |
 | [12-policies-procedures](12-policies-procedures/) | Onboarding, offboarding, access management, AUP, change management | ⏳ Planned |
 | [13-maintenance-calendar](13-maintenance-calendar/) | Daily / weekly / monthly / quarterly / yearly tasks | ⏳ Planned |
-| [14-scenarios](14-scenarios/) | Practical support challenges, solved and written up | 🟡 32 designed |
+| [14-scenarios](14-scenarios/) | Practical support challenges, solved and written up | 🟡 38 designed |
 | [15-documentation](15-documentation/) | Standards, templates, diagrams, screenshots, glossary, lessons learned | ✅ Milestone 1 |
-| [16-reports](16-reports/) | Deployment, incident and maintenance reports | ⏳ Planned |
+| [16-reports](16-reports/) | Deployment, incident and maintenance reports | 🟡 First restore-drill report (M10) |
 
 ### Organisational rule
 
@@ -65,7 +65,7 @@ has exactly one home:
 The project is built in milestones. The foundation (Milestones 1–3) comes first;
 after that each of the 12 training phases is delivered as its own milestone
 (Phases 2–3 – Windows Server and Active Directory – together as M5, Phases 4–5 –
-workstations and Microsoft 365 – together as M6).
+workstations and Microsoft 365 – together as M6; some phases were done earlier on request).
 See [ROADMAP.md](ROADMAP.md) for the full plan and exit criteria.
 
 | Milestone | Scope | Status |
@@ -79,7 +79,8 @@ See [ROADMAP.md](ROADMAP.md) for the full plan and exit criteria.
 | M7 | Intune, MFA & Conditional Access | ⏳ Next |
 | M8 | PowerShell administration – joiner/leaver, stale accounts, password expiry, inventory, server health, clean-up, daily check, Pester tests in CI | 🟡 Scripts + tests done, lab runs pending |
 | M9 | Cybersecurity – security controls, Defender/ASR, hardening, phishing investigation, incident response, log review, scripts + tests | 🟡 Docs + scripts done, lab evidence pending |
-| M10+ | Training phases 8, 10–12 (helpdesk, backup & DR, monitoring, policies → capstone) | ⏳ Planned |
+| M10 | Backup & recovery – 3-2-1-1-0 strategy, job register, backup/restore scripts, 12 failure simulations, automated restore drill, DR plan + runbooks, restore-test log | 🟡 Drill + docs done, lab restores pending |
+| M11+ | Training phases 8, 11–12 (helpdesk, monitoring, policies → capstone) | ⏳ Planned |
 
 ## How the lab is built
 

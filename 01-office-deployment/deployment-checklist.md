@@ -68,7 +68,7 @@ Procedures: [04-endpoint-management](../04-endpoint-management/).
 - [ ] TC-FS01 print server: TC-PRN01 printing and scan-to-e-mail (connector); TC-PRN02 restricted to Finance
 - [ ] Meeting rooms: Teams call test with screen share
 
-## 6. Data protection (Phase 10)
+## 6. Data protection (Phase 10 – [09-backup-disaster-recovery](../09-backup-disaster-recovery/))
 
 - [ ] Nightly backup of VMs to TC-NAS01; offsite copy to cloud
 - [ ] Microsoft 365 backup configured

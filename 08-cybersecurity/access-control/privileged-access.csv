@@ -4,7 +4,7 @@ AD,Enterprise Admins,,hange.zoe,Empty by default (SEC-CHG-003) - adm- account ad
 AD,Schema Admins,,hange.zoe,Empty by default (SEC-CHG-003) - added only for a schema update
 AD,Administrators,Administrator;adm-eren.yeager,hange.zoe,Domain built-in group: via Domain Admins / Enterprise Admins nesting
 AD,Account Operators,,hange.zoe,Legacy operator group - must stay empty
-AD,Backup Operators,,hange.zoe,Must stay empty - the backup service account gets rights on the servers it backs up (M11)
+AD,Backup Operators,,hange.zoe,Must stay empty - the backup suite uses a local account on TC-HV01, not a domain account (M10, BCK-CHG-001)
 AD,Server Operators,,hange.zoe,Legacy operator group - must stay empty
 AD,Print Operators,,hange.zoe,Can load drivers on DCs - must stay empty
 AD,DnsAdmins,,hange.zoe,Can run code on DCs - DNS is managed with adm- (Domain Admins)

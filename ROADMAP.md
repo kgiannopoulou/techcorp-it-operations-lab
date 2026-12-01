@@ -120,7 +120,7 @@ a live domain (needs the M5 lab).
 
 ### 🟡 Milestone 9 – Cybersecurity (Training Phase 9) – controls, procedures and scripts complete, lab evidence pending
 
-Done before helpdesk (Phase 8, now M10) on request.
+Done before helpdesk (Phase 8, now M11) on request.
 
 - [x] Control register: 26 controls traced to BR-xx and CIS Controls v8, each with a verification (CI-checked)
 - [x] Endpoint protection: Defender for Business onboarding, antivirus policy, 16 ASR rules (14 Block, 2 Audit) as data → GPO `C-AllComputers-Defender`
@@ -137,9 +137,28 @@ procedure, a reported phishing message gets a decision within an hour, and
 the first 15 minutes of each incident type are written down and rehearsed.
 *Remaining:* lab execution, simulation and tabletop evidence.
 
+### 🟡 Milestone 10 – Backup and recovery (Training Phase 10) – backups, failure simulations and restore drill complete, lab restores pending
+
+Done before helpdesk (Phase 8, now M11) on request: *create backups, simulate failures and test restoration*.
+
+- [x] Backup strategy 3-2-1-1-0: what is (and is not) backed up, where, retention (GFS), protection of the backups from ransomware, monitoring, cost vs BR-31
+- [x] Job register `backup-jobs.csv` – 11 jobs (VM images, file shares, AD system state, GPOs, Microsoft 365, firewall/switch configs) with RPO/RTO, retention, runbook and lab method (CI-checked, incl. AD backups ≤ tombstone lifetime)
+- [x] Backup engine `TechCorp.Backup` (18 functions): content-addressed, SHA-256-verified, incremental snapshots, offsite copy, GFS retention, ransomware anomaly check, repair from the copy
+- [x] Scripts: `Backup-TechCorpData.ps1`, `Restore-TechCorpData.ps1` (last clean point, restore beside, hash proof), `Test-TechCorpBackup.ps1` (daily/weekly check), `Invoke-TechCorpRestoreDrill.ps1`
+- [x] 12 failure simulations (FS-01 … FS-12); the six file-level ones **performed** by the automated drill – 6/6 recovered within RPO/RTO, every file verified by hash ([report](16-reports/backup/restore-drill-2026-12-01.md)), drill runs in CI on every push
+- [x] Disaster recovery plan (declaration, recovery order, objectives per service, cloud restore times) and six runbooks RP-01 … RP-06
+- [x] Restore-test plan (quarterly, BR-24) and log (CI-checked evidence links); 108 new Pester tests (514 in total, CI green on Linux and Windows); 6 scenarios designed (SC-BCK-001 … 006); lessons learned; design changes BCK-CHG-001 … 005
+- [ ] Lab restores FS-07 … FS-12 (DC rebuild, AD objects, VM image, host loss, Microsoft 365, firewall) performed and logged; DR-TT-01 tabletop held; scenarios moved to *Solved*
+
+**Exit criteria:** every job has an RPO, an RTO and a runbook; a damaged,
+deleted or encrypted file comes back proven identical within its targets;
+backups cannot be deleted with a domain credential; and restore tests are
+performed and recorded, not just planned. *Remaining:* lab restores of VMs,
+AD, Microsoft 365 and the network, and the DR tabletop.
+
 ## Training phases (Milestone 4 onwards)
 
-Each phase = one milestone (except Phases 2–3 → M5 and Phases 4–5 → M6; Phases 7 and 9 were done before 6 and 8) = one or more lab sessions, a set of procedures, at
+Each phase = one milestone (except Phases 2–3 → M5 and Phases 4–5 → M6; Phases 7, 9 and 10 were done before 6 and 8) = one or more lab sessions, a set of procedures, at
 least five solved scenarios, and evidence.
 
 | Phase | Milestone | Topic | Main folders |
@@ -151,8 +170,8 @@ least five solved scenarios, and evidence.
 | 5 | M6 | Microsoft 365: Entra Connect, licences, Exchange Online, Teams, SharePoint, OneDrive | `05` |
 | 6 | M7 | Intune / device compliance, MFA, Conditional Access | `05`, `08` |
 | 7 | M8 | PowerShell administration: onboarding/offboarding, reports, health checks, Pester tests | `07`, `14` |
-| 8 | M10 | Helpdesk: ticketing process, SLAs, first-line procedures | `06`, `14` |
+| 8 | M11 | Helpdesk: ticketing process, SLAs, first-line procedures | `06`, `14` |
 | 9 | M9 | Cybersecurity: security controls, Defender, hardening, phishing investigation, incident response, logs | `08`, `07`, `14` |
-| 10 | M11 | Backup & disaster recovery: 3-2-1, restore tests, DR runbooks | `09` |
+| 10 | M10 | Backup & recovery: create backups, simulate failures, test restoration, DR runbooks | `09`, `07`, `14` |
 | 11 | M12 | Monitoring, maintenance & asset management | `10`, `11`, `13` |
 | 12 | M13 | Policies, procedures & capstone "first year at TechCorp" scenario week | `12`, `14`, `16` |

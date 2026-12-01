@@ -61,7 +61,7 @@ rebuilt laptop passes `Test-TechCorpHardening.ps1`.
 ## 8. Prevention
 
 - ASR *advanced protection against ransomware* and the macro rules already in Block; consider **controlled folder access** for Documents on laptops.
-- M11: backup copy that a domain account cannot delete (offline / immutable); restore test every quarter (BR-24).
+- M10: backup copy that a domain account cannot delete (BCK-CHG-001/002); the backup flags encrypted snapshots; restore drill FS-04 and [RP-06](../../09-backup-disaster-recovery/recovery-procedures/rp-06-ransomware-and-site-recovery.md); restore test every quarter (BR-24).
 - An FSRM file group for known ransomware extensions on the department shares, with an e-mail alert.
 
 ## 9. Skills practised

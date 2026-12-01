@@ -53,6 +53,9 @@ jobs:
       - name: Microsoft 365 plan self-test (admins, mailboxes, teams, sharing)
         shell: pwsh
         run: ./07-powershell/microsoft-365/Get-TechCorpM365Plan.ps1 -SelfTest
+      - name: Restore drill (six failure simulations on a synthetic share, every file hash-verified)
+        shell: pwsh
+        run: ./07-powershell/backup/Invoke-TechCorpRestoreDrill.ps1 -OutputFolder ./output/drill-report -MarkdownPath ./output/drill-report/restore-drill.md
       - name: Pester tests (PowerShell 7, Linux)
         shell: pwsh
         run: ./07-powershell/tests/Invoke-TechCorpTests.ps1 -Output Detailed -ResultPath ./output/pester-linux.xml
@@ -61,7 +64,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: pester-linux
-          path: output/pester-linux.xml
+          path: |
+            output/pester-linux.xml
+            output/drill-report/
 
   powershell-windows:
     runs-on: windows-latest
