@@ -6,7 +6,7 @@
 | Category | Networking |
 | Difficulty | ⭐⭐ |
 | Priority (if real) | P2 – one department cannot work |
-| Status | Designed – expected investigation written; **not yet performed in the lab** (evidence pending) |
+| Status | **Solved – container lab (emulated)** 2026-11-27 · evidence: [lab-report.md](../../16-reports/network/lab-report.md#sc-net-001) · helpdesk ticket EX-01 #84002 ([exercise report](../../16-reports/helpdesk/exercise-report.md)) · Packet Tracer run still pending |
 | Lab | [Packet Tracer lab](../../02-network-infrastructure/packet-tracer-lab/) / VirtualBox lab |
 
 ## 1. The report

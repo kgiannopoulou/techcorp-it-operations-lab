@@ -1,0 +1,5 @@
+Priority,Name,FirstResponseMinutes,SolutionMinutes,Default,Definition,Example
+P1,P1 - Critical,15,240,No,Company-wide outage or active security incident,Internet down; ransomware; e-mail down for everyone
+P2,P2 - High,60,540,No,One department or a key person cannot work,Finance share inaccessible; CEO laptop dead
+P3,P3 - Normal,240,1620,Yes,One user affected and a workaround exists,Printer driver issue; Outlook slow
+P4,P4 - Low,540,2700,No,Request or question,New software; monitor arm

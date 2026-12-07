@@ -293,6 +293,33 @@ foreach ($s in $simulations | Where-Object Automated -eq 'Yes') {
     if (-not @($restoreLog | Where-Object { $_.SimID -eq $s.SimID -and $_.Result -eq 'PASS' })) { Add-Failure "restore-test-log.csv: automated simulation $($s.SimID) has no passing test recorded" }
 }
 
+# ---------- Helpdesk data (M11): categories, SLAs, calendar, exercise tickets, exported evidence ----------
+$hdConfig = Join-Path $Root '06-helpdesk/ticketing-system/config'
+$hdCategories = @(Import-Csv (Join-Path $hdConfig 'categories.csv') -Encoding UTF8)
+$hdSlas = @(Import-Csv (Join-Path $hdConfig 'priorities-slas.csv') -Encoding UTF8)
+$hdExercise = @(Import-Csv (Join-Path $hdConfig 'exercise-tickets.csv') -Encoding UTF8)
+$usernames = @($employees.Username)
+if ((@($hdSlas.Priority) -join ',') -ne 'P1,P2,P3,P4') { Add-Failure "priorities-slas.csv: priorities must be exactly P1..P4 in order" }
+if (@($hdSlas | Where-Object Default -eq 'Yes').Count -ne 1) { Add-Failure 'priorities-slas.csv: exactly one default priority' }
+foreach ($h in @(Import-Csv (Join-Path $hdConfig 'public-holidays.csv') -Encoding UTF8)) {
+    $date = [datetime]::MinValue
+    if (-not [datetime]::TryParseExact($h.Date, 'yyyy-MM-dd', [Globalization.CultureInfo]::InvariantCulture, [Globalization.DateTimeStyles]::None, [ref]$date)) { Add-Failure "public-holidays.csv: '$($h.Date)' is not yyyy-MM-dd" }
+}
+$hdExercise | Group-Object Ref | Where-Object Count -gt 1 | ForEach-Object { Add-Failure "exercise-tickets.csv: duplicate ref $($_.Name)" }
+foreach ($t in $hdExercise) {
+    if ($t.Requester -notin $usernames) { Add-Failure "exercise-tickets.csv: $($t.Ref) requester '$($t.Requester)' is not in employees.csv" }
+    if ($t.Category -notin @($hdCategories.Category)) { Add-Failure "exercise-tickets.csv: $($t.Ref) category '$($t.Category)' is not in categories.csv" }
+    if (($t.Priority -split ' ')[0] -notin @($hdSlas.Priority)) { Add-Failure "exercise-tickets.csv: $($t.Ref) priority '$($t.Priority)' has no SLA" }
+    if (-not (Test-Path (Join-Path $Root (($t.Evidence -split '#')[0])))) { Add-Failure "exercise-tickets.csv: $($t.Ref) evidence '$($t.Evidence)' does not exist" }
+    if ($t.Scenario -match '^SC-' -and -not (Get-ChildItem (Join-Path $Root '14-scenarios') -Recurse -Filter "$($t.Scenario.ToLowerInvariant())-*.md")) { Add-Failure "exercise-tickets.csv: $($t.Ref) scenario $($t.Scenario) has no file in 14-scenarios" }
+}
+$hdExport = Join-Path $Root '16-reports/helpdesk/tickets.csv'
+if (Test-Path $hdExport) {
+    $exported = @(Import-Csv $hdExport -Encoding UTF8)
+    foreach ($ref in @($hdExercise.Ref)) { if ($ref -notin @($exported.Ref)) { Add-Failure "16-reports/helpdesk/tickets.csv: exercise $ref was never recorded in the helpdesk" } }
+    foreach ($e in $exported) { if ($e.State -ne 'closed') { Add-Failure "16-reports/helpdesk/tickets.csv: $($e.Ref) #$($e.Number) is '$($e.State)', not closed" } }
+} else { Add-Failure 'missing helpdesk evidence 16-reports/helpdesk/tickets.csv' }
+
 # ---------- Markdown relative links ----------
 $mdFiles = Get-ChildItem -Path $Root -Recurse -File -Filter '*.md' |
     Where-Object { $_.FullName -notmatch '[\\/](node_modules|\.git)[\\/]' }

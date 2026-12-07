@@ -1,0 +1,9 @@
+Keyword,Name,Content
+ack,Acknowledge,"Hi #{ticket.customer.firstname}, thanks - I've logged this as #{ticket.number} and I'm looking at it now. I'll update you within the response time for this priority."
+moreinfo,Need more information,"Hi #{ticket.customer.firstname}, to narrow this down could you tell me: which device (asset tag on the sticker), when it started, and whether anything changed just before? A screenshot of the error helps too."
+pwreset,Password reset done,"Hi #{ticket.customer.firstname}, I've reset your password after verifying your identity by phone. You'll be asked to choose a new one at your next sign-in. Never share it - IT will never ask for it."
+waiting,Waiting for user,"Hi #{ticket.customer.firstname}, I've set this ticket to pending while I wait for your reply. If I don't hear back in 3 working days I'll close it - just reply to reopen."
+resolved,Resolved - please confirm,"Hi #{ticket.customer.firstname}, this should now be fixed: #{ticket.title}. Please check and reply if anything is still not right; otherwise the ticket closes automatically in 3 working days."
+p1update,Major incident update,"Update on the current outage: we know the cause and are working on the fix. Next update in 30 minutes or sooner. Please don't restart your laptop - it won't help and slows the recovery."
+phish,Thanks for reporting phishing,"Hi #{ticket.customer.firstname}, thank you for reporting this - you did exactly the right thing. Please don't click links or open attachments in it; I'll check it and remove it from other mailboxes if needed."
+outofscope,Not supported,"Hi #{ticket.customer.firstname}, this item isn't on TechCorp's approved software/equipment list, so I can't install it. If you need it for work, your manager can request it via a software request ticket and I'll check licensing and security."

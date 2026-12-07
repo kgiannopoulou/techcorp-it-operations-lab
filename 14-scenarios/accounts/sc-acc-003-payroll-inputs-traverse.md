@@ -6,7 +6,7 @@
 | Category | Accounts |
 | Difficulty | ⭐⭐ |
 | Priority (if real) | P2 – payroll deadline |
-| Status | Designed – expected investigation written; **not yet performed in the lab** (evidence pending) |
+| Status | Designed – expected investigation written; **not yet performed in the lab** (evidence pending) · helpdesk ticket EX-08 #84009 ([exercise report](../../16-reports/helpdesk/exercise-report.md)) – answered from the access model checked in CI |
 | Lab | VirtualBox: TC-DC01, TC-FS01, TC-LT-LAB01 signed in as `hitch.dreyse` |
 
 ## 1. The report

@@ -6,7 +6,7 @@
 | Category | Backup & recovery – file restore |
 | Difficulty | ⭐ |
 | Priority (if real) | P2 – month-end in two days |
-| Status | Designed – the restore path is exercised by the automated drill (FS-03); **not yet performed in the lab** |
+| Status | Designed – the restore path is exercised by the automated drill (FS-03); **not yet performed in the lab** · helpdesk ticket EX-10 #84011 ([exercise report](../../16-reports/helpdesk/exercise-report.md)) |
 | Lab | TC-FS01 with shadow copies, BJ-04 to the lab NAS disk, lab laptop as `nile.dok` |
 
 ## 1. The report

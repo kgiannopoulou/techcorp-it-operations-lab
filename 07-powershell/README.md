@@ -65,7 +65,9 @@ and Windows (Windows PowerShell 5.1 and PowerShell 7):
 | `Security.Tests.ps1` (M9) | The five security scripts on the samples and fixtures; containment with AD/Graph/EXO mocks (order, evidence first, `-WhatIf`, refusals, password never written); hardening live on the Windows runner |
 | `TechCorp.Backup.Tests.ps1` (M10) | Every backup-module function: anomaly rules, GFS retention, RPO status, restore-point choice, recovery objectives; the engine on real files (dedup, incremental, restore, corruption, copy, repair, prune) |
 | `Backup.Tests.ps1` (M10) | The four backup scripts end to end, including the six-failure restore drill |
-| `ScriptStandards.Tests.ps1` | The standards table above, for every script in this folder and all three modules |
+| `TechCorp.Helpdesk.Tests.ps1` (M11) | SLA clock (business hours, DST, holidays), priority matrix, SLA results and KPIs, exercise validation, Zammad request bodies |
+| `Helpdesk.Tests.ps1` (M11) | Initialise / exercise / report scripts against a mocked Zammad API; report on the committed export and on breach fixtures |
+| `ScriptStandards.Tests.ps1` | The standards table above, for every script in this folder and all four modules |
 
 AD, Graph and Exchange Online do not exist on a CI runner: the tests replace
 them with stub functions and Pester mocks. That proves **what** a script would
@@ -170,6 +172,38 @@ objectives; the engine on real files: dedup, incremental, exclusions,
 restore with timestamps, include, `-Force`, corrupt/missing objects, copy,
 fallback restore, repair, prune) and `Backup.Tests.ps1` (the four scripts end
 to end, including the full drill, which also runs as its own CI step).
+
+## Milestone 11 – helpdesk scripts
+
+Build, exercise and measure the helpdesk ([06-helpdesk](../06-helpdesk/)).
+The SLA clock (business hours, Europe/Athens incl. daylight saving, Greek
+public holidays), the impact × urgency matrix and the Zammad request bodies
+live in a fourth module,
+[TechCorp.Helpdesk](modules/TechCorp.Helpdesk/TechCorp.Helpdesk.psm1) (21
+functions); only `Invoke-TcZammadRequest` touches the network.
+
+| Script | Job | Runs on | Changes anything? |
+|---|---|---|---|
+| [helpdesk/Initialize-TechCorpHelpdesk.ps1](helpdesk/Initialize-TechCorpHelpdesk.ps1) | Makes Zammad match the repository: groups, P1–P4 priorities, business calendar with holidays, SLAs, *Category* field, canned responses, organisation, 20 customers, agent group access. Idempotent – a second run changes nothing | Admin PC → Zammad API | Yes – `-WhatIf` |
+| [helpdesk/Invoke-TechCorpHelpdeskExercise.ps1](helpdesk/Invoke-TechCorpHelpdeskExercise.ps1) | Works the exercise tickets: report → acknowledgement on the user's channel → work log (internal notes) → resolution → closed; validates every row first | Admin PC → Zammad API | Yes – `-WhatIf` |
+| [helpdesk/Get-TechCorpHelpdeskReport.ps1](helpdesk/Get-TechCorpHelpdeskReport.ps1) | Exports the tickets, measures each against its SLA independently of Zammad and compares both clocks; KPI vs the 90 % target → `16-reports/helpdesk`. `-InputCsv` re-checks an export offline (CI) | Anywhere | Only its report files |
+
+```powershell
+$env:TC_ZAMMAD_TOKEN = '<token>'           # from bootstrap-admin.rb, see 06-helpdesk/ticketing-system/zammad.md
+./07-powershell/helpdesk/Initialize-TechCorpHelpdesk.ps1 -WhatIf
+./07-powershell/helpdesk/Invoke-TechCorpHelpdeskExercise.ps1
+./07-powershell/helpdesk/Get-TechCorpHelpdeskReport.ps1
+# offline - any PC
+./07-powershell/helpdesk/Get-TechCorpHelpdeskReport.ps1 -InputCsv ./16-reports/helpdesk/tickets.csv -MarkdownPath ./output/helpdesk.md
+```
+
+Tests: `TechCorp.Helpdesk.Tests.ps1` (time zones and DST, business minutes
+and due times over weekends and holidays – the two functions are tested as
+inverses, the priority matrix, SLA met/breached/running and the P1 24×7
+option, KPIs, exercise validation, every Zammad body) and `Helpdesk.Tests.ps1`
+(the three scripts against an in-memory mock of the Zammad API: what is
+created, in which order, `-WhatIf` sends nothing, invalid rows create nothing;
+the report on the committed export and on breach / disagreement / open-ticket fixtures).
 
 ## Earlier milestones' scripts
 

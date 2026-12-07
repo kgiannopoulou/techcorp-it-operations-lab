@@ -1,0 +1,130 @@
+# TechCorp IT Helpdesk - Zammad (lab / evaluation stack)
+#
+# Trimmed from the official zammad-docker-compose (github.com/zammad/zammad-docker-compose):
+#   - no Elasticsearch (search falls back to the database - fine for ~1 000 tickets/year)
+#   - no backup container (lab data is disposable; production = hosted Zammad, see zammad.md)
+#   - web UI bound to 127.0.0.1:8080 only
+# Start:  docker compose -p techcorp-helpdesk up -d     (from this folder)
+# Stop:   docker compose -p techcorp-helpdesk down      (add -v to delete all lab data)
+x-zammad: &zammad
+  image: ghcr.io/zammad/zammad:${ZAMMAD_VERSION:-7.3.0-0001}
+  init: true
+  restart: unless-stopped
+  environment: &zammad-env
+    MEMCACHE_SERVERS: zammad-memcached:11211
+    POSTGRESQL_DB: zammad_production
+    POSTGRESQL_HOST: zammad-postgresql
+    POSTGRESQL_USER: zammad
+    POSTGRESQL_PASS: ${POSTGRES_PASS:-zammad-lab-only}
+    POSTGRESQL_PORT: 5432
+    POSTGRESQL_OPTIONS: "?pool=50"
+    POSTGRESQL_DB_CREATE: "false"
+    REDIS_URL: redis://zammad-redis:6379
+    ELASTICSEARCH_ENABLED: "false"
+    TZ: Europe/Athens
+  volumes:
+    - zammad-storage:/opt/zammad/storage
+  depends_on:
+    zammad-memcached:
+      condition: service_healthy
+    zammad-postgresql:
+      condition: service_healthy
+    zammad-redis:
+      condition: service_healthy
+
+services:
+  zammad-init:
+    <<: *zammad
+    command: ["zammad-init"]
+    restart: on-failure
+    user: 0:0
+
+  zammad-railsserver:
+    <<: *zammad
+    command: ["zammad-railsserver"]
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://127.0.0.1:3000"]
+      interval: 30s
+      timeout: 5s
+      start_period: 120s
+      retries: 3
+
+  zammad-scheduler:
+    <<: *zammad
+    command: ["zammad-scheduler"]
+
+  zammad-websocket:
+    <<: *zammad
+    command: ["zammad-websocket"]
+
+  zammad-nginx:
+    <<: *zammad
+    command: ["zammad-nginx"]
+    init: false
+    ports:
+      - "127.0.0.1:${ZAMMAD_PORT:-8080}:8080"
+    depends_on:
+      zammad-railsserver:
+        condition: service_healthy
+
+  zammad-memcached:
+    image: memcached:1.6.45-alpine
+    command: memcached -m 128M
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "nc", "-z", "127.0.0.1", "11211"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  zammad-redis:
+    image: redis:8.12-alpine
+    restart: unless-stopped
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  zammad-postgresql:
+    image: postgres:17.12-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASS:-zammad-lab-only}
+      ZAMMAD_DB: zammad_production
+      ZAMMAD_DB_USER: zammad
+      ZAMMAD_DB_PASS: ${POSTGRES_PASS:-zammad-lab-only}
+    volumes:
+      - postgresql-data:/var/lib/postgresql/data
+    configs:
+      - source: postgresql-initdb
+        target: /docker-entrypoint-initdb.d/10-create-zammad-role.sh
+        mode: 0555
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - PGPASSWORD="$${ZAMMAD_DB_PASS}" psql --no-password --quiet --output /dev/null --host 127.0.0.1 --username "$${ZAMMAD_DB_USER}" --dbname "$${ZAMMAD_DB}" --command "SELECT 1"
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+      retries: 5
+
+configs:
+  postgresql-initdb:
+    # Same as upstream: Zammad gets its own non-superuser role that owns its database.
+    content: |
+      #!/bin/bash
+      set -o errexit
+      psql --variable ON_ERROR_STOP=1 --username "$${POSTGRES_USER}" --dbname "$${POSTGRES_DB}" \
+           --variable role="$${ZAMMAD_DB_USER}" --variable pass="$${ZAMMAD_DB_PASS}" --variable db="$${ZAMMAD_DB}" <<'EOSQL'
+      CREATE ROLE :"role" LOGIN PASSWORD :'pass';
+      CREATE DATABASE :"db" OWNER :"role";
+      EOSQL
+
+volumes:
+  postgresql-data:
+  redis-data:
+  zammad-storage:

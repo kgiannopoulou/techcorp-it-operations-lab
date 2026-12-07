@@ -56,6 +56,9 @@ jobs:
       - name: Restore drill (six failure simulations on a synthetic share, every file hash-verified)
         shell: pwsh
         run: ./07-powershell/backup/Invoke-TechCorpRestoreDrill.ps1 -OutputFolder ./output/drill-report -MarkdownPath ./output/drill-report/restore-drill.md
+      - name: Helpdesk SLA report re-checked from the committed export (both SLA clocks must agree)
+        shell: pwsh
+        run: ./07-powershell/helpdesk/Get-TechCorpHelpdeskReport.ps1 -InputCsv ./16-reports/helpdesk/tickets.csv -MarkdownPath ./output/helpdesk-report.md
       - name: Pester tests (PowerShell 7, Linux)
         shell: pwsh
         run: ./07-powershell/tests/Invoke-TechCorpTests.ps1 -Output Detailed -ResultPath ./output/pester-linux.xml
@@ -67,6 +70,23 @@ jobs:
           path: |
             output/pester-linux.xml
             output/drill-report/
+
+  network-lab:
+    # Milestone 4 design executed: Linux bridge + namespaces + nftables + dnsmasq, built from the CSVs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Emulated TechCorp network - verification matrix and fault scenarios
+        run: |
+          mkdir -p output/network-lab
+          docker run --rm --privileged -v "$PWD:/lab:ro" -v "$PWD/output/network-lab:/out" \
+            alpine:3.20 sh /lab/02-network-infrastructure/container-lab/run-lab.sh /out
+      - name: Keep the lab report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: network-lab
+          path: output/network-lab/
 
   powershell-windows:
     runs-on: windows-latest
