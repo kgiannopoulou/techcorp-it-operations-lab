@@ -9,7 +9,7 @@
     PowerShellVersion = '5.1'
     CompatiblePSEditions = @('Desktop', 'Core')
     FunctionsToExport = @(
-        'Import-TcCaPolicy', 'New-TcIdentityDirectory', 'Get-TcIdentityType', 'Get-TcCaSignInResult',
+        'Import-TcCaPolicy', 'Get-TcIdentityDirectory', 'Get-TcIdentityType', 'Get-TcCaSignInResult',
         'Test-TcCaPolicyDesign', 'ConvertTo-TcGraphCaPolicy', 'Test-TcUpdateRing'
     )
     CmdletsToExport   = @()

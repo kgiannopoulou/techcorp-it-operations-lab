@@ -268,14 +268,15 @@ function Get-TcTicketSla {
     $solved = if ($Ticket.Solved) { [datetime]$Ticket.Solved } else { $null }
 
     $clock = if ($code -eq 'P1' -and $P1AroundTheClock) { 'Elapsed' } else { 'Business' }
+    $cal = $Calendar   # used inside the script blocks below
     $measure = {
         param([datetime]$a, [datetime]$b)
         if ($clock -eq 'Elapsed') { [math]::Round([math]::Max(0, ($b - $a).TotalMinutes), 2) }
-        else { Get-TcBusinessMinute -Start $a -End $b -Calendar $Calendar }
+        else { Get-TcBusinessMinute -Start $a -End $b -Calendar $cal }
     }
     $due = {
         param([datetime]$a, [double]$m)
-        if ($clock -eq 'Elapsed') { $a.AddMinutes($m) } else { Add-TcBusinessMinute -Start $a -Minutes $m -Calendar $Calendar }
+        if ($clock -eq 'Elapsed') { $a.AddMinutes($m) } else { Add-TcBusinessMinute -Start $a -Minutes $m -Calendar $cal }
     }
 
     $firstUsed = & $measure $created $(if ($first) { $first } else { $Now })

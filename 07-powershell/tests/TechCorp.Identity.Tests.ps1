@@ -18,7 +18,7 @@ BeforeAll {
     $Policies = @(Import-TcCaPolicy -Row $PolicyRows)
     $Admins = @(Import-Csv (Join-Path $root '05-microsoft-365/tenant/cloud-admins.csv'))
     $Methods = @(Import-Csv (Join-Path $entra 'authentication-methods.csv'))
-    $Dir = New-TcIdentityDirectory -Employee @(Import-Csv (Join-Path $root '00-company-overview/data/employees.csv')) -CloudAdmin $Admins `
+    $Dir = Get-TcIdentityDirectory -Employee @(Import-Csv (Join-Path $root '00-company-overview/data/employees.csv')) -CloudAdmin $Admins `
         -CloudGroup @(Import-Csv (Join-Path $entra 'cloud-groups.csv')) -NamedLocation @(Import-Csv (Join-Path $entra 'named-locations.csv') -Encoding UTF8)
 
     function New-SignIn([hashtable]$Override) {

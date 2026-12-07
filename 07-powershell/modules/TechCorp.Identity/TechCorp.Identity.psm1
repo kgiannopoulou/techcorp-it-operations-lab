@@ -87,7 +87,7 @@ function Import-TcCaPolicy {
     }
 }
 
-function New-TcIdentityDirectory {
+function Get-TcIdentityDirectory {
     <#
     .SYNOPSIS
         Builds the lookup the evaluator uses: who is staff, admin, break-glass or guest, group members, named locations.
@@ -96,7 +96,7 @@ function New-TcIdentityDirectory {
         break-glass accounts come from cloud-admins.csv; cloud group members
         from cloud-groups.csv; anyone else is treated as a B2B guest.
     .EXAMPLE
-        $dir = New-TcIdentityDirectory -Employee $emp -CloudAdmin $admins -CloudGroup $groups -NamedLocation $locations
+        $dir = Get-TcIdentityDirectory -Employee $emp -CloudAdmin $admins -CloudGroup $groups -NamedLocation $locations
     #>
     [CmdletBinding()]
     [OutputType([hashtable])]
@@ -432,5 +432,5 @@ function Test-TcUpdateRing {
     }
 }
 
-Export-ModuleMember -Function Import-TcCaPolicy, New-TcIdentityDirectory, Get-TcIdentityType, Get-TcCaSignInResult,
+Export-ModuleMember -Function Import-TcCaPolicy, Get-TcIdentityDirectory, Get-TcIdentityType, Get-TcCaSignInResult,
     Test-TcCaPolicyDesign, ConvertTo-TcGraphCaPolicy, Test-TcUpdateRing

@@ -52,7 +52,7 @@ function Import-RepoCsv([string]$RelativePath) { @(Import-Csv (Join-Path $root $
 $policyRows = Import-RepoCsv '05-microsoft-365/entra-id/conditional-access-policies.csv'
 $policies = @(Import-TcCaPolicy -Row $policyRows)
 $admins = Import-RepoCsv '05-microsoft-365/tenant/cloud-admins.csv'
-$directory = New-TcIdentityDirectory -Employee (Import-RepoCsv '00-company-overview/data/employees.csv') -CloudAdmin $admins `
+$directory = Get-TcIdentityDirectory -Employee (Import-RepoCsv '00-company-overview/data/employees.csv') -CloudAdmin $admins `
     -CloudGroup (Import-RepoCsv '05-microsoft-365/entra-id/cloud-groups.csv') -NamedLocation (Import-RepoCsv '05-microsoft-365/entra-id/named-locations.csv')
 $cases = Import-RepoCsv '05-microsoft-365/entra-id/ca-test-cases.csv'
 $rings = Import-RepoCsv '05-microsoft-365/intune/update-rings.csv'
