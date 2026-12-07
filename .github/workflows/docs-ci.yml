@@ -53,6 +53,9 @@ jobs:
       - name: Microsoft 365 plan self-test (admins, mailboxes, teams, sharing)
         shell: pwsh
         run: ./07-powershell/microsoft-365/Get-TechCorpM365Plan.ps1 -SelfTest
+      - name: Conditional Access and update rings (design rules, 17 what-if sign-ins, BR-16)
+        shell: pwsh
+        run: ./07-powershell/microsoft-365/Test-TechCorpConditionalAccess.ps1 -ExportPath ./output/conditional-access -MarkdownPath ./output/conditional-access-what-if.md
       - name: Restore drill (six failure simulations on a synthetic share, every file hash-verified)
         shell: pwsh
         run: ./07-powershell/backup/Invoke-TechCorpRestoreDrill.ps1 -OutputFolder ./output/drill-report -MarkdownPath ./output/drill-report/restore-drill.md
@@ -70,6 +73,7 @@ jobs:
           path: |
             output/pester-linux.xml
             output/drill-report/
+            output/conditional-access/
 
   network-lab:
     # Milestone 4 design executed: Linux bridge + namespaces + nftables + dnsmasq, built from the CSVs

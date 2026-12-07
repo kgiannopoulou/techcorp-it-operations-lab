@@ -26,4 +26,5 @@ Entra,SharePoint Administrator,adm-eren.yeager@techcorpsolutions.onmicrosoft.com
 Entra,Hybrid Identity Administrator,adm-eren.yeager@techcorpsolutions.onmicrosoft.com,hange.zoe,Entra Connect (cloud-admins.csv)
 Entra,Global Reader,adm-eren.yeager@techcorpsolutions.onmicrosoft.com,hange.zoe,Read everything without changing it (cloud-admins.csv)
 Entra,Security Administrator,adm-eren.yeager@techcorpsolutions.onmicrosoft.com,hange.zoe,Defender for Business / Defender for Office 365 portal: incidents and submissions (SEC-CHG-002)
+Entra,Intune Administrator,adm-eren.yeager@techcorpsolutions.onmicrosoft.com,hange.zoe,Intune: compliance / configuration / update rings / Autopilot (M7; M365-CHG-003)
 Entra,Privileged Role Administrator,,erwin.smith,Must stay empty - only Global Administrators assign roles

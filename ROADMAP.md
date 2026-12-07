@@ -45,7 +45,7 @@ business requirement (`BR-xx`).
 **Exit criteria:** someone else could order the equipment, cable the office and
 build a workstation using only this repository.
 
-### 🟡 Milestone 4 – Network infrastructure (Training Phase 1) – documentation complete, lab evidence pending
+### 🟡 Milestone 4 – Network infrastructure (Training Phase 1) – design executed in an emulated lab, VirtualBox/Packet Tracer evidence pending
 
 - [x] Subnetting guide, VLSM exercise and subnet calculator script with self-tests in CI
 - [x] VLAN design and configuration (switch + firewall)
@@ -56,7 +56,8 @@ build a workstation using only this repository.
 - [x] Lab environment for Windows 11 Home: VirtualBox + pfSense + Packet Tracer configs
 - [x] Network troubleshooting method; `Test-TechCorpNetwork.ps1` policy checker
 - [x] 5 networking scenarios designed; lessons learned; design changes NET-CHG-001/002
-- [ ] Lab executed end-to-end with screenshots / CSV evidence; scenarios moved from *Designed* to *Solved*
+- [x] **Container lab** (Linux bridge + namespaces + nftables + dnsmasq) built from the CSVs: 79 checks pass, six fault scenarios injected and solved (SC-NET-001, 003, 004, 006–008), re-run in CI ([report](16-reports/network/lab-report.md)); it found NET-CHG-003 (MGMT could open connections to staff/guest devices)
+- [ ] Lab executed end-to-end on pfSense / Packet Tracer with screenshots; SC-NET-002 and 005 (switch-only faults) solved
 
 **Exit criteria:** every network procedure can be followed step by step, and the
 policy can be verified automatically from any VLAN. *Remaining:* lab execution
@@ -98,9 +99,19 @@ teams and files on day 1 from `employees.csv` and the scripts, and the
 tenant's security-relevant settings are tested automatically. *Remaining:*
 lab execution and evidence.
 
-### ⏳ Milestone 7 – Intune, MFA and Conditional Access (Training Phase 6) – not started
+### 🟡 Milestone 7 – Intune, MFA and Conditional Access (Training Phase 6) – designed and simulated in CI, lab tenant pending
 
-Done out of order: M8 and M9 were requested first. M7 is next.
+- [x] Authentication methods: Authenticator with number matching, passkeys (required for admins), Windows Hello, TAP; SMS/voice off (M365-CHG-004)
+- [x] Eight Conditional Access policies as data (legacy auth, MFA for all with no location exemption, phishing-resistant admins, EU/EEA only with a travel exception, managed device, app protection on phones, device-code flow, security-info registration), break-glass excluded and alerted; three report-only rollout waves (M365-CHG-003)
+- [x] `TechCorp.Identity` model of Conditional Access: design rules + what-if of 17 sign-ins on every push ([report](16-reports/identity/conditional-access-what-if.md)); Graph bodies exported in report-only state
+- [x] SSPR with password writeback (Entra Connect step added)
+- [x] Intune: auto-enrolment GPO for the hybrid fleet, compliance policy (BitLocker, Defender, risk, OS pin), 13 profiles each naming the GPO it replaces, update rings checked against BR-16, Autopilot for refreshes, app protection for personal phones
+- [x] 46 new Pester tests; 4 scenarios (SC-M365-006 … 009, one simulated); lessons learned
+- [ ] Lab tenant: registration campaign, policies created report-only → on, What If replay of the 17 cases, a laptop enrolled and made non-compliant (SC-M365-008); evidence in `16-reports/identity/`
+
+**Exit criteria:** no sign-in to company data without MFA, from an unknown
+country, or from an unmanaged laptop – and the design proves it on every
+push before any change reaches the tenant. *Remaining:* the lab tenant.
 
 ### 🟡 Milestone 8 – PowerShell administration (Training Phase 7) – scripts and tests complete, lab runs pending
 
@@ -155,6 +166,19 @@ deleted or encrypted file comes back proven identical within its targets;
 backups cannot be deleted with a domain credential; and restore tests are
 performed and recorded, not just planned. *Remaining:* lab restores of VMs,
 AD, Microsoft 365 and the network, and the DR tabletop.
+
+### 🟡 Milestone 11 – Helpdesk (Training Phase 8) – process, helpdesk and exercise complete
+
+- [x] Ticketing process (HD-PRC-001): channels, impact × urgency priority matrix, SLAs in business hours (Europe/Athens, Greek public holidays), escalation, major incidents, closure and knowledge
+- [x] Zammad in Docker, configured entirely from CSVs by `Initialize-TechCorpHelpdesk.ps1` (idempotent, `-WhatIf`); build procedure proven by two clean rebuilds
+- [x] Knowledge base: the 10 starter articles (HW-001/002, WIN-001/002, NET-001/002, AD-001, M365-001, PRN-001, SEC-001), request forms, canned responses
+- [x] Exercise: 10 tickets, each recording work really done elsewhere in the lab, worked through the process – 10/10 within SLA, Zammad's clock and the unit-tested module agree ([report](16-reports/helpdesk/exercise-report.md)); re-checked in CI from the export
+- [x] `TechCorp.Helpdesk` module (SLA clock, priority matrix, Zammad bodies) and 81 Pester tests; 5 scenarios (SC-HD-001 … 005); lessons learned
+- [ ] E-mail channel (`support@`) connected in the lab tenant; role-plays SC-HD-003/005 performed
+
+**Exit criteria:** every request has a priority, an owner and an SLA that is
+measured, not estimated; recurring problems have a knowledge-base article.
+*Remaining:* the e-mail channel and the role-plays.
 
 ## Training phases (Milestone 4 onwards)
 

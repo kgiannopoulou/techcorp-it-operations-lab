@@ -32,7 +32,7 @@ hardening baseline and the event review.
 ## 2. Onboarding (lab steps)
 
 1. *security.microsoft.com → Settings → Endpoints → Onboarding* → OS *Windows 10 and 11*,
-   method *Group Policy* (until Intune in M7) → download the package.
+   method *Group Policy* (replaced by the Intune connector in M7 – [EP-Defender-Onboarding](../../05-microsoft-365/intune/README.md#3-endpoint-security-and-configuration-profiles)) → download the package.
 2. Copy `WindowsDefenderATPOnboardingScript.cmd` to `\\corp.techcorp.example\NETLOGON\Defender\`
    and run it once per laptop from a scheduled task in a GPO (or by hand in the lab).
 3. *Settings → Endpoints → Advanced features*: **Tamper protection** on,

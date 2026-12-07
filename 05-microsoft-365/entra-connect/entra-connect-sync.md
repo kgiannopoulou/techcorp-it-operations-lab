@@ -26,7 +26,7 @@ One identity per person (BR-01): the AD account created from
 | Seamless SSO | Off | Hybrid-joined Windows 11 already gets SSO from the Primary Refresh Token |
 | Source anchor | `ms-DS-ConsistencyGuid` (default) | Survives a forest rebuild |
 | Device options | **Configure hybrid Microsoft Entra join** (creates the SCP for Windows 10+ devices) | Laptops register automatically |
-| Password writeback | Off now, on in M7 with SSPR | SSPR is designed with MFA/Conditional Access |
+| Password writeback | Off at first; **on in M7** with SSPR (step 10) | A password reset in the cloud must reach AD ([entra-id §3](../entra-id/README.md#3-self-service-password-reset-and-writeback)) |
 | Group writeback | Off | All cloud groups are cloud-managed (dynamic) |
 
 ### Sync scope (OU filtering)
@@ -70,6 +70,15 @@ in the leaver procedure ([licensing-and-lifecycle.md](../user-management/licensi
 7. **Device options** → *Configure Hybrid Microsoft Entra join* → *Windows 10 or later domain-joined devices* → forest `corp.techcorp.example`, authentication service *Entra ID*, Enterprise Admin credentials (creates the SCP).
 8. *Start the synchronization process when configuration completes* – ticked. Finish.
 9. Remove `adm-eren.yeager` from Enterprise Admins.
+10. **M7 – password writeback** (after the MFA registration campaign): re-run the wizard → *Customize synchronization options* → *Optional features* → tick **Password writeback**. Grant the connector account the rights on the users OU (on TC-SYNC01, as a Domain Admin):
+
+    ```powershell
+    Import-Module 'C:\Program Files\Microsoft Azure AD Sync\AdSyncConfig\AdSyncConfig.psm1'
+    Set-ADSyncPasswordWritebackPermissions -ADConnectorAccountName 'MSOL_<id>' -ADConnectorAccountDomain 'corp.techcorp.example' `
+        -ADobjectDN 'OU=Users,OU=TechCorp,DC=corp,DC=techcorp,DC=example'
+    ```
+
+    Then enable writeback in *Entra admin center → Protection → Password reset → On-premises integration*.
 
 ## Verification
 

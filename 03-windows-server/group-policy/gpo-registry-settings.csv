@@ -67,3 +67,5 @@ C-AllComputers-Defender,HKLM\Software\Policies\Microsoft\Windows Defender\Window
 C-AllComputers-Defender,HKLM\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules,c1db55ab-c21a-4637-bb3f-a12568109d35,String,1,ASR: Use advanced protection against ransomware = Block
 C-AllComputers-Defender,HKLM\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules,d1e49aac-8f56-4280-b9ba-993a6d77406c,String,2,ASR: Block process creations originating from PSExec and WMI commands = Audit
 C-AllComputers-Defender,HKLM\Software\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules,01443614-cd74-433a-b99e-2ecdc07bfc25,String,2,"ASR: Block executable files from running unless they meet a prevalence, age, or trusted list criterion = Audit"
+C-Workstations-IntuneEnrolment,HKLM\Software\Policies\Microsoft\Windows\CurrentVersion\MDM,AutoEnrollMDM,DWord,1,Enable automatic MDM enrollment using default Azure AD credentials
+C-Workstations-IntuneEnrolment,HKLM\Software\Policies\Microsoft\Windows\CurrentVersion\MDM,UseAADCredentialType,DWord,1,Credential type: User Credential

@@ -1,0 +1,5 @@
+Group,Type,Members,Owner,Purpose
+CA-Exclude-BreakGlass,Assigned (role-assignable),bg-admin01@techcorpsolutions.onmicrosoft.com;bg-admin02@techcorpsolutions.onmicrosoft.com,erwin.smith,"Excluded from every Conditional Access policy so a bad policy can never lock the tenant; any change alerts IT and the Operations Manager"
+CA-Exception-TravelOutsideEEA,Assigned,,hange.zoe,"Time-boxed exception to CA004 for a business trip outside the EU/EEA: member added on an approved request with an end date, removed on return (access review)"
+GG_UR_Pilot,Assigned (devices),TC-LT-020;TC-LT-013;TC-LT-002,eren.yeager,"Windows Update pilot ring: the IT laptop, one developer and the Operations Manager"
+GG_Autopilot_Devices,Dynamic (devices),,eren.yeager,"Every Autopilot-registered device (rule: device.devicePhysicalIds -any _ -startsWith ""[ZTDId]"") - target of the Autopilot profile AP-UserDriven-EntraJoin"

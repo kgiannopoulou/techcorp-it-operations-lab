@@ -42,13 +42,28 @@ Describe 'State-changing script <Name>' -ForEach $changing {
     }
 }
 
+Describe 'Script <Name> under -WhatIf' -ForEach $scripts {
+    # 'ForEach-Object Name' (member form) calls ShouldProcess: under -WhatIf it returns
+    # nothing, so a dry run silently computes with empty lists (found in M11, see lessons).
+    It 'does not use the ForEach-Object member form' {
+        $tokens = $null; $errors = $null
+        $ast = [System.Management.Automation.Language.Parser]::ParseFile($Path, [ref]$tokens, [ref]$errors)
+        $memberForm = @($ast.FindAll({
+                    param($n)
+                    $n -is [System.Management.Automation.Language.CommandAst] -and $n.GetCommandName() -in 'ForEach-Object', '%', 'foreach' -and
+                    $n.CommandElements.Count -ge 2 -and $n.CommandElements[1] -is [System.Management.Automation.Language.StringConstantExpressionAst]
+                }, $true) | ForEach-Object { "line $($_.Extent.StartLineNumber): $($_.Extent.Text)" })
+        $memberForm | Should -BeNullOrEmpty
+    }
+}
+
 Describe 'File <Name>' -ForEach $allFiles {
     It 'is plain ASCII (Windows PowerShell 5.1 reads BOM-less files as ANSI)' {
         [IO.File]::ReadAllText($Path) | Should -MatchExactly '^[\x00-\x7F]*$'
     }
 }
 
-Describe 'Module <Name>' -ForEach @(@{ Name = 'TechCorp.Admin' }, @{ Name = 'TechCorp.Security' }, @{ Name = 'TechCorp.Backup' }, @{ Name = 'TechCorp.Helpdesk' }) {
+Describe 'Module <Name>' -ForEach @(@{ Name = 'TechCorp.Admin' }, @{ Name = 'TechCorp.Security' }, @{ Name = 'TechCorp.Backup' }, @{ Name = 'TechCorp.Helpdesk' }, @{ Name = 'TechCorp.Identity' }) {
     BeforeAll {
         $psd1 = Join-Path $PSScriptRoot "../modules/$Name/$Name.psd1"
         Import-Module $psd1 -Force

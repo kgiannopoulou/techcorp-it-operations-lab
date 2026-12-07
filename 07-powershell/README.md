@@ -1,6 +1,6 @@
 # 07 – PowerShell
 
-**Status:** 🟡 Milestones 8, 9 and 10 done (administrative, security and backup/restore scripts + Pester tests, CI green) – network diagnostics (M4) · Active Directory (M5) · endpoints and Microsoft 365 (M6) · lab runs against a live domain pending
+**Status:** 🟡 Milestones 7, 8, 9, 10 and 11 done (identity what-if, administrative, security, backup/restore and helpdesk scripts + Pester tests, CI green) – network diagnostics (M4) · Active Directory (M5) · endpoints and Microsoft 365 (M6) · lab runs against a live domain and tenant pending
 
 Automation scripts that replace repetitive manual work. Every script has
 comment-based help (`Get-Help <script> -Full`), runs on Windows PowerShell 5.1
@@ -52,7 +52,7 @@ unit tested; the scripts do the I/O.
 
 ### Tests
 
-[tests/](tests/) holds **514 Pester tests** (248 from M8, 158 added in M9, 108 in M10; Pester 5 and 6), run in CI on Linux (PowerShell 7)
+[tests/](tests/) holds **706 Pester tests** (248 from M8, 158 added in M9, 108 in M10, 192 in M11 and M7 – helpdesk, identity and the `-WhatIf` member-form rule; Pester 5 and 6), run in CI on Linux (PowerShell 7)
 and Windows (Windows PowerShell 5.1 and PowerShell 7):
 
 | Suite | What it proves |
@@ -66,8 +66,9 @@ and Windows (Windows PowerShell 5.1 and PowerShell 7):
 | `TechCorp.Backup.Tests.ps1` (M10) | Every backup-module function: anomaly rules, GFS retention, RPO status, restore-point choice, recovery objectives; the engine on real files (dedup, incremental, restore, corruption, copy, repair, prune) |
 | `Backup.Tests.ps1` (M10) | The four backup scripts end to end, including the six-failure restore drill |
 | `TechCorp.Helpdesk.Tests.ps1` (M11) | SLA clock (business hours, DST, holidays), priority matrix, SLA results and KPIs, exercise validation, Zammad request bodies |
+| `TechCorp.Identity.Tests.ps1` (M7) | Conditional Access model on the 17 committed sign-ins and on edge cases (break-glass, travel exception, AND/OR, legacy clients), design rules, Graph bodies, BR-16 ring maths, the what-if script |
 | `Helpdesk.Tests.ps1` (M11) | Initialise / exercise / report scripts against a mocked Zammad API; report on the committed export and on breach fixtures |
-| `ScriptStandards.Tests.ps1` | The standards table above, for every script in this folder and all four modules |
+| `ScriptStandards.Tests.ps1` | The standards table above, for every script in this folder and all five modules; no `ForEach-Object <Member>` in scripts (it is skipped under `-WhatIf`) |
 
 AD, Graph and Exchange Online do not exist on a CI runner: the tests replace
 them with stub functions and Pester mocks. That proves **what** a script would
@@ -173,6 +174,25 @@ restore with timestamps, include, `-Force`, corrupt/missing objects, copy,
 fallback restore, repair, prune) and `Backup.Tests.ps1` (the four scripts end
 to end, including the full drill, which also runs as its own CI step).
 
+## Milestone 7 – identity and device management
+
+The Conditional Access and Intune design of [05-microsoft-365](../05-microsoft-365/)
+is data; a fifth module, [TechCorp.Identity](modules/TechCorp.Identity/TechCorp.Identity.psm1)
+(7 functions, no network), models how Entra ID evaluates it.
+
+| Script | Job | Runs on | Changes anything? |
+|---|---|---|---|
+| [microsoft-365/Test-TechCorpConditionalAccess.ps1](microsoft-365/Test-TechCorpConditionalAccess.ps1) | Design rules (break-glass excluded, MFA everywhere, legacy auth blocked, phishing-resistant admins, SMS off); what-if of the 17 sign-ins in `ca-test-cases.csv`; every policy covered; update rings vs BR-16. `-ExportPath` writes the Graph bodies (report-only) for the lab tenant | Anywhere (CI) | Only its output files |
+
+```powershell
+./07-powershell/microsoft-365/Test-TechCorpConditionalAccess.ps1 | Where-Object Status -ne 'PASS'
+./07-powershell/microsoft-365/Test-TechCorpConditionalAccess.ps1 -ExportPath ./output/ca -MarkdownPath ./16-reports/identity/conditional-access-what-if.md
+```
+
+It proves the design is consistent, not that a tenant enforces it – the lab
+tenant's What If tool and sign-in logs are the next step
+([entra-id §7](../05-microsoft-365/entra-id/README.md#7-lab-procedure-when-the-lab-tenant-exists)).
+
 ## Milestone 11 – helpdesk scripts
 
 Build, exercise and measure the helpdesk ([06-helpdesk](../06-helpdesk/)).
@@ -258,6 +278,6 @@ for the lab (the fictional domain cannot be verified).
 | Script | Milestone |
 |---|---|
 | Licence report (assigned vs `employees.csv`, unused licences) – needs the lab tenant | M7 / M12 |
-| BitLocker / Defender / patch-level status report from Intune | M7 |
+| BitLocker / Defender / patch-level status report from Intune (Graph) – needs the lab tenant | M7 lab |
 | Entra sign-in / audit log weekly export (SEC-CHG-001); DC event forwarding | M12 |
 | First run of every M8 script against the lab domain, with the CSV/HTML evidence in `16-reports/` | M5 lab |

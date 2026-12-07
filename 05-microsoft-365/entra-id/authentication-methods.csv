@@ -1,0 +1,11 @@
+Method,State,Target,Settings,Reason
+MicrosoftAuthenticator,Enabled,All users,"Push with number matching, app name and location shown; passwordless phone sign-in allowed",Default MFA method for staff (BR-11)
+Passkey (FIDO2),Enabled,All users,"Attestation enforced; device-bound keys and Authenticator passkeys","Required for admin roles (CA003, phishing-resistant); optional for staff"
+TemporaryAccessPass,Enabled,All users,"One-time use; lifetime 1-8 h (default 4 h); length 8","Day-1 onboarding and lost phones - issued in person after identity check (KB AD-001)"
+WindowsHelloForBusiness,Enabled,All users (Intune),"PIN 6+ digits, biometrics allowed, cloud Kerberos trust",Phishing-resistant sign-in on the laptop itself
+SMS,Disabled,-,-,SIM swap and interception; no longer needed once Authenticator is registered (M365-CHG-004)
+Voice,Disabled,-,-,Same as SMS
+EmailOTP,Enabled,Guests only,-,B2B guests who have no account of their own
+SoftwareOath,Disabled,-,-,Not needed - Authenticator covers it
+HardwareOath,Disabled,-,-,Not needed - FIDO2 keys used instead
+CertificateBasedAuthentication,Disabled,-,-,No PKI at TechCorp

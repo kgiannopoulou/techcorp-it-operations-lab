@@ -1,0 +1,5 @@
+Name,Type,Assignment,QualityDeferralDays,FeatureDeferralDays,QualityDeadlineDays,FeatureDeadlineDays,GracePeriodDays,TargetVersion,Purpose
+UR-1-Pilot,Ring,GG_UR_Pilot,0,0,2,7,1,,"IT laptop, one developer and the Operations Manager get each Patch Tuesday first; problems stop the broad ring (pause for up to 35 days)"
+UR-2-Broad,Ring,All Windows devices except GG_UR_Pilot,4,30,5,7,2,,"Everyone else, 4 days after the pilot; installed and restarted within 11 days of release"
+EXP-Critical,Expedite,All Windows devices,0,,1,,1,,"Expedited quality update for a critical or exploited-in-the-wild vulnerability: installed and restarted within 2 days (BR-16: 72 h)"
+FU-Win11,FeatureUpdate,All Windows devices,,,,,,"Windows 11, version 25H2","Keeps every laptop on one Windows version until IT moves the pin after the pilot"

@@ -1,0 +1,18 @@
+Id,Description,Persona,User,App,UserAction,ClientApp,Platform,Country,InOffice,Device,ProtectedApp,AuthFlow,ExpectedRequirements,ExpectedAccess
+CT01,Developer at the office on the hybrid-joined laptop (Outlook desktop),Staff,levi.ackerman,Office365,,MobileDesktop,windows,GR,Yes,HybridJoined,No,,Device+MFA,Granted
+CT02,Same developer from a personal PC at home (browser),Staff,levi.ackerman,Office365,,Browser,windows,GR,No,Unmanaged,No,,Device+MFA,Denied
+CT03,Old IMAP client with a password (legacy authentication),Staff,sasha.blouse,Office365,,Other,windows,GR,No,Unmanaged,No,,Block,Denied
+CT04,Account executive on a client visit in New York,Staff,connie.springer,Office365,,MobileDesktop,windows,US,No,Compliant,No,,Block,Denied
+CT05,Outlook for iOS on a personal phone with app protection,Staff,jean.kirstein,Office365,,MobileDesktop,iOS,GR,No,Unmanaged,Yes,,AppProtection+MFA,Granted
+CT06,Built-in iOS Mail app (Exchange ActiveSync),Staff,jean.kirstein,Office365,,ExchangeActiveSync,iOS,GR,No,Unmanaged,No,,Block,Denied
+CT07,Teams on Android without the app protection policy applied,Staff,petra.ral,Office365,,MobileDesktop,android,GR,No,Unmanaged,No,,AppProtection+MFA,Denied
+CT08,Daily cloud admin in the Entra admin center from the IT laptop,Admin,adm-eren.yeager@techcorpsolutions.onmicrosoft.com,Other,,Browser,windows,GR,Yes,Compliant,No,,PhishingResistantMFA,Granted
+CT09,Daily cloud admin from abroad,Admin,adm-eren.yeager@techcorpsolutions.onmicrosoft.com,Other,,Browser,windows,TR,No,Compliant,No,,Block,Denied
+CT10,Break-glass account during an outage - from anywhere (alert instead of policy),BreakGlass,bg-admin01@techcorpsolutions.onmicrosoft.com,Other,,Browser,windows,US,No,Unmanaged,No,,None,Granted
+CT11,Client guest opens a shared Teams channel file,Guest,guest.partner@client.example,Office365,,Browser,macOS,DE,No,Unmanaged,No,,MFA,Granted
+CT12,Staff registers a new phone for MFA from home,Staff,mikasa.ackerman,,RegisterSecurityInfo,Browser,windows,GR,No,HybridJoined,No,,MFA,Granted
+CT13,New starter registers MFA in the office on day 1,Staff,oluo.bozado,,RegisterSecurityInfo,Browser,windows,GR,Yes,HybridJoined,No,,None,Granted
+CT14,Device code sign-in prompted by a phishing e-mail,Staff,dot.pixis,Office365,,MobileDesktop,windows,GR,No,Compliant,No,DeviceCode,Block,Denied
+CT15,Browser on an unmanaged Linux PC,Staff,armin.arlert,Office365,,Browser,linux,GR,No,Unmanaged,No,,Device+MFA,Denied
+CT16,Intune-compliant laptop (Entra-joined Autopilot refresh) at home,Staff,annie.leonhart,Office365,,MobileDesktop,windows,GR,No,Compliant,No,,Device+MFA,Granted
+CT17,Staff opens a non-Microsoft 365 app (Entra-integrated SaaS) from home,Staff,historia.reiss,Other,,Browser,windows,GR,No,Unmanaged,No,,MFA,Granted

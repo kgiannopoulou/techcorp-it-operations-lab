@@ -298,7 +298,6 @@ $hdConfig = Join-Path $Root '06-helpdesk/ticketing-system/config'
 $hdCategories = @(Import-Csv (Join-Path $hdConfig 'categories.csv') -Encoding UTF8)
 $hdSlas = @(Import-Csv (Join-Path $hdConfig 'priorities-slas.csv') -Encoding UTF8)
 $hdExercise = @(Import-Csv (Join-Path $hdConfig 'exercise-tickets.csv') -Encoding UTF8)
-$usernames = @($employees.Username)
 if ((@($hdSlas.Priority) -join ',') -ne 'P1,P2,P3,P4') { Add-Failure "priorities-slas.csv: priorities must be exactly P1..P4 in order" }
 if (@($hdSlas | Where-Object Default -eq 'Yes').Count -ne 1) { Add-Failure 'priorities-slas.csv: exactly one default priority' }
 foreach ($h in @(Import-Csv (Join-Path $hdConfig 'public-holidays.csv') -Encoding UTF8)) {
@@ -307,7 +306,7 @@ foreach ($h in @(Import-Csv (Join-Path $hdConfig 'public-holidays.csv') -Encodin
 }
 $hdExercise | Group-Object Ref | Where-Object Count -gt 1 | ForEach-Object { Add-Failure "exercise-tickets.csv: duplicate ref $($_.Name)" }
 foreach ($t in $hdExercise) {
-    if ($t.Requester -notin $usernames) { Add-Failure "exercise-tickets.csv: $($t.Ref) requester '$($t.Requester)' is not in employees.csv" }
+    if (-not $usernames.ContainsKey($t.Requester)) { Add-Failure "exercise-tickets.csv: $($t.Ref) requester '$($t.Requester)' is not in employees.csv" }
     if ($t.Category -notin @($hdCategories.Category)) { Add-Failure "exercise-tickets.csv: $($t.Ref) category '$($t.Category)' is not in categories.csv" }
     if (($t.Priority -split ' ')[0] -notin @($hdSlas.Priority)) { Add-Failure "exercise-tickets.csv: $($t.Ref) priority '$($t.Priority)' has no SLA" }
     if (-not (Test-Path (Join-Path $Root (($t.Evidence -split '#')[0])))) { Add-Failure "exercise-tickets.csv: $($t.Ref) evidence '$($t.Evidence)' does not exist" }
@@ -319,6 +318,48 @@ if (Test-Path $hdExport) {
     foreach ($ref in @($hdExercise.Ref)) { if ($ref -notin @($exported.Ref)) { Add-Failure "16-reports/helpdesk/tickets.csv: exercise $ref was never recorded in the helpdesk" } }
     foreach ($e in $exported) { if ($e.State -ne 'closed') { Add-Failure "16-reports/helpdesk/tickets.csv: $($e.Ref) #$($e.Number) is '$($e.State)', not closed" } }
 } else { Add-Failure 'missing helpdesk evidence 16-reports/helpdesk/tickets.csv' }
+
+# ---------- Identity and devices (M7): Conditional Access inputs, Intune profiles, update rings ----------
+# (policy logic and BR-16 arithmetic: 07-powershell/microsoft-365/Test-TechCorpConditionalAccess.ps1)
+$entraDir = Join-Path $Root '05-microsoft-365/entra-id'
+$intuneDir = Join-Path $Root '05-microsoft-365/intune'
+$cloudGroups = @(Import-Csv (Join-Path $entraDir 'cloud-groups.csv') -Encoding UTF8)
+$gpoNames = @(Import-Csv (Join-Path $Root '03-windows-server/group-policy/gpo-plan.csv') | ForEach-Object { $_.Name })
+$cloudGroups | Group-Object Group | Where-Object Count -gt 1 | ForEach-Object { Add-Failure "cloud-groups.csv: duplicate group $($_.Name)" }
+foreach ($g in $cloudGroups) {
+    if (-not $usernames.ContainsKey($g.Owner)) { Add-Failure "cloud-groups.csv: $($g.Group) owner '$($g.Owner)' is not an employee" }
+    foreach ($m in @($g.Members -split ';' | Where-Object { $_ })) {
+        if ($g.Type -like '*devices*') { if (-not $byTag.ContainsKey($m)) { Add-Failure "cloud-groups.csv: $($g.Group) device '$m' is not in hardware-inventory.csv" } }
+        elseif ($m -notin @($cloudAdmins.Account) -and -not $usernames.ContainsKey($m)) { Add-Failure "cloud-groups.csv: $($g.Group) member '$m' is neither an employee nor a cloud admin" }
+    }
+}
+$caCases = @(Import-Csv (Join-Path $entraDir 'ca-test-cases.csv') -Encoding UTF8)
+$caCases | Group-Object Id | Where-Object Count -gt 1 | ForEach-Object { Add-Failure "ca-test-cases.csv: duplicate case $($_.Name)" }
+foreach ($c in $caCases) {
+    if ($c.Persona -eq 'Staff' -and -not $usernames.ContainsKey($c.User)) { Add-Failure "ca-test-cases.csv: $($c.Id) staff user '$($c.User)' is not an employee" }
+    if ($c.Persona -in 'Admin', 'BreakGlass' -and $c.User -notin @($cloudAdmins.Account)) { Add-Failure "ca-test-cases.csv: $($c.Id) admin '$($c.User)' is not in cloud-admins.csv" }
+    if ($c.ExpectedAccess -notin 'Granted', 'Denied') { Add-Failure "ca-test-cases.csv: $($c.Id) expected access '$($c.ExpectedAccess)'" }
+    if ([bool]$c.App -eq [bool]$c.UserAction) { Add-Failure "ca-test-cases.csv: $($c.Id) needs either an App or a UserAction" }
+}
+foreach ($p in @(Import-Csv (Join-Path $intuneDir 'configuration-profiles.csv') -Encoding UTF8)) {
+    if ($p.ReplacesGpo -ne '-' -and $p.ReplacesGpo -notin $gpoNames) { Add-Failure "configuration-profiles.csv: $($p.Name) replaces unknown GPO '$($p.ReplacesGpo)'" }
+    foreach ($br in @($p.Requirements -split ';' | Where-Object { $_ -ne '-' })) { if ($br -notmatch '^BR-\d{2}$') { Add-Failure "configuration-profiles.csv: $($p.Name) requirement '$br'" } }
+    if ($p.Assignment -like 'GG_*' -and $p.Assignment -notin @($cloudGroups.Group)) { Add-Failure "configuration-profiles.csv: $($p.Name) assigned to unknown group '$($p.Assignment)'" }
+}
+if ('C-Workstations-IntuneEnrolment' -notin $gpoNames) { Add-Failure 'gpo-plan.csv: C-Workstations-IntuneEnrolment (MDM auto-enrolment of the hybrid-joined fleet) is missing' }
+$compliance = @(Import-Csv (Join-Path $intuneDir 'compliance-policies.csv') -Encoding UTF8)
+foreach ($needed in 'Require BitLocker', 'Microsoft Defender Antimalware', 'Device threat risk level (Defender for Business)', 'Minimum OS version') {
+    if (-not @($compliance | Where-Object Setting -eq $needed)) { Add-Failure "compliance-policies.csv: '$needed' missing (BR-12/13/16)" }
+}
+$minOs = @($compliance | Where-Object Setting -eq 'Minimum OS version')
+$fuRing = @(Import-Csv (Join-Path $intuneDir 'update-rings.csv') -Encoding UTF8 | Where-Object Type -eq 'FeatureUpdate')
+$osBuild = @{ '24H2' = '10.0.26100'; '25H2' = '10.0.26200' }
+if ($minOs.Count -eq 1 -and $fuRing.Count -eq 1 -and $fuRing[0].TargetVersion -match '(\d{2}H\d)$' -and $osBuild[$Matches[1]] -ne $minOs[0].Value) {
+    Add-Failure "compliance-policies.csv: minimum OS $($minOs[0].Value) does not match the feature update pin '$($fuRing[0].TargetVersion)'"
+}
+foreach ($r in @(Import-Csv (Join-Path $intuneDir 'update-rings.csv') -Encoding UTF8 | Where-Object { $_.Assignment -like 'GG_*' })) {
+    if ($r.Assignment -notin @($cloudGroups.Group)) { Add-Failure "update-rings.csv: $($r.Name) assigned to unknown group '$($r.Assignment)'" }
+}
 
 # ---------- Markdown relative links ----------
 $mdFiles = Get-ChildItem -Path $Root -Recurse -File -Filter '*.md' |

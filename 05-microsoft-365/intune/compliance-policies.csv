@@ -1,0 +1,16 @@
+Policy,Platform,Setting,Value,Requirements,Reason
+WIN-Compliance-Baseline,windows,Require BitLocker,Require,BR-12,"Lost laptop exposes no data; checked by Device Health Attestation at boot"
+WIN-Compliance-Baseline,windows,Require Secure Boot,Require,BR-12,Boot chain not tampered with
+WIN-Compliance-Baseline,windows,Require code integrity,Require,BR-13,Kernel loads only signed drivers
+WIN-Compliance-Baseline,windows,Require TPM,Require,BR-12,BitLocker keys sealed to the TPM
+WIN-Compliance-Baseline,windows,Minimum OS version,10.0.26200,BR-16,"Windows 11 25H2 - the feature update pin (update-rings.csv)"
+WIN-Compliance-Baseline,windows,Firewall,Require,BR-13,Windows Firewall on for all profiles
+WIN-Compliance-Baseline,windows,Microsoft Defender Antimalware,Require,BR-13,Defender is the only AV
+WIN-Compliance-Baseline,windows,Real-time protection,Require,BR-13,Real-time scanning cannot be switched off unnoticed
+WIN-Compliance-Baseline,windows,Defender security intelligence up-to-date,Require,BR-13,Signatures current
+WIN-Compliance-Baseline,windows,Device threat risk level (Defender for Business),Low,BR-13,"A device with an active medium/high alert is non-compliant until the alert is handled - CA005 then blocks it from company data"
+WIN-Compliance-Baseline,windows,Action: mark non-compliant,after 1 day,BR-12,"One day's grace to fix (restart, resume BitLocker) before access is lost"
+WIN-Compliance-Baseline,windows,Action: e-mail the user,immediately,-,"Template tells the user what is wrong and to call IT (ext. 220)"
+WIN-Compliance-Baseline,windows,Action: notify IT,after 3 days,-,Ticket raised for devices still non-compliant
+Tenant setting,all,Mark devices with no compliance policy assigned as,Not compliant,BR-12,An unassigned device must never count as compliant
+Tenant setting,all,Compliance status validity period (days),7,BR-12,A device that stops checking in loses access after a week
