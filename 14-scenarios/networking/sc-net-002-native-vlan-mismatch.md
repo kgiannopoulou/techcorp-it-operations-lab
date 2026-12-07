@@ -6,7 +6,7 @@
 | Category | Networking |
 | Difficulty | ⭐⭐ |
 | Priority (if real) | P3 – no user impact yet |
-| Status | Designed – expected investigation written; **not yet performed in the lab** (evidence pending) |
+| Status | Designed – expected investigation written; **not yet performed in the lab** (evidence pending) – Cisco-specific, cannot be emulated in the container lab |
 | Lab | [Packet Tracer lab](../../02-network-infrastructure/packet-tracer-lab/) / VirtualBox lab |
 
 ## 1. The report

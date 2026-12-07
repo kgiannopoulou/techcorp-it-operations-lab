@@ -83,7 +83,7 @@ and tested in Phase 1 (`firewall/`).
 | From \ To | MGMT 10 | STAFF 20 | SERVERS 30 | PRINTERS 40 | GUEST 50 | Internet |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|
 | **MGMT 10** | ✅ | ❌ | ✅ | ✅ | ❌ | ✅ (updates) |
-| **STAFF 20** | ❌ (IT laptop only) | ✅ | ✅ AD/DNS/SMB/DHCP | ✅ print ports | ❌ | ✅ |
+| **STAFF 20** | ❌ (IT uses the MGMT service port) | ✅ | ✅ AD/DNS/SMB/DHCP | ✅ print ports | ❌ | ✅ |
 | **SERVERS 30** | ✅ (SNMP/UPS) | ✅ (replies) | ✅ | ✅ | ❌ | ✅ (updates, backup) |
 | **PRINTERS 40** | ❌ | ❌ | ✅ scan-to-SMB, SMTP relay | ✅ | ❌ | ✅ (scan-to-e-mail only) |
 | **GUEST 50** | ❌ | ❌ | ❌ | ❌ | ❌ (isolation) | ✅ |

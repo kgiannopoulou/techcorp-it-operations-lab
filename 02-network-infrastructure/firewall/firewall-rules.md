@@ -38,7 +38,19 @@ changes in one place only.
 | # | Action | Source | Destination | Port | Note |
 |---|---|---|---|---|---|
 | 1 | Pass | MGMT net | This firewall | PORTS_FW_ADMIN | Anti-lockout – admin GUI/SSH only from MGMT |
-| 2 | Pass | MGMT net | any | any | Admin network; gateway *default* |
+| 2 | **Block + log** | MGMT net | STAFF net, GUEST net | any | Network devices never initiate connections to user devices (NET-CHG-003) |
+| 3 | Pass | MGMT net | any | any | Admin network; gateway *default* |
+
+#### Change NET-CHG-003
+
+The [container lab](../container-lab/README.md) run on 2026-11-27 failed two
+tests: from the MGMT VLAN a connection to a staff laptop (TCP 5985) and to a
+visitor laptop (TCP 445) **succeeded**, although the
+[policy matrix](../ip-addressing/ip-addressing-plan.md#5-inter-vlan-policy-summary)
+says MGMT → STAFF and MGMT → GUEST are denied. The rule base had only
+"MGMT → any → pass". Rule 2 above now enforces the matrix; a compromised
+switch, AP or UPS card can no longer be used to reach laptops. IT manages
+laptops from the SERVERS side (WinRM from the DCs) or in person.
 
 ### STAFF (VLAN 20)
 

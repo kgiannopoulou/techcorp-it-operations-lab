@@ -1,0 +1,80 @@
+Group,Id,Source,Check,Expected,Actual,Result,Reference
+DHCP,DHCP-20-POOL,staff,Lease in pool,10.10.20.50-10.10.20.240,10.10.20.87,PASS,vlan-subnets.csv
+DHCP,DHCP-20-GW,staff,Option 3 router,10.10.20.1,10.10.20.1,PASS,dhcp-configuration.md
+DHCP,DHCP-20-DNS,staff,Option 6 DNS (M4: firewall),10.10.20.1,10.10.20.1,PASS,dns-design.md
+DHCP,DHCP-20-DOMAIN,staff,Option 15 domain,corp.techcorp.example,corp.techcorp.example,PASS,dhcp-configuration.md
+DHCP,DHCP-50-POOL,guest,Lease in pool,10.10.50.50-10.10.50.250,10.10.50.100,PASS,vlan-subnets.csv
+DHCP,DHCP-50-GW,guest,Option 3 router,10.10.50.1,10.10.50.1,PASS,dhcp-configuration.md
+DHCP,DHCP-50-DNS,guest,Option 6 DNS (M4: firewall),10.10.50.1,10.10.50.1,PASS,dns-design.md
+DHCP,DHCP-50-DOMAIN,guest,Option 15 domain,(none),(none),PASS,dhcp-configuration.md
+DHCP,DHCP-10-POOL,admin,Lease in pool,10.10.10.100-10.10.10.150,10.10.10.120,PASS,vlan-subnets.csv
+DHCP,DHCP-10-GW,admin,Option 3 router,10.10.10.1,10.10.10.1,PASS,dhcp-configuration.md
+DHCP,DHCP-10-DNS,admin,Option 6 DNS (M4: firewall),10.10.10.1,10.10.10.1,PASS,dns-design.md
+DHCP,DHCP-10-DOMAIN,admin,Option 15 domain,corp.techcorp.example,corp.techcorp.example,PASS,dhcp-configuration.md
+Routing,GW-staff,staff,Ping gateway 10.10.20.1,reply,reply,PASS,firewall-rules.md
+Routing,GW-guest,guest,Ping gateway 10.10.50.1,no reply (GUEST 2),no reply,PASS,firewall-rules.md
+Routing,GW-admin,admin,Ping gateway 10.10.10.1,reply,reply,PASS,firewall-rules.md
+DNS,DNS-HOST-staff,staff,tc-sw01.corp.techcorp.example,10.10.10.2,10.10.10.2,PASS,dns-design.md
+DNS,DNS-HOST-admin,admin,tc-sw01.corp.techcorp.example,10.10.10.2,10.10.10.2,PASS,dns-design.md
+DNS,DNS-PUBLIC-staff,staff,www.microsoft.com (recursion via upstream),1.1.1.1,1.1.1.1,PASS,dns-design.md
+DNS,DNS-PUBLIC-guest,guest,www.microsoft.com (recursion via upstream),1.1.1.1,1.1.1.1,PASS,dns-design.md
+Policy,STAFF-LDAP,staff,TCP 10.10.30.11:389,allowed,open tc-dc01 10.10.30.11:389 seen-from 10.10.20.87,PASS,STAFF 3
+Policy,STAFF-KERB,staff,TCP 10.10.30.11:88,allowed,open tc-dc01 10.10.30.11:88 seen-from 10.10.20.87,PASS,STAFF 3
+Policy,STAFF-SMB,staff,TCP 10.10.30.20:445,allowed,open tc-fs01 10.10.30.20:445 seen-from 10.10.20.87,PASS,STAFF 4
+Policy,STAFF-PRINT,staff,TCP 10.10.40.10:9100,allowed,open tc-prn01 10.10.40.10:9100 seen-from 10.10.20.87,PASS,STAFF 5
+Policy,STAFF-SWSSH,staff,TCP 10.10.10.2:22,blocked,filtered,PASS,STAFF 6
+Policy,STAFF-FWGUI,staff,TCP 10.10.20.1:443,blocked,filtered,PASS,STAFF 2
+Policy,STAFF-HVMGMT,staff,TCP 10.10.30.10:443,blocked,filtered,PASS,STAFF 6
+Policy,STAFF-INET,staff,TCP 1.1.1.1:443,allowed,open internet-web 1.1.1.1:443 seen-from 203.0.113.10,PASS,STAFF 7
+NAT,NAT-STAFF,staff,Source address seen by the internet server,203.0.113.10,203.0.113.10,PASS,inter-vlan-routing.md (NAT)
+Policy,GUEST-LDAP,guest,TCP 10.10.30.11:389,blocked,filtered,PASS,GUEST 3
+Policy,GUEST-SMB,guest,TCP 10.10.30.20:445,blocked,filtered,PASS,GUEST 3
+Policy,GUEST-SWSSH,guest,TCP 10.10.10.2:22,blocked,filtered,PASS,GUEST 3
+Policy,GUEST-FWGUI,guest,TCP 10.10.50.1:443,blocked,filtered,PASS,GUEST 2
+Policy,GUEST-PRINT,guest,TCP 10.10.40.10:9100,blocked,filtered,PASS,GUEST 3
+Policy,GUEST-INET,guest,TCP 1.1.1.1:443,allowed,open internet-web 1.1.1.1:443 seen-from 203.0.113.10,PASS,GUEST 4
+Policy,PRN-SMB,prn01,TCP 10.10.30.20:445,allowed,open tc-fs01 10.10.30.20:445 seen-from 10.10.40.10,PASS,PRINTERS 2
+Policy,PRN-MX,prn01,TCP 198.51.100.25:25,allowed,open exo-mx 198.51.100.25:25 seen-from 203.0.113.10,PASS,PRINTERS 3 (M365-CHG-001)
+Policy,PRN-LDAP,prn01,TCP 10.10.30.11:389,blocked,filtered,PASS,PRINTERS 4
+Policy,PRN-SWSSH,prn01,TCP 10.10.10.2:22,blocked,filtered,PASS,PRINTERS 4
+Policy,PRN-INET,prn01,TCP 1.1.1.1:443,blocked,filtered,PASS,PRINTERS 4
+Policy,MGMT-FWGUI,admin,TCP 10.10.10.1:443,allowed,open tc-fw01-admin 0.0.0.0:443 seen-from 10.10.10.120,PASS,MGMT 1
+Policy,MGMT-SWSSH,admin,TCP 10.10.10.2:22,allowed,open tc-sw01-ssh 10.10.10.2:22 seen-from 10.10.10.120,PASS,same VLAN (switched)
+Policy,MGMT-LDAP,admin,TCP 10.10.30.11:389,allowed,open tc-dc01 10.10.30.11:389 seen-from 10.10.10.120,PASS,MGMT 2
+Policy,MGMT-INET,admin,TCP 1.1.1.1:443,allowed,open internet-web 1.1.1.1:443 seen-from 203.0.113.10,PASS,MGMT 2
+Policy,SRV-INET,dc01,TCP 1.1.1.1:443,allowed,open internet-web 1.1.1.1:443 seen-from 203.0.113.10,PASS,SERVERS 4
+Policy,SRV-PRINT,fs01,TCP 10.10.40.10:9100,allowed,open tc-prn01 10.10.40.10:9100 seen-from 10.10.30.20,PASS,SERVERS 3
+Policy,SRV-SWSSH,dc01,TCP 10.10.10.2:22,allowed,open tc-sw01-ssh 10.10.10.2:22 seen-from 10.10.30.11,PASS,SERVERS 3 (SNMP/UPS mgmt)
+Policy,SRV-TO-STAFF,dc01,TCP 10.10.20.87:5985,allowed,open tc-lt-001-winrm 10.10.20.87:5985 seen-from 10.10.30.11,PASS,SERVERS 3 / policy matrix SERVERS->STAFF
+Policy,GUEST-TO-STAFF,guest,TCP 10.10.20.87:5985,blocked,filtered,PASS,GUEST 3
+Policy,MGMT-TO-STAFF,admin,TCP 10.10.20.87:5985,blocked,filtered,PASS,policy matrix MGMT->STAFF
+Policy,STAFF-TO-GUEST,staff,TCP 10.10.50.100:445,blocked,filtered,PASS,STAFF 6
+Policy,SRV-TO-GUEST,dc01,TCP 10.10.50.100:445,blocked,filtered,PASS,SERVERS 2
+Policy,MGMT-TO-GUEST,admin,TCP 10.10.50.100:445,blocked,filtered,PASS,policy matrix MGMT->GUEST
+Switching,PORT-41,TC-SW01,Gi1/0/41 (UPLINK TC-FW01 LAN trunk) VLANs,"10,20,30,40,50,999","10,20,30,40,50,999",PASS,switch-port-plan.csv
+Switching,PORT-1,TC-SW01,Gi1/0/1 (D-01 Desk 01 dock) VLANs,20,20,PASS,switch-port-plan.csv
+Switching,PORT-26,TC-SW01,Gi1/0/26 (D-26 Meeting Room 1 table port (guest)) VLANs,50,50,PASS,switch-port-plan.csv
+Switching,PORT-48,TC-SW01,Gi1/0/48 (IT service port comms room) VLANs,10,10,PASS,switch-port-plan.csv
+SC-NET-001,SC1-BROKEN,staff,Inject: VLAN 20 removed from trunk Gi1/0/41,no lease,no lease,PASS,sc-net-001-staff-pc-no-ip.md
+SC-NET-001,SC1-DIAG,TC-SW01,Diagnose: VLANs allowed on the uplink trunk,20 missing,vlan-id p41 10 30 40 50 999 PVID Egress Untagged,PASS,show interfaces trunk
+SC-NET-001,SC1-FIXED,staff,"Fix: VLAN 20 added back, renew",lease in 10.10.20.0/24,10.10.20.87,PASS,switchport trunk allowed vlan add 20
+SC-NET-003,SC3-BROKEN-IP,guest,Inject: table port Gi1/0/26 in VLAN 20 (old M3 design),STAFF address,10.10.20.147,PASS,sc-net-003-guest-reaches-internal.md
+SC-NET-003,SC3-BROKEN-SMB,guest,Visitor reaches TC-FS01:445,open (the flaw),open,PASS,STAFF 4
+SC-NET-003,SC3-FIXED-IP,guest,"Fix (NET-CHG-002): port back in VLAN 50, renew",GUEST address,10.10.50.100,PASS,switch-port-plan.csv
+SC-NET-003,SC3-FIXED-SMB,guest,Visitor reaches TC-FS01:445,filtered,filtered,PASS,GUEST 3
+SC-NET-004,SC4-BROKEN-DNSOPT,staff,Inject: STAFF option 6 = 10.10.30.99,10.10.30.99,10.10.30.99,PASS,sc-net-004-internet-by-ip-not-by-name.md
+SC-NET-004,SC4-BROKEN-IP,staff,ping 1.1.1.1 (by IP),reply,reply,PASS,routing and NAT fine
+SC-NET-004,SC4-BROKEN-NAME,staff,Resolve www.microsoft.com,fails,no answer,PASS,DNS is the problem
+SC-NET-004,SC4-FIXED,staff,"Fix: option 6 corrected, renew, resolve",1.1.1.1,1.1.1.1,PASS,dhcp-configuration.md
+SC-NET-006,SC6-BROKEN,phone,Inject: guest pool shrunk to 2 addresses; 3rd guest device asks,"first two leased, phone no lease","10.10.50.51, 10.10.50.50, no lease",PASS,sc-net-006-guest-dhcp-pool-exhausted.md
+SC-NET-006,SC6-DIAG,TC-FW01,Diagnose: DHCP server log,no address available,found,PASS,Status -> DHCP Leases / system log
+SC-NET-006,SC6-FIXED,phone,"Fix: pool restored to .50-.250, phone retries",GUEST address,10.10.50.185,PASS,dhcp-configuration.md
+SC-NET-007,SC7-BROKEN,staff/prn01,Inject: alias HOST_FS = 10.10.30.21 (typo); SMB from STAFF and PRINTERS,both filtered,"staff filtered, printer filtered",PASS,sc-net-007-file-server-alias-typo.md
+SC-NET-007,SC7-DIAG-SERVER,admin,Diagnose: is TC-FS01 up? (MGMT may reach anything),open,open,PASS,split the problem: server vs path
+SC-NET-007,SC7-DIAG-ALIAS,TC-FW01,Diagnose: contents of alias HOST_FS,10.10.30.21 (wrong),table inet tc { set HOST_FS { type ipv4_addr elements = { 10.10.30.21 } } },PASS,Firewall -> Aliases
+SC-NET-007,SC7-FIXED,staff/prn01,Fix: alias corrected; SMB from STAFF and PRINTERS,both open,"staff open, printer open",PASS,firewall-rules.md section 1
+SC-NET-008,SC8-BROKEN,staff,Inject: outbound NAT rule deleted; staff to 1.1.1.1:443,filtered,filtered,PASS,sc-net-008-internet-down-nat.md
+SC-NET-008,SC8-DIAG-WAN,TC-FW01,Diagnose: firewall itself to 1.1.1.1:443,open (WAN is fine),open,PASS,Diagnostics -> Test Port
+SC-NET-008,SC8-DIAG-DNS,staff,Diagnose: names still resolve (resolver uses the WAN address),1.1.1.1,1.1.1.1,PASS,dns-design.md
+SC-NET-008,SC8-DIAG-NAT,TC-FW01,Diagnose: outbound NAT rules,no masquerade,no masquerade,PASS,Firewall -> NAT -> Outbound
+SC-NET-008,SC8-FIXED,staff,Fix: outbound NAT restored; source seen by the internet,open from 203.0.113.10,open internet-web 1.1.1.1:443 seen-from 203.0.113.10,PASS,inter-vlan-routing.md (NAT)
