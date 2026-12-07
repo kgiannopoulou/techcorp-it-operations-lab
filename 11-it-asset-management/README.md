@@ -37,7 +37,7 @@ flowchart LR
 | Ordered → In stock | Delivered, asset tag label stuck on, serial recorded | `hardware-inventory.csv` row; for laptops the Autopilot hash uploaded ([Intune §5](../05-microsoft-365/intune/README.md#5-autopilot-for-refresh-laptops)) |
 | In stock → Deployed | Hand-over to the user (signed, AUP acknowledged – BR-29) | `AssignedTo`, `employees.csv AssetTag` |
 | Deployed → In repair | Fault confirmed (KB, diagnostics) – warranty claim (§4) | Ticket; loan laptop from stock |
-| Deployed → In stock | Leaver returns the laptop ([offboarding](../12-policies-procedures/README.md)) | Reset (Autopilot reset / re-image), `AssignedTo = Stock` |
+| Deployed → In stock | Leaver returns the laptop ([offboarding](../12-policies-procedures/offboarding.md)) | Reset (Autopilot reset / re-image), `AssignedTo = Stock` |
 | → Retired | End of life (§3), beyond economic repair, lost/stolen ([PB-05](../08-cybersecurity/incident-response/playbooks/pb-05-lost-device.md)) | `Status = Retired`, reason |
 | Retired → Disposed | Data destroyed (§5), certificate received | Certificate filed with the asset record |
 

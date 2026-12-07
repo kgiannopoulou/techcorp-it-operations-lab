@@ -1,6 +1,6 @@
 # 14 – Scenarios
 
-**Status:** 🟡 55 scenarios (Milestones 4–12) – 6 network scenarios **solved** in the emulated container lab, 3 simulated against real script output (Conditional Access what-if, holiday calendar, licence demand), the rest designed and awaiting the VirtualBox lab and the lab tenant
+**Status:** 🟡 55 scenarios + the capstone week (Milestones 4–13) – 6 network scenarios **solved** in the emulated container lab, 3 simulated against real script output (Conditional Access what-if, holiday calendar, licence demand), the rest designed and awaiting the VirtualBox lab and the lab tenant
 
 Practical problems I am given (or inject into the lab), investigate and solve –
 the troubleshooting evidence of this repository. Each one uses the
@@ -19,4 +19,5 @@ listed in **[scenario-index.md](scenario-index.md)**.
 | [backup/](backup/) | SC-BCK-001 … SC-BCK-006: saved-over workbook, green job with an empty restore, DC that will not boot (rebuild, not restore), silent offsite-copy failure, backups encrypted too, Teams files past the recycle bin |
 | [helpdesk/](helpdesk/) | SC-HD-001 … SC-HD-005: one outage / fourteen tickets, SLA report at 60 %, urgent reset by phone (vishing), SLA due on a holiday, manager wants P1 |
 | [operations/](operations/) | SC-OPS-001 … SC-OPS-005: monitor on the host that died, alert tickets after a rename, missing holidays for next year, new starter without a licence, laptop out of warranty |
+| [capstone/](capstone/) | SC-CAP-001: the first year at TechCorp replayed as one scenario week through the helpdesk |
 | [automation/](automation/) | SC-PS-001 … SC-PS-005: scheduled task blocked by Mark of the Web, logon name not re-used, leaver script safety stop, stale report exposing broken replication, clean-up task with an empty path |

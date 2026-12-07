@@ -167,7 +167,7 @@ backups cannot be deleted with a domain credential; and restore tests are
 performed and recorded, not just planned. *Remaining:* lab restores of VMs,
 AD, Microsoft 365 and the network, and the DR tabletop.
 
-### 🟡 Milestone 11 – Helpdesk (Training Phase 8) – process, helpdesk and exercise complete
+### ✅ Milestone 11 – Helpdesk (Training Phase 8) – process, helpdesk and exercise complete (e-mail channel with the lab tenant)
 
 - [x] Ticketing process (HD-PRC-001): channels, impact × urgency priority matrix, SLAs in business hours (Europe/Athens, Greek public holidays), escalation, major incidents, closure and knowledge
 - [x] Zammad in Docker, configured entirely from CSVs by `Initialize-TechCorpHelpdesk.ps1` (idempotent, `-WhatIf`); build procedure proven by two clean rebuilds
@@ -192,6 +192,18 @@ measured, not estimated; recurring problems have a knowledge-base article.
 **Exit criteria:** an outage reaches the helpdesk before the users do, every
 recurring task has a date and an owner, and every asset and licence is
 accounted for. *Remaining:* the office deployment itself.
+
+### ✅ Milestone 13 – Policies, procedures and capstone (Training Phase 12)
+
+- [x] Acceptable Use Policy (POL-001, BR-29), onboarding (POL-PRC-001), offboarding (POL-PRC-002), access management (POL-PRC-003), change management (POL-PRC-004) – linked to the scripts that carry them out
+- [x] Capstone scenario week SC-CAP-001: the first year replayed through the helpdesk
+- [x] [Requirements traceability](16-reports/final/requirements-traceability.md): every BR with its evidence and an honest status
+- [x] [Skills matrix](15-documentation/skills-matrix.md), [CV entry](15-documentation/cv-entry.md), glossary updated
+- [ ] Run the capstone week once the lab domain and tenant exist; AUP signatures at move-in
+
+**Exit criteria:** every rule a manager must approve is written and
+approved; the project can be explained honestly – what was performed, what
+was simulated, what is designed.
 
 ## Training phases (Milestone 4 onwards)
 

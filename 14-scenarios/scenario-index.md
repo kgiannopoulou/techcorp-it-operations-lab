@@ -68,6 +68,7 @@ I actually performed it in the lab and attached evidence.
 | [SC-OPS-003](operations/sc-ops-003-no-holidays-for-next-year.md) | SLA clocks ran over Epiphany | ⭐ | 9 – Operations (M12) | Simulated – script |
 | [SC-OPS-004](operations/sc-ops-004-new-starter-no-licence-left.md) | New starter – "no licences available" | ⭐ | 9 – Operations (M12) | Simulated – script |
 | [SC-OPS-005](operations/sc-ops-005-laptop-dies-out-of-warranty.md) | Laptop dead – is it still under warranty? | ⭐ | 9 – Operations (M12) | Designed |
+| [SC-CAP-001](capstone/first-year-at-techcorp.md) | Capstone: first year at TechCorp in one scenario week | ⭐⭐⭐ | 12 – Capstone (M13) | Designed – 3 of 14 events already performed |
 
 ## Counts
 
@@ -84,3 +85,4 @@ I actually performed it in the lab and attached evidence.
 | Backup & recovery | 6 | 0 |
 | Helpdesk | 5 | 0 |
 | Operations | 5 | 0 |
+| Capstone | 1 | 0 |
