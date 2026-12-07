@@ -1,0 +1,11 @@
+Id,Name,Type,Target,Port,Expect,Retries,IntervalMinutes,Priority,Category,Kb,Requirement,Purpose
+MON-01,Firewall / default gateway,Ping,10.10.10.1,,,3,5,P1,Network,NET-001,BR-19,"Everything leaves the office through TC-FW01 - down means the whole office is offline"
+MON-02,Internet (through NAT),Http,https://www.msftconnecttest.com/connecttest.txt,,200,3,5,P1,Network,NET-001,BR-19;BR-25,"Windows' own connectivity probe: proves routing, NAT and DNS together (SC-NET-008)"
+MON-03,TC-DC01 LDAP,Tcp,tc-dc01.corp.techcorp.example,389,,2,5,P2,Account & access,AD-001,BR-19,"Sign-in, Group Policy and DNS for the domain - one DC down is P2 while TC-DC02 answers"
+MON-04,TC-DC02 LDAP,Tcp,tc-dc02.corp.techcorp.example,389,,2,5,P2,Account & access,AD-001,BR-19,Second domain controller
+MON-05,Internal DNS (file server name),Dns,tc-fs01.corp.techcorp.example,,10.10.30.20,2,5,P2,Network,NET-002,BR-19,"AD DNS answers with the right address (SC-NET-007: a typo broke the S: drive)"
+MON-06,TC-FS01 file shares (SMB),Tcp,tc-fs01.corp.techcorp.example,445,,2,5,P2,Data & restore,NET-002,BR-19,S: drive and scan-to-folder
+MON-07,TC-NAS01 backup target,Tcp,10.10.30.30,443,,2,15,P3,Data & restore,-,BR-20,"Backups fail silently if the NAS is off (SC-BCK-004 - the daily backup check is the second line)"
+MON-08,TC-PRN01 open-plan printer,Tcp,10.10.40.10,9100,,2,15,P3,Printing & scanning,PRN-001,-,Raw print port
+MON-09,TC-PRN02 Finance printer,Tcp,10.10.40.11,9100,,2,15,P3,Printing & scanning,PRN-001,-,Raw print port
+MON-10,TC-SW01 management,Ping,10.10.10.2,,,3,5,P1,Network,NET-001,BR-19,Core switch - every wired desk and both access points hang off it

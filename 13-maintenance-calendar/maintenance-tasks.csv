@@ -1,0 +1,25 @@
+Id,Task,Frequency,When,Minutes,Owner,How,Evidence,Requirement
+MT-D01,Daily check: servers (uptime / disks / services / replication / clock) and last night's backups,Daily,,15,eren.yeager,07-powershell/maintenance/Invoke-TechCorpDailyCheck.ps1 + 07-powershell/backup/Test-TechCorpBackup.ps1,HTML page + exit code in the daily-check folder; any FAIL becomes a ticket,BR-19;BR-20
+MT-D02,Helpdesk queue: unassigned tickets and tickets about to breach their SLA,Daily,,10,eren.yeager,Zammad overview Escalated / My tickets,-,BR-19
+MT-D03,Security review: Defender incidents and the daily security event report,Daily,,15,eren.yeager,security.microsoft.com + 07-powershell/security/Get-TechCorpSecurityEventReport.ps1,Report folder; incidents as tickets (Security group),BR-13;BR-18
+MT-D04,Non-compliant devices in Intune (CA005 will block them),Daily,,5,eren.yeager,Intune -> Devices -> Compliance,-,BR-12
+MT-W01,Monitoring review: alerts of the week and any check flapping,Weekly,Mon,15,eren.yeager,Zammad tickets tagged monitor,-,BR-19
+MT-W02,Full backup check incl. offsite copy and restore points,Weekly,Mon,15,eren.yeager,07-powershell/backup/Test-TechCorpBackup.ps1 -Full,Report folder,BR-20;BR-21
+MT-W03,Update ring progress (pilot then broad) and failed updates,Weekly,Wed,15,eren.yeager,Intune -> Reports -> Windows updates,-,BR-16
+MT-W04,Export Entra sign-in and audit logs (SEC-CHG-001),Weekly,Fri,10,eren.yeager,Entra admin center export (or Log Analytics),Archive on TC-FS01 IT$,BR-18
+MT-M01,Patch Tuesday +2: servers patched in the evening window after the pilot ring had two days,Monthly,PatchTuesday+2,90,eren.yeager,Windows Update on TC-DC01 then TC-DC02 (never both) then TC-FS01 / TC-SYNC01 / TC-HV01,Change record + daily check next morning,BR-16
+MT-M02,Stale accounts and computers,Monthly,FirstBusinessDay,20,eren.yeager,07-powershell/reporting/Get-TechCorpStaleAccountReport.ps1,Report to the Operations Manager,BR-10;BR-26
+MT-M03,Licence report: assigned vs purchased; renewals in the next 90 days,Monthly,FirstBusinessDay,15,eren.yeager,07-powershell/reporting/Get-TechCorpLicenceReport.ps1,Report folder,BR-27;BR-31
+MT-M04,Hardware inventory: warranty ends and spare laptops,Monthly,FirstBusinessDay,10,eren.yeager,07-powershell/reporting/Get-TechCorpInventoryReport.ps1,Report folder,BR-28
+MT-M05,Monthly IT operations report (tickets / SLA / availability / backups / security),Monthly,5,60,eren.yeager,Helpdesk report + daily-check history,16-reports/maintenance,BR-19;BR-32
+MT-Q01,Restore test (file / VM / Microsoft 365 by rotation),Quarterly,M1-15,120,eren.yeager,07-powershell/backup/Invoke-TechCorpRestoreDrill.ps1 + runbook RP-0x,Restore-test log (09-backup-disaster-recovery/restore-testing),BR-24
+MT-Q02,Privileged access review incl. CA exception groups,Quarterly,M1-20,45,hange.zoe,07-powershell/security/Get-TechCorpPrivilegedAccessReport.ps1 + cloud-groups.csv,Signed review,BR-14;BR-26
+MT-Q03,Break-glass sign-in test (alert must arrive),Quarterly,M1-20,15,eren.yeager,Sign in once with bg-admin01 and bg-admin02 from the IT laptop,Alert e-mails attached to the access review,BR-11
+MT-Q04,Firmware: firewall / switch / access points / NAS / UPS / laptop BIOS,Quarterly,M2-10,120,eren.yeager,Vendor release notes -> change record -> update (BitLocker suspended for 1 reboot only),Change records,BR-16
+MT-Q05,UPS self-test and shutdown-script test,Quarterly,M2-10,30,eren.yeager,UPS card self-test; verify the host shuts the VMs down on battery,UPS log,BR-23
+MT-Y01,Add next year's Greek public holidays to the SLA calendar (Orthodox Easter moves),Yearly,11-15,20,eren.yeager,06-helpdesk/ticketing-system/config/public-holidays.csv + Initialize-TechCorpHelpdesk.ps1,Commit + helpdesk calendar,BR-19
+MT-Y02,Disaster recovery tabletop DR-TT-01,Yearly,10-15,120,hange.zoe,09-backup-disaster-recovery/disaster-recovery-plan.md,Tabletop record,BR-22;BR-24
+MT-Y03,Policy review and Acceptable Use Policy re-acknowledgement,Yearly,01-15,60,hange.zoe,12-policies-procedures,Signed acknowledgements,BR-29
+MT-Y04,Phishing awareness training and simulation,Yearly,03-10,60,eren.yeager,08-cybersecurity/phishing awareness programme,Completion list,BR-17
+MT-Y05,Hardware refresh and warranty plan for next year's budget,Yearly,09-15,90,eren.yeager,Get-TechCorpInventoryReport.ps1 -Now <next year> + licence register,Budget input to the CEO,BR-28;BR-31
+MT-Y06,Licence true-up before the Microsoft 365 annual renewal,Yearly,01-20,30,eren.yeager,Get-TechCorpLicenceReport.ps1 + Microsoft 365 admin center -> Billing,Renewal decision in the ticket,BR-27;BR-31

@@ -62,6 +62,12 @@ jobs:
       - name: Helpdesk SLA report re-checked from the committed export (both SLA clocks must agree)
         shell: pwsh
         run: ./07-powershell/helpdesk/Get-TechCorpHelpdeskReport.ps1 -InputCsv ./16-reports/helpdesk/tickets.csv -MarkdownPath ./output/helpdesk-report.md
+      - name: Maintenance calendar 2027 (every task scheduled, holidays present, weekly workload)
+        shell: pwsh
+        run: ./07-powershell/maintenance/Get-TechCorpMaintenanceCalendar.ps1 -Year 2027 -MarkdownPath ./output/calendar-2027.md -Summary | Format-Table -AutoSize
+      - name: Licence report (purchased vs needed from the people and hardware data, BR-27 / BR-31)
+        shell: pwsh
+        run: ./07-powershell/reporting/Get-TechCorpLicenceReport.ps1 -Now 2027-03-01 -MarkdownPath ./output/licence-report.md | Format-Table -AutoSize
       - name: Pester tests (PowerShell 7, Linux)
         shell: pwsh
         run: ./07-powershell/tests/Invoke-TechCorpTests.ps1 -Output Detailed -ResultPath ./output/pester-linux.xml

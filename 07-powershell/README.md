@@ -1,6 +1,6 @@
 # 07 – PowerShell
 
-**Status:** 🟡 Milestones 7, 8, 9, 10 and 11 done (identity what-if, administrative, security, backup/restore and helpdesk scripts + Pester tests, CI green) – network diagnostics (M4) · Active Directory (M5) · endpoints and Microsoft 365 (M6) · lab runs against a live domain and tenant pending
+**Status:** 🟡 Milestones 7–12 done (identity what-if, administrative, security, backup/restore, helpdesk and operations scripts + Pester tests, CI green) – network diagnostics (M4) · Active Directory (M5) · endpoints and Microsoft 365 (M6) · lab runs against a live domain and tenant pending
 
 Automation scripts that replace repetitive manual work. Every script has
 comment-based help (`Get-Help <script> -Full`), runs on Windows PowerShell 5.1
@@ -52,7 +52,7 @@ unit tested; the scripts do the I/O.
 
 ### Tests
 
-[tests/](tests/) holds **706 Pester tests** (248 from M8, 158 added in M9, 108 in M10, 192 in M11 and M7 – helpdesk, identity and the `-WhatIf` member-form rule; Pester 5 and 6), run in CI on Linux (PowerShell 7)
+[tests/](tests/) holds **776 Pester tests** (248 from M8, 158 added in M9, 108 in M10, 192 in M11 and M7 – helpdesk, identity and the `-WhatIf` member-form rule – and 70 in M12 for operations; Pester 5 and 6), run in CI on Linux (PowerShell 7)
 and Windows (Windows PowerShell 5.1 and PowerShell 7):
 
 | Suite | What it proves |
@@ -68,7 +68,9 @@ and Windows (Windows PowerShell 5.1 and PowerShell 7):
 | `TechCorp.Helpdesk.Tests.ps1` (M11) | SLA clock (business hours, DST, holidays), priority matrix, SLA results and KPIs, exercise validation, Zammad request bodies |
 | `TechCorp.Identity.Tests.ps1` (M7) | Conditional Access model on the 17 committed sign-ins and on edge cases (break-glass, travel exception, AND/OR, legacy clients), design rules, Graph bodies, BR-16 ring maths, the what-if script |
 | `Helpdesk.Tests.ps1` (M11) | Initialise / exercise / report scripts against a mocked Zammad API; report on the committed export and on breach fixtures |
-| `ScriptStandards.Tests.ps1` | The standards table above, for every script in this folder and all five modules; no `ForEach-Object <Member>` in scripts (it is skipped under `-WhatIf`) |
+| `TechCorp.Operations.Tests.ps1` (M12) | Patch Tuesday, maintenance dates moved off weekends and holidays, licence demand rules and compliance, monitor checks against real loopback sockets and `.invalid` names, ticket decisions |
+| `Operations.Tests.ps1` (M12) | Monitor against a mocked Zammad: one ticket, no duplicate, closed on recovery, `-WhatIf`, log; calendar and licence report on the repository data |
+| `ScriptStandards.Tests.ps1` | The standards table above, for every script in this folder and all six modules; no `ForEach-Object <Member>` in scripts (it is skipped under `-WhatIf`) |
 
 AD, Graph and Exchange Online do not exist on a CI runner: the tests replace
 them with stub functions and Pester mocks. That proves **what** a script would
@@ -225,6 +227,25 @@ option, KPIs, exercise validation, every Zammad body) and `Helpdesk.Tests.ps1`
 created, in which order, `-WhatIf` sends nothing, invalid rows create nothing;
 the report on the committed export and on breach / disagreement / open-ticket fixtures).
 
+## Milestone 12 – operations scripts
+
+Monitoring, the maintenance calendar and licences ([10](../10-monitoring-maintenance/),
+[11](../11-it-asset-management/), [13](../13-maintenance-calendar/)). A sixth module,
+[TechCorp.Operations](modules/TechCorp.Operations/TechCorp.Operations.psm1), holds the
+date rules, licence demand and the monitoring checks.
+
+| Script | Job | Runs on | Changes anything? |
+|---|---|---|---|
+| [maintenance/Invoke-TechCorpMonitor.ps1](maintenance/Invoke-TechCorpMonitor.ps1) | Ping / TCP / HTTP / DNS checks with retries; opens one helpdesk ticket per outage, closes it on recovery; appends a run log. `-NoTickets` only reports | Monitoring host, every 5 min | Yes (tickets) – `-WhatIf` |
+| [maintenance/Get-TechCorpMaintenanceCalendar.ps1](maintenance/Get-TechCorpMaintenanceCalendar.ps1) | Expands `maintenance-tasks.csv` into dates for a year; checks the holiday list and weekly workload | Anywhere (CI) | Only its output files |
+| [reporting/Get-TechCorpLicenceReport.ps1](reporting/Get-TechCorpLicenceReport.ps1) | Purchased vs needed per licence, renewals, yearly cost vs BR-31 | Anywhere (CI) | Only its output files |
+
+```powershell
+./07-powershell/maintenance/Invoke-TechCorpMonitor.ps1 -NoTickets
+./07-powershell/maintenance/Get-TechCorpMaintenanceCalendar.ps1 -Year 2027 -Summary
+./07-powershell/reporting/Get-TechCorpLicenceReport.ps1 -Now 2027-11-20 | Where-Object Status -ne 'PASS'
+```
+
 ## Earlier milestones' scripts
 
 | Script | Purpose | Changes anything? |
@@ -277,7 +298,7 @@ for the lab (the fictional domain cannot be verified).
 
 | Script | Milestone |
 |---|---|
-| Licence report (assigned vs `employees.csv`, unused licences) – needs the lab tenant | M7 / M12 |
+| Licence report from the tenant (assigned licences via Graph, compared with the register) – needs the lab tenant | M7 lab |
 | BitLocker / Defender / patch-level status report from Intune (Graph) – needs the lab tenant | M7 lab |
-| Entra sign-in / audit log weekly export (SEC-CHG-001); DC event forwarding | M12 |
+| Entra sign-in / audit log weekly export (SEC-CHG-001, task MT-W04 is manual until then); DC event forwarding | Lab tenant |
 | First run of every M8 script against the lab domain, with the CSV/HTML evidence in `16-reports/` | M5 lab |

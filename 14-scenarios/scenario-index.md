@@ -63,6 +63,11 @@ I actually performed it in the lab and attached evidence.
 | [SC-HD-003](helpdesk/sc-hd-003-urgent-password-reset-call.md) | "This is Dot – reset my password, I'm at the bank" | ⭐⭐ | 8 – Helpdesk (M11) | Designed |
 | [SC-HD-004](helpdesk/sc-hd-004-sla-due-on-a-holiday.md) | The SLA clock ran on a public holiday | ⭐⭐ | 8 – Helpdesk (M11) | Designed |
 | [SC-HD-005](helpdesk/sc-hd-005-manager-wants-p1.md) | "My ticket is a P1 – I'm a manager" | ⭐ | 8 – Helpdesk (M11) | Designed |
+| [SC-OPS-001](operations/sc-ops-001-monitor-silent-when-host-died.md) | The monitor said nothing when the server died | ⭐⭐ | 9 – Operations (M12) | Designed |
+| [SC-OPS-002](operations/sc-ops-002-forty-alert-tickets-overnight.md) | Forty alert tickets overnight for one printer | ⭐⭐ | 9 – Operations (M12) | Designed |
+| [SC-OPS-003](operations/sc-ops-003-no-holidays-for-next-year.md) | SLA clocks ran over Epiphany | ⭐ | 9 – Operations (M12) | Simulated – script |
+| [SC-OPS-004](operations/sc-ops-004-new-starter-no-licence-left.md) | New starter – "no licences available" | ⭐ | 9 – Operations (M12) | Simulated – script |
+| [SC-OPS-005](operations/sc-ops-005-laptop-dies-out-of-warranty.md) | Laptop dead – is it still under warranty? | ⭐ | 9 – Operations (M12) | Designed |
 
 ## Counts
 
@@ -78,3 +83,4 @@ I actually performed it in the lab and attached evidence.
 | Automation | 5 | 0 |
 | Backup & recovery | 6 | 0 |
 | Helpdesk | 5 | 0 |
+| Operations | 5 | 0 |

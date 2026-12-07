@@ -59,4 +59,4 @@ tenant yet – the status of every scenario says so.
 | Replay the 17 cases with Entra What If in the lab tenant | entra-id/README.md §7 | ☐ |
 | Enrol a lab laptop, break compliance, watch CA005 (SC-M365-008) | intune/README.md §6 | ☐ |
 | M365-CHG-005: CA005 compliant-only | entra-id/README.md §6 | ☐ |
-| Daily non-compliant device list in the morning check | Maintenance calendar (M12) | ☐ |
+| Daily non-compliant device list in the morning check | Maintenance calendar (M12), task MT-D04 | ☑ |

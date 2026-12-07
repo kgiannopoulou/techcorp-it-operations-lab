@@ -1,0 +1,4 @@
+Id,Name,Type,Target,Port,Expect,Retries,IntervalMinutes,Priority,Category,Kb,Requirement,Purpose
+LAB-01,Helpdesk web (Zammad),Http,http://localhost:8080/,,200,2,5,P2,Advice & training,-,BR-19,"The helpdesk itself - if it is down, users phone instead and nothing is recorded"
+LAB-02,Lab file service (stand-in for TC-FS01 SMB),Tcp,127.0.0.1,18081,,2,5,P2,Data & restore,NET-002,BR-19,"A local TCP service that is stopped and started on purpose to prove the open -> no duplicate -> close cycle"
+LAB-03,Lab DNS (localhost),Dns,localhost,,127.0.0.1,1,5,P3,Network,NET-002,BR-19,Name resolution on the monitoring host

@@ -361,6 +361,42 @@ foreach ($r in @(Import-Csv (Join-Path $intuneDir 'update-rings.csv') -Encoding 
     if ($r.Assignment -notin @($cloudGroups.Group)) { Add-Failure "update-rings.csv: $($r.Name) assigned to unknown group '$($r.Assignment)'" }
 }
 
+# ---------- Operations (M12): monitoring checks, maintenance tasks, licence register ----------
+$hdCategories = @(Import-Csv (Join-Path $Root '06-helpdesk/ticketing-system/config/categories.csv') -Encoding UTF8 | ForEach-Object { $_.Category })
+$kbText = Get-Content -Raw (Join-Path $Root '06-helpdesk/knowledge-base.md') -Encoding UTF8
+$inventoryIps = @($inventory | ForEach-Object { $_.IPAddress } | Where-Object { $_ })
+$monChecks = @(Import-Csv (Join-Path $Root '10-monitoring-maintenance/monitoring/monitoring-checks.csv') -Encoding UTF8)
+$monChecks | Group-Object Id | Where-Object Count -gt 1 | ForEach-Object { Add-Failure "monitoring-checks.csv: duplicate check $($_.Name)" }
+foreach ($m in $monChecks) {
+    if ($m.Type -notin 'Ping', 'Tcp', 'Http', 'Dns') { Add-Failure "monitoring-checks.csv: $($m.Id) type '$($m.Type)'" }
+    if ($m.Priority -notin 'P1', 'P2', 'P3', 'P4') { Add-Failure "monitoring-checks.csv: $($m.Id) priority '$($m.Priority)'" }
+    if ($m.Category -notin $hdCategories) { Add-Failure "monitoring-checks.csv: $($m.Id) category '$($m.Category)' is not a helpdesk category" }
+    if ($m.Kb -ne '-' -and $kbText -notmatch "\| $([regex]::Escape($m.Kb)) \|") { Add-Failure "monitoring-checks.csv: $($m.Id) KB '$($m.Kb)' is not in knowledge-base.md" }
+    if ($m.Type -eq 'Tcp' -and $m.Port -notmatch '^\d+$') { Add-Failure "monitoring-checks.csv: $($m.Id) TCP check without a port" }
+    if ($m.Target -match '^\d{1,3}(\.\d{1,3}){3}$' -and $m.Target -notin $inventoryIps) { Add-Failure "monitoring-checks.csv: $($m.Id) target $($m.Target) is not an address in hardware-inventory.csv" }
+    if ($m.Target -match '^(tc-[a-z0-9]+)\.corp\.techcorp\.example$' -and -not $hostNames.ContainsKey($Matches[1].ToUpperInvariant())) { Add-Failure "monitoring-checks.csv: $($m.Id) host $($m.Target) is not in hardware-inventory.csv" }
+    if ($m.Type -eq 'Dns' -and $m.Expect -and $m.Expect -notin $inventoryIps) { Add-Failure "monitoring-checks.csv: $($m.Id) expects $($m.Expect), which no asset has" }
+}
+$mtTasks = @(Import-Csv (Join-Path $Root '13-maintenance-calendar/maintenance-tasks.csv') -Encoding UTF8)
+$mtTasks | Group-Object Id | Where-Object Count -gt 1 | ForEach-Object { Add-Failure "maintenance-tasks.csv: duplicate task $($_.Name)" }
+foreach ($t in $mtTasks) {
+    if (-not $usernames.ContainsKey($t.Owner)) { Add-Failure "maintenance-tasks.csv: $($t.Id) owner '$($t.Owner)' is not an employee" }
+    if ($t.Frequency -notin 'Daily', 'Weekly', 'Monthly', 'Quarterly', 'Yearly') { Add-Failure "maintenance-tasks.csv: $($t.Id) frequency '$($t.Frequency)'" }
+    foreach ($script in [regex]::Matches($t.How, '07-powershell/[\w/-]+\.ps1')) {
+        if (-not (Test-Path (Join-Path $Root $script.Value))) { Add-Failure "maintenance-tasks.csv: $($t.Id) refers to missing script $($script.Value)" }
+    }
+    foreach ($br in @($t.Requirement -split ';' | Where-Object { $_ -ne '-' })) { if ($br -notmatch '^BR-\d{2}$') { Add-Failure "maintenance-tasks.csv: $($t.Id) requirement '$br'" } }
+}
+foreach ($needed in 'MT-D01', 'MT-Q01', 'MT-Y01') { if ($needed -notin @($mtTasks.Id)) { Add-Failure "maintenance-tasks.csv: $needed (daily check incl. backups / restore test BR-24 / next year's holidays) is missing" } }
+$licRows = @(Import-Csv (Join-Path $Root '11-it-asset-management/software-licenses/software-licenses.csv') -Encoding UTF8)
+$licRows | Group-Object Id | Where-Object Count -gt 1 | ForEach-Object { Add-Failure "software-licenses.csv: duplicate $($_.Name)" }
+foreach ($l in $licRows) {
+    if (-not $usernames.ContainsKey($l.Owner)) { Add-Failure "software-licenses.csv: $($l.Id) owner '$($l.Owner)' is not an employee" }
+    if ($l.Type -notin 'Subscription', 'Perpetual', 'Open source') { Add-Failure "software-licenses.csv: $($l.Id) type '$($l.Type)'" }
+    if ($l.CostPeriod -notin 'Month', 'Year', 'Once') { Add-Failure "software-licenses.csv: $($l.Id) cost period '$($l.CostPeriod)'" }
+    if ($l.Type -eq 'Subscription' -and $l.RenewalDate -notmatch '^\d{4}-\d{2}-\d{2}$') { Add-Failure "software-licenses.csv: $($l.Id) subscription without a renewal date" }
+}
+
 # ---------- Markdown relative links ----------
 $mdFiles = Get-ChildItem -Path $Root -Recurse -File -Filter '*.md' |
     Where-Object { $_.FullName -notmatch '[\\/](node_modules|\.git)[\\/]' }

@@ -180,6 +180,19 @@ AD, Microsoft 365 and the network, and the DR tabletop.
 measured, not estimated; recurring problems have a knowledge-base article.
 *Remaining:* the e-mail channel and the role-plays.
 
+### ✅ Milestone 12 – Monitoring, maintenance and asset management (Training Phase 11) – monitoring demonstrated against the lab helpdesk
+
+- [x] Monitoring plan (MON-PRC-001): availability / health / security layers; 10 office checks with priority, helpdesk group and KB, cross-checked against inventory and IP plan in CI
+- [x] `Invoke-TechCorpMonitor.ps1`: one ticket per outage, no duplicates, closed with a note on recovery, run log for BR-19 – **demonstrated live** against Zammad ([MON-RPT-001](16-reports/monitoring/monitoring-demo.md))
+- [x] Maintenance calendar: 24 daily … yearly tasks as data, 2027 calendar generated with Patch Tuesday and Greek holidays ([calendar-2027.md](13-maintenance-calendar/calendar-2027.md))
+- [x] Asset management: lifecycle, refresh plan, RMA, disposal (BR-12); licence register with demand computed from people and hardware, [licence report](16-reports/assets/licence-report.md) (BR-27, BR-31)
+- [x] `TechCorp.Operations` module and Pester tests (real loopback sockets, mocked Zammad); 5 scenarios (SC-OPS-001 … 005); lessons learned
+- [ ] Office checks MON-01 … MON-10 running on TC-SYNC01; external uptime check
+
+**Exit criteria:** an outage reaches the helpdesk before the users do, every
+recurring task has a date and an owner, and every asset and licence is
+accounted for. *Remaining:* the office deployment itself.
+
 ## Training phases (Milestone 4 onwards)
 
 Each phase = one milestone (except Phases 2–3 → M5 and Phases 4–5 → M6; Phases 7, 9 and 10 were done before 6 and 8) = one or more lab sessions, a set of procedures, at

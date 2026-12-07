@@ -63,7 +63,7 @@ Describe 'File <Name>' -ForEach $allFiles {
     }
 }
 
-Describe 'Module <Name>' -ForEach @(@{ Name = 'TechCorp.Admin' }, @{ Name = 'TechCorp.Security' }, @{ Name = 'TechCorp.Backup' }, @{ Name = 'TechCorp.Helpdesk' }, @{ Name = 'TechCorp.Identity' }) {
+Describe 'Module <Name>' -ForEach @(@{ Name = 'TechCorp.Admin' }, @{ Name = 'TechCorp.Security' }, @{ Name = 'TechCorp.Backup' }, @{ Name = 'TechCorp.Helpdesk' }, @{ Name = 'TechCorp.Identity' }, @{ Name = 'TechCorp.Operations' }) {
     BeforeAll {
         $psd1 = Join-Path $PSScriptRoot "../modules/$Name/$Name.psd1"
         Import-Module $psd1 -Force
