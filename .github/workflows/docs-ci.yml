@@ -39,7 +39,7 @@ jobs:
           $issues += @(Invoke-ScriptAnalyzer -Path ./07-powershell/tests -Recurse -Severity Error, Warning -ExcludeRule PSAvoidUsingWriteHost,
               PSUseDeclaredVarsMoreThanAssignments, PSReviewUnusedParameter, PSUseShouldProcessForStateChangingFunctions, PSShouldProcess,
               PSAvoidUsingUsernameAndPasswordParams, PSAvoidUsingPlainTextForPassword, PSAvoidUsingComputerNameHardcoded)
-          $issues | Format-Table -AutoSize
+          $issues | Format-List RuleName, Severity, ScriptName, Line, Message
           if ($issues) { throw "$($issues.Count) PSScriptAnalyzer finding(s)" }
       - name: Subnet calculator self-test
         shell: pwsh

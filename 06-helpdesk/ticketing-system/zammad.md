@@ -100,7 +100,7 @@ Zammad's SLA clock equal to the module's).
 |---|---|---|
 | Re-run is clean | `Initialize-TechCorpHelpdesk.ps1` twice | Second run: no *created/updated* rows |
 | SLA applied | Open a ticket → right sidebar | SLA *TechCorp P2 – High*, escalation times shown |
-| Holiday respected | Create a P3 at 17:00 on 24 Dec | First response due Mon 28 Dec 12:00 (30 min on the 24th, then 25–27 Dec closed) – same as `Add-TcBusinessMinutes` (unit-tested) |
+| Holiday respected | Create a P3 at 17:00 on 24 Dec | First response due Mon 28 Dec 12:00 (30 min on the 24th, then 25–27 Dec closed) – same as `Add-TcBusinessMinute` (unit-tested) |
 | Report agrees | `Get-TechCorpHelpdeskReport.ps1` | *SLA clocks agree on 10 / 10* |
 
 ## 7. Troubleshooting

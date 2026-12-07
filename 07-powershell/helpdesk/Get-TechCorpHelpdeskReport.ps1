@@ -29,7 +29,7 @@
     Reference time for tickets that are still open (default: now). Injectable for tests.
 
 .EXAMPLE
-    $env:TC_ZAMMAD_TOKEN = '<token>'
+    $env:TC_ZAMMAD_TOKEN = Read-Host 'Zammad API token'
     ./07-powershell/helpdesk/Get-TechCorpHelpdeskReport.ps1
 
 .EXAMPLE

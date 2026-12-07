@@ -6,7 +6,7 @@
 | Category | Helpdesk process – SLA calendar maintenance |
 | Difficulty | ⭐ |
 | Priority (if real) | P4 |
-| Status | Designed – calendar behaviour unit-tested (`Add-TcBusinessMinutes` over Christmas); **not yet performed for 2028** |
+| Status | Designed – calendar behaviour unit-tested (`Add-TcBusinessMinute` over Christmas); **not yet performed for 2028** |
 | Lab | `public-holidays.csv` → `Initialize-TechCorpHelpdesk.ps1` |
 
 ## 1. The report
@@ -36,7 +36,7 @@ the calendar: Zammad expects the first response on Thursday 6 January (Epiphany)
 |---|---|---|---|---|
 | 1 | SLA due time | Ticket sidebar | Due 6 Jan 2028 11:00 | The calendar thinks 6 Jan is a working day |
 | 2 | Calendar | *Settings → Calendars → TechCorp Athens* | No 2028 holidays | Data missing |
-| 3 | Module | `Add-TcBusinessMinutes -Start '2028-01-05 16:00' -Minutes 240` | Same 6 Jan result | Both read the same CSV |
+| 3 | Module | `Add-TcBusinessMinute -Start '2028-01-05 16:00' -Minutes 240` | Same 6 Jan result | Both read the same CSV |
 
 ## 5. Root cause
 

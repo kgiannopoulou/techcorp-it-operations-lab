@@ -68,10 +68,11 @@ if ($invalid) {
     $invalid | ForEach-Object { Write-Warning "$($_.Target): $($_.Detail)" }
     throw "$($invalid.Count) invalid exercise row(s) - nothing created."
 }
+$zammad = @{ BaseUrl = $BaseUrl; Token = $Token }
 if ($Ref) { $tickets = @($tickets | Where-Object { $_.Ref -in $Ref }) }
 
 function Invoke-Api([string]$Path, [string]$Method = 'GET', $Body) {
-    $p = @{ BaseUrl = $BaseUrl; Token = $Token; Path = $Path; Method = $Method }
+    $p = @{ Path = $Path; Method = $Method } + $zammad
     if ($PSBoundParameters.ContainsKey('Body')) { $p['Body'] = $Body }
     Invoke-TcZammadRequest @p
 }

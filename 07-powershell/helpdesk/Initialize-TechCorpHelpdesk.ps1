@@ -34,7 +34,7 @@
     E-mail domain of the employees. Default techcorp.example.
 
 .EXAMPLE
-    $env:TC_ZAMMAD_TOKEN = '<token from bootstrap-admin.rb>'
+    $env:TC_ZAMMAD_TOKEN = Read-Host 'Zammad API token (bootstrap-admin.rb)'
     ./07-powershell/helpdesk/Initialize-TechCorpHelpdesk.ps1 -WhatIf
 
 .EXAMPLE
@@ -64,11 +64,12 @@ $calendar = New-TcBusinessCalendar -Hours (Import-Csv (Join-Path $config 'busine
 $employees = @(Import-Csv (Join-Path $root '00-company-overview/data/employees.csv') -Encoding UTF8)
 
 $results = New-Object System.Collections.Generic.List[object]
+$zammad = @{ BaseUrl = $BaseUrl; Token = $Token }
 function Add-Result([string]$Check, [string]$Target, [string]$Status, [string]$Detail = '') {
     $results.Add([pscustomobject]@{ Check = $Check; Target = $Target; Status = $Status; Detail = $Detail })
 }
 function Invoke-Api([string]$Path, [string]$Method = 'GET', $Body) {
-    $p = @{ BaseUrl = $BaseUrl; Token = $Token; Path = $Path; Method = $Method }
+    $p = @{ Path = $Path; Method = $Method } + $zammad
     if ($PSBoundParameters.ContainsKey('Body')) { $p['Body'] = $Body }
     Invoke-TcZammadRequest @p
 }
@@ -76,7 +77,9 @@ function Get-All([string]$Resource) {
     @(Invoke-Api "/api/v1/$($Resource)?per_page=500&expand=true")
 }
 # Creates or updates one object; returns its id ($null under -WhatIf when it does not exist yet).
-function Set-ZammadObject([string]$Resource, [string]$Check, [object[]]$Existing, [string]$Key, [hashtable]$Body) {
+function Set-ZammadObject {
+    [CmdletBinding(SupportsShouldProcess)]
+    param([string]$Resource, [string]$Check, [object[]]$Existing, [string]$Key, [hashtable]$Body)
     $match = @($Existing | Where-Object { $null -ne $_ -and $_.$Key -eq $Body[$Key] })
     if ($match.Count -gt 1) { Add-Result $Check $Body[$Key] 'FAIL' "$($match.Count) objects with the same $Key"; return $match[0].id }
     if ($match.Count -eq 1) {
@@ -123,7 +126,7 @@ $groupIds = @{}
 foreach ($g in @(Get-All 'groups' | Where-Object { $_.name -in $categories.Group })) { $groupIds[[string]$g.id] = @('full') }
 $current = @()
 if ($me.PSObject.Properties['group_ids'] -and $me.group_ids) {
-    $current = @($me.group_ids.PSObject.Properties | Where-Object { @($_.Value) -contains 'full' } | ForEach-Object Name)
+    $current = @($me.group_ids.PSObject.Properties | Where-Object { @($_.Value) -contains 'full' } | ForEach-Object { $_.Name })
 }
 $missingGroups = @($groupIds.Keys | Where-Object { $_ -notin $current })
 if ($missingGroups.Count -eq 0) { Add-Result 'Agent access' $me.email 'PASS' 'full access to every helpdesk group' }

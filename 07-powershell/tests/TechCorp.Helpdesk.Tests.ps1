@@ -63,7 +63,7 @@ Describe 'New-TcBusinessCalendar and Get-TcBusinessWindow' {
     }
 }
 
-Describe 'Get-TcBusinessMinutes' {
+Describe 'Get-TcBusinessMinute' {
     It 'counts <Name>' -ForEach @(
         @{ Name = 'inside one day'; S = '2026-12-07 09:00'; E = '2026-12-07 10:30'; M = 90 }
         @{ Name = 'a whole business day'; S = '2026-12-07 08:00'; E = '2026-12-07 18:00'; M = 540 }
@@ -73,11 +73,11 @@ Describe 'Get-TcBusinessMinutes' {
         @{ Name = 'end before start as zero'; S = '2026-12-07 10:00'; E = '2026-12-07 09:00'; M = 0 }
         @{ Name = 'a full week'; S = '2026-12-07 00:00'; E = '2026-12-14 00:00'; M = 2700 }
     ) {
-        Get-TcBusinessMinutes -Start ([datetime]$S) -End ([datetime]$E) -Calendar $Cal | Should -Be $M
+        Get-TcBusinessMinute -Start ([datetime]$S) -End ([datetime]$E) -Calendar $Cal | Should -Be $M
     }
 }
 
-Describe 'Add-TcBusinessMinutes' {
+Describe 'Add-TcBusinessMinute' {
     It 'finds the due time <Name>' -ForEach @(
         @{ Name = 'on the same day'; S = '2026-12-07 09:00'; M = 60; D = '2026-12-07 10:00' }
         @{ Name = 'exactly at closing'; S = '2026-12-07 08:30'; M = 540; D = '2026-12-07 17:30' }
@@ -87,18 +87,18 @@ Describe 'Add-TcBusinessMinutes' {
         @{ Name = 'for zero minutes out of hours (next opening)'; S = '2026-12-07 18:10'; M = 0; D = '2026-12-08 08:30' }
         @{ Name = 'for a 3-day P3 resolution'; S = '2026-12-07 16:00'; M = 1620; D = '2026-12-10 16:00' }
     ) {
-        Add-TcBusinessMinutes -Start ([datetime]$S) -Minutes $M -Calendar $Cal | Should -Be ([datetime]$D)
+        Add-TcBusinessMinute -Start ([datetime]$S) -Minutes $M -Calendar $Cal | Should -Be ([datetime]$D)
     }
-    It 'is the inverse of Get-TcBusinessMinutes' {
+    It 'is the inverse of Get-TcBusinessMinute' {
         $start = [datetime]'2026-12-23 11:17'
         foreach ($m in 1, 59, 540, 777, 2700) {
-            $due = Add-TcBusinessMinutes -Start $start -Minutes $m -Calendar $Cal
-            Get-TcBusinessMinutes -Start $start -End $due -Calendar $Cal | Should -Be $m
+            $due = Add-TcBusinessMinute -Start $start -Minutes $m -Calendar $Cal
+            Get-TcBusinessMinute -Start $start -End $due -Calendar $Cal | Should -Be $m
         }
     }
     It 'stops when the calendar has no open day' {
         $closed = New-TcBusinessCalendar -Hours $Hours -Holidays @(0..20 | ForEach-Object { [pscustomobject]@{ Date = ([datetime]'2026-12-01').AddDays($_).ToString('yyyy-MM-dd'); Holiday = 'x' } })
-        { Add-TcBusinessMinutes -Start ([datetime]'2026-12-01') -Minutes 10 -Calendar $closed -MaxDays 15 } | Should -Throw
+        { Add-TcBusinessMinute -Start ([datetime]'2026-12-01') -Minutes 10 -Calendar $closed -MaxDays 15 } | Should -Throw
     }
 }
 

@@ -6,7 +6,7 @@
 | Category | Helpdesk process – SLA reporting |
 | Difficulty | ⭐⭐ |
 | Priority (if real) | P4 – internal reporting |
-| Status | Designed – the SLA arithmetic is unit-tested (`Get-TcTicketSla`, `Get-TcBusinessMinutes`); **not yet performed with a month of real tickets** |
+| Status | Designed – the SLA arithmetic is unit-tested (`Get-TcTicketSla`, `Get-TcBusinessMinute`); **not yet performed with a month of real tickets** |
 | Lab | `Get-TechCorpHelpdeskReport.ps1 -InputCsv` on an edited export |
 
 ## 1. The report

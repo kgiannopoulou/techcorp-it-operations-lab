@@ -132,12 +132,12 @@ function Get-TcBusinessWindow {
     [pscustomobject]@{ Start = $day.Add($hours.Start); End = $day.Add($hours.End) }
 }
 
-function Get-TcBusinessMinutes {
+function Get-TcBusinessMinute {
     <#
     .SYNOPSIS
         Counts the business minutes between two local times (the SLA clock): only open hours on working days count.
     .EXAMPLE
-        Get-TcBusinessMinutes -Start ([datetime]'2026-12-04 17:00') -End ([datetime]'2026-12-07 09:00') -Calendar $cal   # 60
+        Get-TcBusinessMinute -Start ([datetime]'2026-12-04 17:00') -End ([datetime]'2026-12-07 09:00') -Calendar $cal   # 60
     #>
     [CmdletBinding()]
     [OutputType([double])]
@@ -158,12 +158,12 @@ function Get-TcBusinessMinutes {
     return [math]::Round($total, 2)
 }
 
-function Add-TcBusinessMinutes {
+function Add-TcBusinessMinute {
     <#
     .SYNOPSIS
         Returns the local time that lies the given number of business minutes after a start time (an SLA due time).
     .EXAMPLE
-        Add-TcBusinessMinutes -Start ([datetime]'2026-12-24 17:00') -Minutes 60 -Calendar $cal   # 2026-12-28 09:00 (25th, 26th, weekend closed)
+        Add-TcBusinessMinute -Start ([datetime]'2026-12-24 17:00') -Minutes 60 -Calendar $cal   # 2026-12-28 09:00 (25th, 26th, weekend closed)
     #>
     [CmdletBinding()]
     [OutputType([datetime])]
@@ -271,11 +271,11 @@ function Get-TcTicketSla {
     $measure = {
         param([datetime]$a, [datetime]$b)
         if ($clock -eq 'Elapsed') { [math]::Round([math]::Max(0, ($b - $a).TotalMinutes), 2) }
-        else { Get-TcBusinessMinutes -Start $a -End $b -Calendar $Calendar }
+        else { Get-TcBusinessMinute -Start $a -End $b -Calendar $Calendar }
     }
     $due = {
         param([datetime]$a, [double]$m)
-        if ($clock -eq 'Elapsed') { $a.AddMinutes($m) } else { Add-TcBusinessMinutes -Start $a -Minutes $m -Calendar $Calendar }
+        if ($clock -eq 'Elapsed') { $a.AddMinutes($m) } else { Add-TcBusinessMinute -Start $a -Minutes $m -Calendar $Calendar }
     }
 
     $firstUsed = & $measure $created $(if ($first) { $first } else { $Now })
@@ -616,7 +616,7 @@ function Format-TcDuration {
 
 Export-ModuleMember -Function @(
     'Get-TcTimeZone', 'ConvertTo-TcUtcDateTime', 'ConvertTo-TcLocalDateTime',
-    'New-TcBusinessCalendar', 'Get-TcBusinessWindow', 'Get-TcBusinessMinutes', 'Add-TcBusinessMinutes',
+    'New-TcBusinessCalendar', 'Get-TcBusinessWindow', 'Get-TcBusinessMinute', 'Add-TcBusinessMinute',
     'Get-TcPriority', 'Get-TcPriorityCode', 'Get-TcTicketSla', 'Get-TcHelpdeskKpi',
     'ConvertTo-TcWorkLog', 'Test-TcExerciseTicket',
     'ConvertTo-TcZammadCalendar', 'ConvertTo-TcZammadSla', 'ConvertTo-TcZammadUser', 'ConvertTo-TcZammadArticleType',

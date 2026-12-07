@@ -10,7 +10,7 @@
     CompatiblePSEditions = @('Desktop', 'Core')
     FunctionsToExport = @(
         'Get-TcTimeZone', 'ConvertTo-TcUtcDateTime', 'ConvertTo-TcLocalDateTime',
-        'New-TcBusinessCalendar', 'Get-TcBusinessWindow', 'Get-TcBusinessMinutes', 'Add-TcBusinessMinutes',
+        'New-TcBusinessCalendar', 'Get-TcBusinessWindow', 'Get-TcBusinessMinute', 'Add-TcBusinessMinute',
         'Get-TcPriority', 'Get-TcPriorityCode', 'Get-TcTicketSla', 'Get-TcHelpdeskKpi',
         'ConvertTo-TcWorkLog', 'Test-TcExerciseTicket',
         'ConvertTo-TcZammadCalendar', 'ConvertTo-TcZammadSla', 'ConvertTo-TcZammadUser', 'ConvertTo-TcZammadArticleType',

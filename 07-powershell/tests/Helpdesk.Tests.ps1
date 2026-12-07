@@ -35,7 +35,7 @@ Describe 'Initialize-TechCorpHelpdesk.ps1' {
                 return $obj
             }
             if ($Path -match '^/api/v1/users/me') { return [pscustomobject]@{ id = 3; email = 'eren.yeager@techcorp.example'; group_ids = [pscustomobject]@{ '1' = @('full') } } }
-            if ($resource -ne 'ticket_priorities' -and $api.Store.ContainsKey($resource)) { return @($api.Store[$resource]) }
+            if ($resource -ne 'ticket_priorities' -and $api.Store.ContainsKey($resource)) { return $api.Store[$resource].ToArray() }
             switch -Regex ($Path) {
                 '^/api/v1/ticket_priorities' {
                     return @(
