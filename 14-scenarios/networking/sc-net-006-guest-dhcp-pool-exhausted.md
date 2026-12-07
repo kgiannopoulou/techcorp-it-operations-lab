@@ -6,7 +6,7 @@
 | Category | Networking |
 | Difficulty | ⭐⭐ |
 | Priority (if real) | P3 – visitors only, staff unaffected |
-| Status | **Solved – container lab (emulated)** 2026-11-27 · evidence: [lab-report.md](../../16-reports/network/lab-report.md#sc-net-006) · helpdesk ticket EX-04 #84005 ([exercise report](../../16-reports/helpdesk/exercise-report.md)) |
+| Status | **Solved – container lab (emulated)** 2026-12-07 · evidence: [lab-report.md](../../16-reports/network/lab-report.md#sc-net-006) · helpdesk ticket EX-04 #84005 ([exercise report](../../16-reports/helpdesk/exercise-report.md)) |
 | Lab | [Container lab](../../02-network-infrastructure/container-lab/README.md) `--exercise SC-NET-006` |
 
 ## 1. The report

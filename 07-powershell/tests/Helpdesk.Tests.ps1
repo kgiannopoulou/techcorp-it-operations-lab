@@ -61,30 +61,30 @@ Describe 'Initialize-TechCorpHelpdesk.ps1' {
         $result = @(& (Join-Path $scripts 'Initialize-TechCorpHelpdesk.ps1') -Token 'test')
         $LASTEXITCODE | Should -Be 0
         @($result | Where-Object Status -ne 'PASS') | Should -BeNullOrEmpty
-        (Get-Call POST '^/api/v1/groups$').Count | Should -Be 2
-        (Get-Call POST '^/api/v1/ticket_priorities$').Count | Should -Be 4
-        (Get-Call PUT '^/api/v1/ticket_priorities/\d+$').Count | Should -Be 3   # Zammad defaults deactivated
-        (Get-Call POST '^/api/v1/calendars$').Count | Should -Be 1
-        (Get-Call POST '^/api/v1/slas$').Count | Should -Be 4
-        (Get-Call POST '^/api/v1/text_modules$').Count | Should -Be 8
-        (Get-Call POST '^/api/v1/organizations$').Count | Should -Be 1
-        (Get-Call POST '^/api/v1/users$').Count | Should -Be $employees.Count
-        (Get-Call POST '^/api/v1/object_manager_attributes$').Count | Should -Be 1
-        (Get-Call POST 'execute_migrations').Count | Should -Be 1
+        @(Get-Call POST '^/api/v1/groups$').Count | Should -Be 2
+        @(Get-Call POST '^/api/v1/ticket_priorities$').Count | Should -Be 4
+        @(Get-Call PUT '^/api/v1/ticket_priorities/\d+$').Count | Should -Be 3   # Zammad defaults deactivated
+        @(Get-Call POST '^/api/v1/calendars$').Count | Should -Be 1
+        @(Get-Call POST '^/api/v1/slas$').Count | Should -Be 4
+        @(Get-Call POST '^/api/v1/text_modules$').Count | Should -Be 8
+        @(Get-Call POST '^/api/v1/organizations$').Count | Should -Be 1
+        @(Get-Call POST '^/api/v1/users$').Count | Should -Be $employees.Count
+        @(Get-Call POST '^/api/v1/object_manager_attributes$').Count | Should -Be 1
+        @(Get-Call POST 'execute_migrations').Count | Should -Be 1
     }
     It 'creates priorities with exactly one default (P3) and SLAs on the calendar' {
         Reset-Api
         & (Join-Path $scripts 'Initialize-TechCorpHelpdesk.ps1') -Token 'test' | Out-Null
         $prios = Get-Call POST '^/api/v1/ticket_priorities$'
         @($prios | Where-Object { $_.Body.default_create }).Body.name | Should -Be 'P3 - Normal'
-        $sla = (Get-Call POST '^/api/v1/slas$')[0].Body
+        $sla = @(Get-Call POST '^/api/v1/slas$')[0].Body
         $sla.first_response_time | Should -Be 15
         $sla.calendar_id | Should -BeGreaterThan 0
     }
     It 'gives the agent full access to the new groups, keeping existing access' {
         Reset-Api
         & (Join-Path $scripts 'Initialize-TechCorpHelpdesk.ps1') -Token 'test' | Out-Null
-        $put = Get-Call PUT '^/api/v1/users/3$'
+        $put = @(Get-Call PUT '^/api/v1/users/3$')
         $put.Count | Should -Be 1
         @($put[0].Body.group_ids.Keys).Count | Should -Be 3
         $put[0].Body.group_ids['1'] | Should -Be @('full')
@@ -128,13 +128,13 @@ Describe 'Invoke-TechCorpHelpdeskExercise.ps1' {
         Reset-Api
         $r = @(& (Join-Path $scripts 'Invoke-TechCorpHelpdeskExercise.ps1') -Token 'test')
         $r.Count | Should -Be $exercise.Count
-        (Get-Call POST '^/api/v1/tickets$').Count | Should -Be $exercise.Count
-        (Get-Call PUT '^/api/v1/tickets/\d+$').Count | Should -Be $exercise.Count
+        @(Get-Call POST '^/api/v1/tickets$').Count | Should -Be $exercise.Count
+        @(Get-Call PUT '^/api/v1/tickets/\d+$').Count | Should -Be $exercise.Count
     }
     It 'records EX-06 in process order: report, public acknowledgement, work log, resolution, closure' {
         Reset-Api
         & (Join-Path $scripts 'Invoke-TechCorpHelpdeskExercise.ps1') -Token 'test' -Ref EX-06 | Out-Null
-        $ticket = (Get-Call POST '^/api/v1/tickets$')[0].Body
+        $ticket = @(Get-Call POST '^/api/v1/tickets$')[0].Body
         $ticket.article.sender | Should -Be 'Customer'
         $ticket.category | Should -Be 'Network'
         $ticket.owner_id | Should -Be 3

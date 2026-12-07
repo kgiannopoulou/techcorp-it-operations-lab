@@ -6,7 +6,7 @@
 | Category | Networking |
 | Difficulty | ⭐⭐ |
 | Priority (if real) | P2 – every department affected, workaround (OneDrive/Teams) exists |
-| Status | **Solved – container lab (emulated)** 2026-11-27 · evidence: [lab-report.md](../../16-reports/network/lab-report.md#sc-net-007) · helpdesk ticket EX-05 #84006 ([exercise report](../../16-reports/helpdesk/exercise-report.md)) |
+| Status | **Solved – container lab (emulated)** 2026-12-07 · evidence: [lab-report.md](../../16-reports/network/lab-report.md#sc-net-007) · helpdesk ticket EX-05 #84006 ([exercise report](../../16-reports/helpdesk/exercise-report.md)) |
 | Lab | [Container lab](../../02-network-infrastructure/container-lab/README.md) `--exercise SC-NET-007` |
 
 ## 1. The report

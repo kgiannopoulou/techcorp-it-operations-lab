@@ -52,7 +52,7 @@ $ErrorActionPreference = 'Stop'
 Import-Module (Join-Path $PSScriptRoot '../modules/TechCorp.Admin/TechCorp.Admin.psd1') -Force
 if (-not $Root) { $Root = Get-TcRepoRoot -StartPath $PSScriptRoot }
 $ps = Join-Path $Root '07-powershell'
-if (-not $ComputerName) { $ComputerName = @(Import-TcData server-roles -Root $Root | Where-Object Services | ForEach-Object Hostname) }
+if (-not $ComputerName) { $ComputerName = @(Import-TcData server-roles -Root $Root | Where-Object Services | ForEach-Object { $_.Hostname }) }
 
 $sections = [ordered]@{}
 $all = New-Object System.Collections.Generic.List[object]

@@ -108,7 +108,7 @@ $departments = @(Import-TcData departments -Root $Root)
 $groupRows   = @(Import-TcData groups -Root $Root)
 
 $deptByName = @{}; foreach ($d in $departments) { $deptByName[$d.Department] = $d }
-$everyoneGroups = @($groupRows | Where-Object Members -eq '@employees' | ForEach-Object Name)
+$everyoneGroups = @($groupRows | Where-Object Members -eq '@employees' | ForEach-Object { $_.Name })
 
 # ------------------------------------------------------------------ AD connection
 $adParams = @{}

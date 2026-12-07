@@ -117,7 +117,7 @@ foreach ($computer in $ComputerName) {
                 @($IgnoreService | Where-Object { $svc.Name -like $_ }).Count -eq 0
         })
         $status = if ($stopped) { 'WARN' } else { 'PASS' }
-        $detail = if ($stopped) { 'stopped: ' + (@($stopped | ForEach-Object Name) -join ', ') } else { 'all automatic services running' }
+        $detail = if ($stopped) { 'stopped: ' + (@($stopped | ForEach-Object { $_.Name }) -join ', ') } else { 'all automatic services running' }
         $results.Add((New-TcResult -Check 'Automatic services' -Target $computer -Status $status -Detail $detail))
 
         # System log

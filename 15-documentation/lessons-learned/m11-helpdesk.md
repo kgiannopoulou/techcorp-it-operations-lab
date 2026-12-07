@@ -38,6 +38,9 @@ their SLAs by two independent clocks.
 | A list of objects arrived as one object (PS 5.1) | Looking up the category field | `Invoke-RestMethod` in Windows PowerShell 5.1 emits a JSON array as one item – the wrapper now re-emits it |
 | Re-runs always "updated" some customers | Idempotency check | Zammad stores notes HTML-escaped (`&amp;`) – values are decoded before comparing |
 | The first holiday example in the build guide was wrong by 30 minutes | Writing the unit tests | Examples in documentation are now copied from test cases, not worked out by hand |
+| Clean rebuild crashed: *property 'name' cannot be found* | Second rebuild from an empty Zammad | A PowerShell function that returns an empty list gives its caller `$null` – every list fetch is now wrapped in `@(...)` and the mock in the tests starts from an empty helpdesk |
+| `-WhatIf` planned to grant agent access that already existed | Reviewing the dry-run output | `ForEach-Object Name` (member form) calls *ShouldProcess*, so under `-WhatIf` it returns nothing. Replaced everywhere (also in the backup and joiner scripts) and a standards test now forbids it |
+| CI failed on Windows PowerShell 5.1 only | First push | `.Count` on a single object and `@()` around a generic `List` behave differently in 5.1 – the tests now wrap results in `@()` and use `.ToArray()` |
 
 ## What I learned (technical)
 

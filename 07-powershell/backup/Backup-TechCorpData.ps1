@@ -111,7 +111,7 @@ if ($CopyTo -and $snap) {
 
 if ($ApplyRetention -and $snap) {
     $plan = @(Get-TcRetentionPlan -Snapshot @(Get-TcBackupSnapshot -Repository $Repository -Job $Job) -Daily $policy.Daily -Weekly $policy.Weekly -Monthly $policy.Monthly -MinimumAgeDays $policy.LockDays -Now $Now)
-    $remove = @($plan | Where-Object Action -eq 'Remove' | ForEach-Object Id)
+    $remove = @($plan | Where-Object Action -eq 'Remove' | ForEach-Object { $_.Id })
     if ($remove.Count -gt 0) {
         $r = Remove-TcBackupSnapshot -Repository $Repository -SnapshotId $remove -Prune -Confirm:$false
         $results.Add((New-TcResult 'Retention' $target 'PASS' ('{0}: {1} snapshot(s) removed, {2} object(s) / {3:N1} MB freed, {4} kept' -f $Retention, $r.Snapshots, $r.Objects, ($r.BytesFreed / 1MB), ($plan.Count - $remove.Count))))
